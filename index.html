@@ -32,6 +32,8 @@ a{color:inherit}a:hover{color:inherit}
 .toplink{text-decoration:none}
 .toplink:hover{opacity:.7}
 .pill a{text-decoration:none}
+.corner-name{opacity:0;transform:translateY(-6px);transition:opacity .5s cubic-bezier(.25,1,.5,1),transform .5s cubic-bezier(.25,1,.5,1)}
+.corner-name.is-visible{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -51,7 +53,7 @@ a{color:inherit}a:hover{color:inherit}
 
   <!-- Top bar -->
   <header style="position: sticky; top: 0; z-index: 20; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px">
-    <a href="index.html" class="toplink" style="display: flex; flex-direction: column; gap: 2px; justify-self: start">
+    <a href="index.html" class="toplink corner-name" style="display: flex; flex-direction: column; gap: 2px; justify-self: start">
       <span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Sanna Ericsson</span>
       <span style="font-size: 12px; color: #9A9A9A">Product Designer</span>
     </a>
@@ -78,7 +80,7 @@ a{color:inherit}a:hover{color:inherit}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D0D0D0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <div style="padding: 96px 64px 64px; display: flex; flex-direction: column; gap: 72px; min-height: 560px; box-sizing: border-box">
-          <h1 class="glow" style="margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Hi there,<br><span class="serif">nice to meet you.</span></h1>
+          <h1 class="glow" style="margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Hi, I&#39;m <span class="serif">Sanna.</span></h1>
           <div style="align-self: flex-end; max-width: 380px; display: flex; flex-direction: column; gap: 4px; font-size: 20px; line-height: 1.35; margin-right: 8%">
             <span style="font-weight: 500">Product designer turning complex problems into simple, useful products.</span>
             <span style="color: #8F8F8F">Based in Malmö. Currently open to new opportunities.</span>
@@ -205,5 +207,12 @@ a{color:inherit}a:hover{color:inherit}
 </div>
 
 
+<script>
+(function(){
+  var el=document.querySelector('.corner-name');
+  function update(){ el.classList.toggle('is-visible', window.scrollY>380); }
+  window.addEventListener('scroll',update,{passive:true}); update();
+})();
+</script>
 </body>
 </html>
