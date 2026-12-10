@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sanna Ericsson — Product Designer</title>
+<title>Sanna Ericsson · Product Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap">
 <style>
 body{margin:0;background:#0A0A0A}
 a{color:inherit}a:hover{color:inherit}
@@ -15,7 +15,7 @@ a{color:inherit}a:hover{color:inherit}
 .dot2{animation-delay:.2s}.dot3{animation-delay:.4s}
 @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
 .glow{text-shadow:0 0 24px rgba(255,255,255,.35),0 0 2px rgba(255,255,255,.6)}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;background:linear-gradient(100deg,#FFFFFF 10%,#8C8C8C 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.serif{font-family:'Instrument Sans',system-ui,sans-serif;font-style:normal;font-weight:400;background:linear-gradient(100deg,#FFFFFF 10%,#8C8C8C 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .bob{animation:bob 2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 .card{border:1px solid #3D3D3D;transition:border-color .4s cubic-bezier(.165,.84,.44,1)}
@@ -31,15 +31,282 @@ a{color:inherit}a:hover{color:inherit}
 .glare-inner{background:linear-gradient(to right,rgba(255,255,255,0) 20%,#fff 50%,rgba(255,255,255,0) 80%)}
 .toplink{text-decoration:none}
 .toplink:hover{opacity:.7}
-.pill a{text-decoration:none}
 .corner-name{opacity:0;transform:translateY(-6px);transition:opacity .5s cubic-bezier(.25,1,.5,1),transform .5s cubic-bezier(.25,1,.5,1)}
 .corner-name.is-visible{opacity:1;transform:none}
+/* header-mobile-fix */
+@media (max-width:640px){header{padding:14px 16px !important;grid-template-columns:1fr auto !important}header>div:last-child{display:none !important}section{padding-left:16px !important;padding-right:16px !important}}
+/* smooth-nav */
+/* nav-v3 */
+.nav-wrap{justify-self:center;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:56px}
+.nav-glow{position:relative;z-index:2;width:24px;height:4px;margin-bottom:-2px;border-radius:2px;background:#F2F2F2;box-shadow:0 2px 25px 2px #fff;pointer-events:none}
+.nav-glow.anim{transition:transform .5s cubic-bezier(.33,1,.68,1)}
+.pill{position:relative;display:flex;justify-content:space-between;align-items:center;width:180px;height:48px;padding:0 6px;box-sizing:border-box;border-radius:24px;background-color:rgba(242,242,242,.05);border:1px solid rgba(242,242,242,.1);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:0 12px 30px rgba(0,0,0,.2);transition:box-shadow 1s cubic-bezier(.23,1,.32,1),border-color .6s cubic-bezier(.165,.84,.44,1),background-color .6s cubic-bezier(.165,.84,.44,1)}
+.pill:hover{background-color:rgba(242,242,242,.08);border-color:rgba(242,242,242,.2);box-shadow:0 15px 40px rgba(0,0,0,.3)}
+.pill a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:80px;height:36px;border-radius:18px;color:#F2F2F2;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.2px;line-height:18px;transition:all .2s cubic-bezier(.165,.84,.44,1)}
+.pill a:first-of-type:hover{background-image:linear-gradient(270deg,rgba(0,0,0,0),rgba(242,242,242,.05))}
+.pill a:last-of-type:hover{background-image:linear-gradient(90deg,rgba(0,0,0,0),rgba(242,242,242,.05))}
+.pill .pill-ind{position:absolute;top:5px;left:6px;width:80px;height:36px;border-radius:18px;background-color:rgba(242,242,242,.05);z-index:0;pointer-events:none}
+.pill .pill-ind.anim{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.nav-glow.anim,.pill .pill-ind.anim{transition:none}}
+
+body>div>section,body>div>footer{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+html.pg-enter body>div>section,html.pg-enter body>div>footer{opacity:0;transform:translateY(10px)}
+html.pg-leave body>div>section,html.pg-leave body>div>footer{opacity:0;transform:translateY(-6px);transition-duration:.18s,.18s}
+html.pg-skip-loader .loader{display:none !important}
+@media (prefers-reduced-motion:reduce){.pill .pill-ind.anim,body>div>section,body>div>footer{transition:none !important}}
+.phone-img{display:block;border-radius:40px;padding:6px;background:#0E0E0E;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.5)}
+.phone-img img{display:block;width:100%;height:auto;border-radius:34px}
+/* hero ambient gradient (home page only) */
+body>div{background:
+  radial-gradient(980px 700px at -6% 8%, rgba(112,48,210,.22), rgba(112,48,210,.07) 42%, rgba(112,48,210,0) 74%),
+  radial-gradient(1100px 820px at 103% 52%, rgba(40,74,200,.22), rgba(40,74,200,.07) 46%, rgba(40,74,200,0) 76%),
+  radial-gradient(1200px 700px at 50% -10%, #1E1E1E 0%, #0A0A0A 60%) !important;
+  background-repeat:no-repeat !important;background-color:#0A0A0A !important}
+@media (max-width:640px){body>div{background:
+  radial-gradient(560px 520px at -14% 6%, rgba(112,48,210,.22), rgba(112,48,210,0) 74%),
+  radial-gradient(600px 560px at 114% 52%, rgba(34,64,170,.2), rgba(34,64,170,0) 76%),
+  radial-gradient(1200px 700px at 50% -10%, #1E1E1E 0%, #0A0A0A 60%) !important;background-repeat:no-repeat !important;background-color:#0A0A0A !important}}
+/* hero: typography-led */
+.hero-b{position:relative;max-width:1180px;margin:0 auto;padding:clamp(56px,9vh,104px) 40px 0;box-sizing:border-box}
+.hb-light{position:absolute;z-index:0;pointer-events:none;left:-6%;top:-12%;width:78%;height:120%;background:radial-gradient(farthest-side at 42% 50%,rgba(150,160,255,.09),rgba(150,160,255,.035) 45%,rgba(150,160,255,0) 100%);filter:blur(24px)}
+.hb-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);align-items:end;gap:32px 56px}
+.hb-name{margin:0;display:flex;flex-direction:column;font-weight:500;letter-spacing:-0.055em;line-height:.86;font-size:clamp(68px,12.2vw,176px)}
+.hb-line1{display:block}
+.hb-line2{display:block;margin-top:.1em;margin-left:clamp(28px,15%,190px);font-size:1.06em;line-height:.98;padding-bottom:.06em}
+.hb-intro{display:flex;flex-direction:column;gap:10px;padding:16px 0 calc(.2em + 10px);border-top:1px solid rgba(255,255,255,.14);font-size:17px;line-height:1.45;max-width:300px;justify-self:end}
+.hb-lead{font-weight:500;color:#F2F2F2}
+.hb-sub{color:#8F8F8F}
+.hb-next{position:relative;z-index:1;display:flex;align-items:center;gap:18px;margin-top:clamp(48px,8vh,88px);font-size:14px;font-weight:500;color:#C8C8C8;letter-spacing:.01em}
+.hb-rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.04))}
+#work{padding-top:40px !important}
+@media (max-width:820px){.hb-grid{grid-template-columns:1fr;gap:28px}.hb-intro{justify-self:start;max-width:420px;padding-bottom:4px}}
+@media (max-width:640px){.hero-b{padding:48px 16px 0 !important}.hb-name{font-size:clamp(60px,19vw,92px)}.hb-line2{margin-left:14%}.hb-next{margin-top:44px}}
+@media (prefers-reduced-motion:reduce){.hb-next .bob{animation:none}}
+/* seamless header */
+header{isolation:isolate}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -28px 0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:linear-gradient(180deg,rgba(10,10,10,.78) 0%,rgba(10,10,10,.5) 60%,rgba(10,10,10,0) 100%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+html.is-scrolled header::before{opacity:1}
 </style>
-</head>
+<script>/* smooth-nav-head */(function(){var d=document.documentElement;d.classList.add('pg-enter');try{if(sessionStorage.getItem('pg-visited'))d.classList.add('pg-skip-loader');sessionStorage.setItem('pg-visited','1');}catch(e){}})();</script>
+<style>/* work-grid (bento, own-colour stroke) */
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.work-grid .h3{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:460px;border-radius:20px;overflow:hidden;text-decoration:none;box-sizing:border-box;border:0}
+.work-grid .fh0,.work-grid .fh3{grid-column:span 2}
+.work-grid .h3::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;border:1px solid rgba(var(--c),.32);-webkit-mask:linear-gradient(180deg,#000,rgba(0,0,0,.55));mask:linear-gradient(180deg,#000,rgba(0,0,0,.55));transition:border-color .4s}
+.work-grid .h3:hover::after{border-color:rgba(var(--c),.7)}
+.work-grid .thumb{position:absolute;inset:32px 30px 0;display:flex;justify-content:center;align-items:flex-start;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.work-grid .h3:hover .thumb{transform:translateY(-12px)}
+.work-grid .fh0 .thumb{inset:36px 30px 0}.work-grid .fh0 .thumb>*{width:84%}
+.work-grid .fh3 .thumb>*{width:90%}
+.work-grid .v-three{gap:4%}.work-grid .v-three .phone-img{width:29%}
+.work-grid .fh1 .thumb{justify-content:flex-start;inset:36px 0 0 30px}.work-grid .fh1 .thumb>*{width:150%;flex:none}
+.work-grid .fh2 .thumb{inset:40px 0 0}.work-grid .fh2 .thumb>*{width:100%}.work-grid .v-actic2 .phone-img{width:44%}
+.work-grid .v-stack{display:flex;justify-content:center;gap:5%}
+.work-grid .v-stack img{display:block;width:46%;height:auto;filter:drop-shadow(0 20px 26px rgba(0,0,0,.4))}
+.work-grid .v-stack img:last-child{margin-top:18%}
+.work-grid .v-phones{display:flex;justify-content:center;gap:5%}
+.work-grid .v-phones .phone-img{width:40%;border-radius:30px;padding:5px}.work-grid .v-phones .phone-img img{border-radius:25px}
+.work-grid .v-ipad{padding:5px 5px 0;border-radius:18px 18px 0 0;background:#0E0E0E;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 40px rgba(0,0,0,.3)}
+.work-grid .v-ipad img{display:block;width:100%;aspect-ratio:1000/695;object-fit:cover;object-position:top left;border-radius:13px 13px 0 0}
+.work-grid .v-actic img{display:block;width:100%;height:auto}
+.work-grid .v-ph{height:100%;border-radius:10px 10px 0 0;border:1px solid rgba(255,255,255,.1);border-bottom:0;background:repeating-linear-gradient(135deg,#161616 0 14px,#1B1B1B 14px 28px);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A8A}
+.work-grid .tx{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;padding:80px 30px 26px;background:linear-gradient(180deg,rgba(12,12,12,0),rgba(12,12,12,.85) 45%,rgba(12,12,12,.96))}
+.work-grid .nm{font-size:22px;font-weight:500;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px}
+.work-grid .ds{font-size:14px;line-height:1.5;color:#9A9A9A}.work-grid .hl{color:#E6E6E6;font-weight:500}
+.work-grid .arrow{transition:transform .5s cubic-bezier(.77,0,.175,1)}.work-grid .h3:hover .arrow{transform:translateX(6px)}
+@media (max-width:760px){.work-grid{grid-template-columns:1fr}.work-grid .fh0,.work-grid .fh3{grid-column:auto}.work-grid .h3{height:420px}.work-grid .fh0 .thumb>*{width:100%}}
+/* phone-frame-scale */
+html body .phone-img.phone-img{container-type:inline-size;padding:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important}
+html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E0E0E !important;border-radius:14cqw !important;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.45)}
+/* mobile-nav-center */
+@media (max-width:640px){header{grid-template-columns:1fr auto 1fr !important}header>div:last-child{display:block !important;visibility:hidden}header>a:first-child span:last-child{display:none}header>a:first-child span:first-child{font-size:15px !important;white-space:nowrap}.pill{width:150px !important}.pill a{width:65px !important}.pill .pill-ind{width:65px !important}}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>/* tile-5 */.work-grid .fh4{grid-column:1 / -1;height:460px}.work-grid .fh4 .tx{padding-top:80px}.work-grid .fh4 .ds-thumb{inset:64px 60px 0 !important;display:block !important}.browser-t{border-radius:12px 12px 0 0;overflow:hidden;background:#1E1E1E;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.4)}.bt-bar{height:24px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#262626}.bt-bar span{width:8px;height:8px;border-radius:50%;background:#FF5F57}.bt-bar span:nth-child(2){background:#FEBC2E}.bt-bar span:nth-child(3){background:#28C840}.browser-t img{display:block;width:100%;height:auto}
+.wip-tag{display:inline-block;font-size:12px;font-weight:500;color:#F2D58A;background:rgba(242,213,138,.12);border:1px solid rgba(242,213,138,.28);padding:2px 9px;border-radius:999px}
+@media (max-width:760px){.work-grid .fh4{height:420px}.work-grid .fh4 .ds-thumb{inset:60px 20px 0 !important}}</style>
+
+<style>/* ipad-tile */
+.work-grid .fh1 .thumb{justify-content:flex-start !important;inset:36px 0 0 28px !important}
+.work-grid .fh1 .thumb>*{width:150% !important;flex:none}
+@media (max-width:760px){.work-grid .fh1 .thumb>*{width:130% !important}}
+.work-grid .fh1 .v-ipad{position:relative;padding:11px 11px 0 !important;border-radius:26px 26px 0 0 !important;background:#1A1A1C !important;box-shadow:0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.06),0 30px 40px rgba(0,0,0,.35) !important}
+.work-grid .fh1 .v-ipad::before{content:"";position:absolute;top:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#3A3A3E}
+.work-grid .fh1 .v-ipad img{border-radius:15px 15px 0 0 !important}
+</style>
+
+<style>/* category-label */
+.work-grid .nm{display:block !important;text-wrap:balance}.work-grid .nm .arrow{display:inline-block;vertical-align:-4px;margin-left:8px}
+.cat{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;font-size:14px;color:#A6A6A6}
+.cat b{font-weight:500;color:#EDEDED}.cat > span{white-space:nowrap}
+.cat i{width:7px;height:7px;border-radius:50%;background:rgb(var(--t));box-shadow:0 0 0 3px rgba(var(--t),.18)}
+.work-grid .cat{font-size:13px;margin-bottom:2px}
+.wip-tag{display:inline-block;font-size:12px;font-weight:500;color:#F2D58A;background:rgba(242,213,138,.12);border:1px solid rgba(242,213,138,.28);padding:2px 9px;border-radius:999px}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+<style>/* company-titles */.work-grid .ds{display:none !important}.work-grid .sub{display:block;font-size:17px;line-height:1.35;color:#D2D2D2;margin-top:2px;text-wrap:balance}</style>
+
+
+
+
+<style>/* refine-tokens */
+:root{
+  /* type scale */
+  --fs-hero:clamp(48px,7vw,88px);
+  --fs-h2:clamp(28px,3.1vw,38px);
+  --fs-card:20px;
+  --fs-lead:22px;
+  --fs-body:19px;
+  --fs-meta:15px;
+  --fs-label:14px;
+  --fs-cap:14px;
+  /* text colours: primary, body, secondary, captions */
+  --c-text:#F2F2F2;
+  --c-lead:#C9C9C9;
+  --c-body:#B9B9B9;
+  --c-label:#A6A6A6;
+  --c-cap:#8C8C8C;
+  /* widths */
+  --w-read:64ch;
+  --w-edit:1040px;
+  --w-vis:1180px;
+  /* spacing, 8px based */
+  --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-5:40px;--sp-6:48px;--sp-8:64px;--sp-section:112px;
+}
+@media (max-width:640px){:root{--fs-body:17px;--fs-lead:19px;--sp-section:80px}}
+/* quieter glow on display type and the nav indicator */
+.glow{text-shadow:0 0 18px rgba(255,255,255,.09),0 0 1px rgba(255,255,255,.3) !important}
+.nav-glow{box-shadow:0 2px 16px 0 rgba(255,255,255,.55) !important}
+.pill{box-shadow:0 8px 24px rgba(0,0,0,.18) !important}
+[hidden]{display:none !important}
+
+.work-grid .ds{font-size:var(--fs-meta) !important;line-height:1.5 !important;color:#A8A8A8 !important}
+.work-grid .nm{font-size:var(--fs-card) !important}
+.hb-lead{text-wrap:balance}
+/* /refine-tokens */</style>
+<style>/* ll-first */
+.work-grid a[href="swim-instructor-app.html"]{grid-column:span 2}
+.work-grid a[href="brp-app.html"]{grid-column:auto}
+.work-grid a[href="swim-instructor-app.html"] .thumb{justify-content:center !important;inset:40px 40px 0 !important}
+.work-grid a[href="swim-instructor-app.html"] .thumb>*{width:78% !important}
+.work-grid a[href="brp-app.html"] .thumb{inset:40px 0 0 !important}
+.work-grid a[href="brp-app.html"] .thumb>*{width:100% !important}
+.work-grid a[href="brp-app.html"] .phone-img{width:44% !important}
+@media (max-width:760px){.work-grid a[href="swim-instructor-app.html"]{grid-column:auto}.work-grid a[href="swim-instructor-app.html"] .thumb{justify-content:flex-start !important;inset:36px 0 0 28px !important}.work-grid a[href="swim-instructor-app.html"] .thumb>*{width:130% !important}}
+</style>
+<style>/* merged-info */.ibox{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.07),rgba(0,0,0,0) 70%),#141414}.ibox::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;border:1px solid rgba(255,255,255,.32);-webkit-mask:linear-gradient(180deg,#000,rgba(0,0,0,.55));mask:linear-gradient(180deg,#000,rgba(0,0,0,.55))}#info section p[style*="font-size: 18px"]{font-size:var(--fs-body) !important;line-height:1.6 !important;color:var(--c-body) !important;max-width:var(--w-read)}#info section p[style*="font-size: 22px"]{line-height:1.5 !important;max-width:40ch;text-wrap:pretty}#info h2[style*="font-size: 14px"]{color:var(--c-label) !important}#info{scroll-margin-top:40px}#info>section:first-child{padding-top:0 !important}</style>
+<style>/* mx-sections */
+.mx{max-width:1180px;margin:0 auto;padding:24px 40px 120px;scroll-margin-top:90px}
+.mx-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px 64px;padding:0 0 112px}
+.mx-label{margin:0;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#F2F2F2;align-self:start;position:sticky;top:110px}
+.mx-body{border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+.mx-item{padding:32px 0 8px}
+.mx-item h3,.mx-focus h3{margin:0 0 14px;font-size:15px;font-weight:500;color:#F2F2F2;display:flex;align-items:center;gap:10px}
+.mx-dot::before{content:"";width:9px;height:9px;border-radius:50%;background:#F2F2F2;flex:none}
+.mx-item p{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.4;color:#B5B5B5;letter-spacing:-.01em;text-wrap:pretty}
+.mx-focus>div{padding:32px 0 8px}
+.mx-arrow::before{content:"→";font-weight:400}
+.mx-focus ul,.mx-rows{list-style:none;margin:0;padding:0}
+.mx-focus li{font-size:17px;line-height:1.7;color:#A6A6A6}
+.mx-rows li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:22px 0;font-size:15px;line-height:1.5;color:#9A9A9A}
+.mx-rows li+li{border-top:1px solid rgba(255,255,255,.06)}
+.mx-rows b{font-size:18px;font-weight:500;color:#F2F2F2}
+.mx-rows li>span:last-child{white-space:nowrap}
+@media (max-width:760px){.mx{padding:8px 0 72px}.mx-sec{grid-template-columns:1fr;gap:16px;padding-bottom:72px}.mx-label{position:static}.mx-rows li{grid-template-columns:1fr}}
+</style>
+<style>/* hero-font + right column */
+.hb-name,.hb-name .serif,.hb-intro{font-family:'Instrument Sans',sans-serif}
+.hb-name{font-weight:400;letter-spacing:-0.04em}
+.hb-name .serif{font-style:normal}
+.hb-lead{font-weight:400}
+.mx-sec{row-gap:24px}
+.mx-label,.mx-body{grid-column:2}
+.mx-label{position:static}
+#info>section:first-child{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:64px !important;row-gap:0 !important}
+#info>section:first-child>*{grid-column:2}
+#info>section:first-child>.hb-next{grid-column:1/-1;margin-top:88px !important}
+@media (max-width:760px){.mx-label,.mx-body,#info>section:first-child>*{grid-column:1}#info>section:first-child{grid-template-columns:1fr}#info>section:first-child>.hb-next{margin-top:56px !important}}
+</style>
+<style>button,input,select,textarea{font-family:inherit}</style><style>/* unai-style hero + project grid */
+.uh{min-height:calc(100svh - 80px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 40px 120px !important}
+.uh>*{position:relative;z-index:1}
+.uh .hb-light{position:absolute;z-index:0;left:10%;width:80%}
+.uh-hi{margin:0 0 28px;font-size:18px;color:#9A9A9A}
+.uh-title{margin:0;max-width:19ch;font-size:clamp(44px,6.6vw,96px);font-weight:500;line-height:1.02;letter-spacing:-0.045em;text-wrap:balance;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,#F4F4F4 0%,#F4F4F4 45%,#7A7A7A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.uh-sub{margin:32px 0 0;max-width:46ch;font-size:17px;line-height:1.55;color:#8F8F8F;text-wrap:balance}
+.uh-line{position:absolute !important;left:50%;bottom:28px;width:1px;height:44px;margin-left:-.5px;overflow:hidden;background:rgba(255,255,255,.16)}
+.uh-line span{position:absolute;left:0;top:-50%;width:1px;height:50%;background:#F2F2F2;animation:uhl 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes uhl{to{top:100%}}
+@media (prefers-reduced-motion:reduce){.uh-line span{animation:none;top:0}}
+.work-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:56px 32px !important}
+.work-grid .uc{display:flex;flex-direction:column;gap:18px;text-decoration:none;color:inherit;border:0 !important;grid-column:auto !important}
+.work-grid .uc.fh4{grid-column:1/-1 !important}
+.work-grid .uc-media{height:420px !important;width:100%}
+.work-grid .uc.fh4 .uc-media{height:460px !important}
+.uc-go{position:absolute;z-index:4;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#F2F2F2;color:#0B0B0B;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.uc:hover .uc-go{transform:rotate(45deg)}
+.uc:hover .uc-media::after{border-color:rgba(255,255,255,.7) !important}
+.uc:hover .uc-media .thumb{transform:translateY(-12px)}
+.uc-meta{display:flex;flex-direction:column;gap:4px}
+.uc-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.uc-nm{font-size:20px;font-weight:500;letter-spacing:-0.01em;color:#F2F2F2}
+.uc-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.uc-tags span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9A9A9A;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.uc-ds{font-size:14px;color:#8A8A8A}
+.work-grid a[href="swim-instructor-app.html"] .thumb{justify-content:flex-start !important;inset:36px 0 0 28px !important}
+.work-grid a[href="swim-instructor-app.html"] .thumb>*{width:150% !important}
+.work-grid a[href="workout-logging.html"] .thumb{inset:36px 20px 0 !important}
+.work-grid a[href="workout-logging.html"] .thumb>*{width:100% !important}
+@media (max-width:760px){.uh{min-height:calc(100svh - 64px);padding:64px 16px 96px !important}.uh-hi{margin-bottom:20px;font-size:16px}.uh-title{font-size:clamp(40px,11.5vw,60px)}.uh-sub{font-size:16px}
+.work-grid{grid-template-columns:1fr !important;gap:44px !important}.work-grid .uc-media,.work-grid .uc.fh4 .uc-media{height:380px !important}.uc-row{align-items:flex-start}.work-grid a[href="swim-instructor-app.html"] .thumb>*{width:130% !important}}
+</style>
+<style>/* simple boxes, visible stroke */
+.work-grid .uc-media{background:#121212 !important}
+.work-grid .uc-media::after{-webkit-mask:none !important;mask:none !important;border:1px solid rgba(255,255,255,.16) !important}
+.uc:hover .uc-media::after{border-color:rgba(255,255,255,.4) !important}
+.work-grid .uc-media .thumb *{filter:none !important}
+</style>
+<style>.uc-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .6s cubic-bezier(.22,1,.36,1)}.uc:hover .uc-full{transform:scale(1.03)}</style>
+<style>/* smaller about */#info>section h2.glow{font-size:clamp(32px,3.4vw,44px) !important;letter-spacing:-0.035em !important;line-height:1.08 !important}#info>section p[style*="font-size: 22px"]{font-size:19px !important;line-height:1.55 !important;max-width:46ch}#info>section p[style*="font-size: 18px"]{font-size:16px !important}#info>section>div[style*="flex-direction: column"]{gap:20px !important}@media (max-width:760px){#info>section h2.glow{font-size:32px !important}#info>section p[style*="font-size: 22px"]{font-size:18px !important}}</style><style>#info .hb-next[hidden]{display:none !important}</style><style>/* about: dot label + large text */
+#info .ab-label{margin:0;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:400;letter-spacing:0;line-height:1.3;color:#BDBDBD}
+#info .ab-dot{display:none}
+#info .ab-label2{margin-top:36px}
+#info>section p[style*="font-size: 22px"],#info>section p[style*="font-size: 18px"]{font-size:clamp(22px,2.1vw,28px) !important;line-height:1.3 !important;letter-spacing:-0.01em;color:#C9C6C4 !important;max-width:none !important}
+#info>section>div[style*="flex-direction: column"]{gap:22px !important}
+@media (max-width:760px){#info>section p[style*="font-size: 22px"],#info>section p[style*="font-size: 18px"]{font-size:20px !important}#info .ab-label2{margin-top:24px}}
+</style>
+<style>.ll-full{object-position:30% 50% !important}@media (max-width:760px){.ll-full{object-position:2% 50% !important}}</style><style>@media (max-width:760px){.uc-row{flex-direction:column;align-items:flex-start !important;gap:10px}.uc-tags{justify-content:flex-start}.uc-meta{gap:8px}}</style></head>
 <body>
 
 
-<div style="background: radial-gradient(1200px 700px at 50% -10%, #1E1E1E 0%, #0A0A0A 60%); color: #F2F2F2; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 3200px; position: relative">
+<div style="background: radial-gradient(1200px 700px at 50% -10%, #1E1E1E 0%, #0A0A0A 60%); color: #F2F2F2; font-family: 'Instrument Sans', system-ui, sans-serif; min-height: 100vh; position: relative">
 
   <!-- Loading screen -->
   <div class="loader" style="position: fixed; inset: 0; z-index: 50; background: #0A0A0A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
@@ -52,157 +319,141 @@ a{color:inherit}a:hover{color:inherit}
   </div>
 
   <!-- Top bar -->
-  <header style="position: sticky; top: 0; z-index: 20; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px">
+  <header style="position: relative; top: 0; z-index: 20; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px">
     <a href="index.html" class="toplink corner-name" style="display: flex; flex-direction: column; gap: 2px; justify-self: start">
       <span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Sanna Ericsson</span>
       <span style="font-size: 12px; color: #9A9A9A">Product Designer</span>
     </a>
-    <nav class="pill" aria-label="Main" style="display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(40,40,40,.6); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 rgba(255,255,255,.08)">
-      <a href="index.html" aria-current="page" style="padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 14px; font-weight: 500">Work</a>
-      <a href="info.html" style="padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #C8C8C8">Info</a>
-    </nav>
+    <div aria-hidden="true"></div>
     <div style="display: flex; gap: 28px; justify-self: end; font-size: 14px; font-weight: 500">
-      <a href="https://linkedin.com/in/[handle]" class="toplink">LinkedIn ↗</a>
-      <a href="https://[resume-link]" class="toplink">Resume ↗</a>
+      <a href="https://www.linkedin.com/in/sanna-ericsson-1a466516a" class="toplink" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </header>
 
-  <!-- Hero in a browser window -->
-  <section style="max-width: 1180px; margin: 0 auto; padding: 48px 40px 0">
-    <div style="border-radius: 22px; padding: 6px; background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.02) 70%); box-shadow: 0 40px 120px rgba(0,0,0,.6)">
-      <div style="border-radius: 17px; overflow: hidden; background: linear-gradient(180deg, #1B1B1B 0%, #0E0E0E 100%)">
-        <div style="height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; background: linear-gradient(90deg, #5A5A5A, #9E9E9E 45%, #5A5A5A)">
-          <div style="display: flex; gap: 8px" aria-hidden="true">
-            <span style="width: 11px; height: 11px; border-radius: 50%; background: #FF5F57"></span>
-            <span style="width: 11px; height: 11px; border-radius: 50%; background: #FEBC2E"></span>
-            <span style="width: 11px; height: 11px; border-radius: 50%; background: #28C840"></span>
-          </div>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D0D0D0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </div>
-        <div style="padding: 96px 64px 64px; display: flex; flex-direction: column; gap: 72px; min-height: 560px; box-sizing: border-box">
-          <h1 class="glow" style="margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Hi, I&#39;m <span class="serif">Sanna.</span></h1>
-          <div style="align-self: flex-end; max-width: 380px; display: flex; flex-direction: column; gap: 4px; font-size: 20px; line-height: 1.35; margin-right: 8%">
-            <span style="font-weight: 500">Product designer turning complex problems into simple, useful products.</span>
-            <span style="color: #8F8F8F">Based in Malmö. Currently open to new opportunities.</span>
-          </div>
-          <a href="#work" class="toplink bob" aria-label="Scroll to work" style="align-self: center; display: inline-flex">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg>
-          </a>
-        </div>
+  <!-- Hero: typography-led introduction -->
+  <section class="hero-b uh" aria-labelledby="hb-title">
+    <div class="hb-light" aria-hidden="true"></div>
+    <p class="uh-hi">Hi, I&#39;m Sanna Ericsson</p>
+    <h1 id="hb-title" class="uh-title">Product designer with a <span style="white-space:nowrap">hands-on</span> approach to solving complex problems.</h1>
+    <p class="uh-sub">Working with AI agents to bring design, prototyping, testing and development closer together. Based in Malmö, currently open to new opportunities.</p>
+    <a href="#work" class="uh-line toplink" aria-label="Scroll to selected work"><span></span></a>
+  </section>
+  <script>
+  (function(){
+    if(window.__toWork) return; window.__toWork=true;
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href="#work"]'); if(!a) return;
+      var w=document.getElementById('work'); if(!w) return;
+      e.preventDefault();
+      var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var top=w.getBoundingClientRect().top+window.pageYOffset-80;
+      window.scrollTo({top:top,behavior:reduce?'auto':'smooth'});
+    });
+  })();
+  </script>
+
+  <!-- Project cards -->
+  <section id="work" style="max-width: 1180px; margin: 0 auto; padding: 120px 40px">
+    <div class="work-grid">
+    <a href="swim-instructor-app.html" class="card uc fh1">
+      <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
+      <img class="uc-full ll-full" src="ll-card-tilt.webp" alt="Progression iPad app at an angle: the Otter Level 1 class with its participant list and Michael Smith's skill assessment">
+      <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       </div>
+      <div class="uc-meta"><div class="uc-row"><span class="uc-nm">Life Leisure</span><span class="uc-tags"><span>AI-assisted design</span><span>Rapid prototyping</span></span></div><span class="uc-ds">From design to production with AI.</span></div>
+    </a>
+    <a href="brp-app.html" class="card uc fh0">
+      <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
+      <img class="uc-full" src="brp-card-phones.webp" alt="Two member app screens: the Stride home screen with an upcoming Pilates booking and a 10K training program, and the Aerobic Dance class details with a Book button">
+      <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+      <div class="uc-meta"><div class="uc-row"><span class="uc-nm">BRP Systems × Twiik</span><span class="uc-tags"><span>Product strategy</span><span>Information architecture</span></span></div><span class="uc-ds">Bringing two products together.</span></div>
+    </a>
+    <a href="actic-app.html" class="card uc fh2">
+      <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
+      <img class="uc-full" src="actic-card-phones.webp" alt="Three Actic app screens on a soft lilac background: the home screen with bookings, class bookings by day and Actic Anywhere workouts">
+      <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+      <div class="uc-meta"><div class="uc-row"><span class="uc-nm">Actic</span><span class="uc-tags"><span>Research-led design</span><span>User testing</span></span></div><span class="uc-ds">A new member experience.</span></div>
+    </a>
+    <a href="workout-logging.html" class="card uc f">
+      <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
+      <div class="thumb"><div class="v-phones v-three"><div class="phone-img"><img src="ga-tile-strength.webp" alt="Add strength training: workout name, duration, exercise summary, date and notes"></div><div class="phone-img" style="margin-top:9%"><img src="ga-tile-overview.webp" alt="Activity overview of a logged strength session with exercises, sets and weights"></div><div class="phone-img"><img src="ga-tile-steps.webp" alt="Steps overview with a weekly chart and the last 30 days"></div></div></div>
+      <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+      <div class="uc-meta"><div class="uc-row"><span class="uc-nm">Go Active</span><span class="uc-tags"><span>Interaction design</span><span>Visual design</span></span></div><span class="uc-ds">Bringing consistency to logging.</span></div>
+    </a>
+    <a href="design-system.html" class="card uc fh4">
+      <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
+      <span class="wip-tag" style="position:absolute;top:22px;left:30px;z-index:3">Work in progress</span>
+      <div class="thumb ds-thumb"><div class="browser-t"><div class="bt-bar"><span></span><span></span><span></span></div><img src="ds-buttons.webp" alt="Design system workspace for buttons"></div></div>
+      <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </div>
+      <div class="uc-meta"><div class="uc-row"><span class="uc-nm">BRP Systems</span><span class="uc-tags"><span>Design systems</span><span>Design engineering</span></span></div><span class="uc-ds">Building a design system from code.</span></div>
+    </a>
     </div>
   </section>
 
-  <!-- Project cards -->
-  <section id="work" style="max-width: 1180px; margin: 0 auto; padding: 120px 40px; display: flex; flex-direction: column; gap: 56px">
-    
-      <div style="position: relative; padding: 8px; border-radius: 24px; background: rgba(242,242,242,.04); outline: 1px solid rgba(242,242,242,.05); outline-offset: -1px; box-shadow: 0 40px 80px rgba(0,0,0,.5)">
-      <div class="glare-outer" aria-hidden="true"></div>
-      <a href="swim-instructor-app.html" class="card" style="position: relative; display: flex; flex-direction: column; text-decoration: none; height: 588px; border-radius: 16px; background: linear-gradient(190deg, #252525, #0A0A0A); padding: 32px 28px 0; overflow: hidden; gap: 48px; box-sizing: border-box">
-          <div class="glare-inner" aria-hidden="true"></div>
-          <div class="tint" aria-hidden="true" style="background: radial-gradient(circle at 50% 0, rgba(64,170,255,.40), rgba(0,0,0,0) 75%)"></div>
-          <div style="position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
-            <div style="display: flex; flex-direction: column; gap: 10px">
-              <span style="font-size: 26px; font-weight: 500; letter-spacing: -0.02em">Swim instructor app</span>
-              <span style="font-size: 14px; color: #9A9A9A"><span style="color: #E6E6E6; font-weight: 500">Life Leisure, '2X</span> — An iPad app for checking off skills and attendance at the poolside.</span>
-            </div>
-            <svg class="arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-          <!-- browser mockup holding the project image -->
-          <div class="thumb" style="position: relative; z-index: 1; margin: 0 6%; border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-bottom: 0; background: #1A1A1A">
-            <div style="height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #262626">
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5F57"></span>
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #FEBC2E"></span>
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #28C840"></span>
-              <span style="margin-left: 12px; height: 16px; flex: 0 1 360px; border-radius: 6px; background: #333333"></span>
-            </div>
-            <div style="height: 460px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #161616 0 14px, #1B1B1B 14px 28px); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A">[Project screenshot]</div>
-          </div>
-      </a>
-      </div>
-    
-      <div style="position: relative; padding: 8px; border-radius: 24px; background: rgba(242,242,242,.04); outline: 1px solid rgba(242,242,242,.05); outline-offset: -1px; box-shadow: 0 40px 80px rgba(0,0,0,.5)">
-      <div class="glare-outer" aria-hidden="true"></div>
-      <a href="swim-instructor-app.html" class="card" style="position: relative; display: flex; flex-direction: column; text-decoration: none; height: 588px; border-radius: 16px; background: linear-gradient(190deg, #252525, #0A0A0A); padding: 32px 28px 0; overflow: hidden; gap: 48px; box-sizing: border-box">
-          <div class="glare-inner" aria-hidden="true"></div>
-          <div class="tint" aria-hidden="true" style="background: radial-gradient(circle at 50% 0, rgba(48,209,88,.30), rgba(0,0,0,0) 75%)"></div>
-          <div style="position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
-            <div style="display: flex; flex-direction: column; gap: 10px">
-              <span style="font-size: 26px; font-weight: 500; letter-spacing: -0.02em">[Project two]</span>
-              <span style="font-size: 14px; color: #9A9A9A"><span style="color: #E6E6E6; font-weight: 500">[Company], '2X</span> — [One line on the impact.]</span>
-            </div>
-            <svg class="arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-          <!-- browser mockup holding the project image -->
-          <div class="thumb" style="position: relative; z-index: 1; margin: 0 6%; border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-bottom: 0; background: #1A1A1A">
-            <div style="height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #262626">
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5F57"></span>
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #FEBC2E"></span>
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #28C840"></span>
-              <span style="margin-left: 12px; height: 16px; flex: 0 1 360px; border-radius: 6px; background: #333333"></span>
-            </div>
-            <div style="height: 460px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #161616 0 14px, #1B1B1B 14px 28px); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A">[Project screenshot]</div>
-          </div>
-      </a>
-      </div>
-    
-      <div style="position: relative; padding: 8px; border-radius: 24px; background: rgba(242,242,242,.04); outline: 1px solid rgba(242,242,242,.05); outline-offset: -1px; box-shadow: 0 40px 80px rgba(0,0,0,.5)">
-      <div class="glare-outer" aria-hidden="true"></div>
-      <a href="swim-instructor-app.html" class="card" style="position: relative; display: flex; flex-direction: column; text-decoration: none; height: 588px; border-radius: 16px; background: linear-gradient(190deg, #252525, #0A0A0A); padding: 32px 28px 0; overflow: hidden; gap: 48px; box-sizing: border-box">
-          <div class="glare-inner" aria-hidden="true"></div>
-          <div class="tint" aria-hidden="true" style="background: radial-gradient(circle at 50% 0, rgba(255,122,61,.38), rgba(0,0,0,0) 75%)"></div>
-          <div style="position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
-            <div style="display: flex; flex-direction: column; gap: 10px">
-              <span style="font-size: 26px; font-weight: 500; letter-spacing: -0.02em">[Project three]</span>
-              <span style="font-size: 14px; color: #9A9A9A"><span style="color: #E6E6E6; font-weight: 500">[Company], '2X</span> — [One line on the impact.]</span>
-            </div>
-            <svg class="arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-          <!-- browser mockup holding the project image -->
-          <div class="thumb" style="position: relative; z-index: 1; margin: 0 6%; border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-bottom: 0; background: #1A1A1A">
-            <div style="height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #262626">
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5F57"></span>
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #FEBC2E"></span>
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #28C840"></span>
-              <span style="margin-left: 12px; height: 16px; flex: 0 1 360px; border-radius: 6px; background: #333333"></span>
-            </div>
-            <div style="height: 460px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #161616 0 14px, #1B1B1B 14px 28px); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A">[Project screenshot]</div>
-          </div>
-      </a>
-      </div>
-    
-      <div style="position: relative; padding: 8px; border-radius: 24px; background: rgba(242,242,242,.04); outline: 1px solid rgba(242,242,242,.05); outline-offset: -1px; box-shadow: 0 40px 80px rgba(0,0,0,.5)">
-      <div class="glare-outer" aria-hidden="true"></div>
-      <a href="swim-instructor-app.html" class="card" style="position: relative; display: flex; flex-direction: column; text-decoration: none; height: 588px; border-radius: 16px; background: linear-gradient(190deg, #252525, #0A0A0A); padding: 32px 28px 0; overflow: hidden; gap: 48px; box-sizing: border-box">
-          <div class="glare-inner" aria-hidden="true"></div>
-          <div class="tint" aria-hidden="true" style="background: radial-gradient(circle at 50% 0, rgba(255,90,140,.32), rgba(0,0,0,0) 75%)"></div>
-          <div style="position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
-            <div style="display: flex; flex-direction: column; gap: 10px">
-              <span style="font-size: 26px; font-weight: 500; letter-spacing: -0.02em">[Project four]</span>
-              <span style="font-size: 14px; color: #9A9A9A"><span style="color: #E6E6E6; font-weight: 500">[Company], '2X</span> — [One line on the impact.]</span>
-            </div>
-            <svg class="arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-          <!-- browser mockup holding the project image -->
-          <div class="thumb" style="position: relative; z-index: 1; margin: 0 6%; border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-bottom: 0; background: #1A1A1A">
-            <div style="height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #262626">
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5F57"></span>
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #FEBC2E"></span>
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #28C840"></span>
-              <span style="margin-left: 12px; height: 16px; flex: 0 1 360px; border-radius: 6px; background: #333333"></span>
-            </div>
-            <div style="height: 460px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #161616 0 14px, #1B1B1B 14px 28px); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A">[Project screenshot]</div>
-          </div>
-      </a>
-      </div>
-    
+  <!-- Info -->
+  <div id="info">
+  <section style="max-width: 1180px; margin: 0 auto; padding: 96px 40px 96px; display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
+    <div style="flex: 0 1 380px; border-radius: 22px; padding: 6px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 60%)" hidden data-todo="add portrait photo">
+      <div style="height: 480px; border-radius: 17px; background: repeating-linear-gradient(135deg, #161616 0 14px, #1B1B1B 14px 28px); display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A">[Portrait photo]</div>
+    </div>
+    <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 28px">
+      <h2 class="ab-label"><span class="ab-dot" aria-hidden="true"></span>A little about me</h2>
+      <p style="margin: 0; font-size: 22px; line-height: 1.45">I enjoy getting to the heart of a problem, understanding what people need and exploring how things could work better. I’m particularly interested in how AI is reshaping the design process, working with AI agents to bring exploration, design, prototyping, testing and development into a more connected workflow. I value attention to detail, close collaboration with developers and being involved from early concepts through to implementation.</p>
+      <p class="ab-label ab-label2"><span class="ab-dot" aria-hidden="true"></span>Outside of work</p>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #9A9A9A">Curious, creative and rarely without a project on the go. Outside of work, I love spending time with my family, running and ceramics. I’m also into sewing, woodworking, baking and pretty much any DIY project that catches my attention.</p>
+    </div>
+    <a href="#experience" class="hb-next toplink" hidden data-hidden aria-label="Scroll to experience" style="flex: 1 1 100%; margin-top: 0; text-decoration: none">
+      <span>Experience</span>
+      <span class="hb-rule" aria-hidden="true"></span>
+      <svg class="bob" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+    </a>
   </section>
+
+<script>/* exp-cue */if(!window.__toExp){window.__toExp=1;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#experience"]');if(!a)return;var t=document.getElementById('experience');if(!t)return;e.preventDefault();e.stopPropagation();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});},true);}</script>
+  <div class="mx">
+    <section class="mx-sec" aria-labelledby="mx-values" hidden data-hidden>
+      <h2 id="mx-values" class="mx-label">Values</h2>
+      <div class="mx-body">
+        <div class="mx-item"><h3 class="mx-dot">Get to the heart of it</h3><p>Before anything gets designed, I want to know what people actually need. Everything gets easier from there.</p></div>
+        <div class="mx-item"><h3 class="mx-dot">Closer to the code</h3><p>I’d rather fix a design in a pull request than describe it in a handover. Working with AI agents lets me prototype, test and build alongside developers instead of throwing designs over the fence.</p></div>
+        <div class="mx-item"><h3 class="mx-dot">The details are the work</h3><p>Spacing, states, the moment a booking is confirmed. Small things decide whether a product feels thought through.</p></div>
+        <div class="mx-item"><h3 class="mx-dot">Always a project on the go</h3><p>Ceramics, sewing, woodworking, baking, running. If it can be made by hand, I’ve probably tried it, and it keeps me curious at work too.</p></div>
+      </div>
+    </section>
+    <section class="mx-sec" aria-labelledby="mx-focus">
+      <h2 id="mx-focus" class="mx-label">Focus</h2>
+      <div class="mx-body mx-focus">
+        <div><h3 class="mx-arrow">Product design</h3><ul><li>Interaction design</li><li>Visual design</li><li>Design systems</li></ul></div>
+        <div><h3 class="mx-arrow">Prototyping</h3><ul><li>Figma prototypes</li><li>Live, coded prototypes with Claude Code</li></ul></div>
+        <div><h3 class="mx-arrow">Working together</h3><ul><li>Close collaboration with developers</li><li>Design changes through pull requests</li><li>From early concepts to launch</li></ul></div>
+      </div>
+    </section>
+    <section id="experience" class="mx-sec" aria-labelledby="mx-exp" style="scroll-margin-top:110px">
+      <h2 id="mx-exp" class="mx-label">Experience</h2>
+      <div class="mx-body"><ul class="mx-rows">
+        <li><span><b>BRP Systems</b><br>Product Designer</span><span>2024 to now</span></li>
+        <li><span><b>Twiik</b><br>Product Designer</span><span>2018 to 2024</span></li>
+        <li><span><b>Five Sec Health</b><br>Graphic Designer &amp; Video Editor</span><span>2018 to 2019</span></li>
+      </ul></div>
+    </section>
+    <section class="mx-sec" aria-labelledby="mx-edu">
+      <h2 id="mx-edu" class="mx-label">Education</h2>
+      <div class="mx-body"><ul class="mx-rows">
+        <li><span><b>Malmö Yrkeshögskola</b><br>Content Producer</span><span>2017 to 2018</span></li>
+        <li><span><b>Interaction Design Foundation</b><br>Design Thinking · User Experience Design</span><span></span></li>
+        <li><span><b>Hyper Island</b><br>Behavioural Design</span><span></span></li>
+      </ul></div>
+    </section>
+  </div>
+  </div>
 
   <!-- Footer -->
   <footer style="max-width: 1180px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8F8F8F; border-top: 1px solid rgba(255,255,255,.08)">
     <span>© 2026 Sanna Ericsson</span>
-    <span>[A small personal note — e.g. "Powered by kanelbullar."]</span>
-    <span>[Something coming soon]</span>
   </footer>
 </div>
 
@@ -214,5 +465,82 @@ a{color:inherit}a:hover{color:inherit}
   window.addEventListener('scroll',update,{passive:true}); update();
 })();
 </script>
+<script>/* smooth-nav-body v2 */
+(function(){
+  if(window.__smoothNav)return; window.__smoothNav=true;
+  var d=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ind=null;
+  function pill(){return document.querySelector('header .pill');}
+  function links(){var p=pill();return p?[].slice.call(p.querySelectorAll('a')):[];}
+  function current(){return links().filter(function(a){return a.getAttribute('aria-current')==='page';})[0];}
+  var glow=document.querySelector('header .nav-glow');
+  function place(a,animate){
+    if(!a)return;
+    var on=!!animate&&!reduce;
+    if(ind){ind.classList.toggle('anim',on);ind.style.transform='translateX('+(a.offsetLeft-6)+'px)';}
+    if(glow){glow.classList.toggle('anim',on);glow.style.transform='translateX('+(1+a.offsetLeft+a.offsetWidth/2-12)+'px)';}
+  }
+  var p=pill();
+  if(p){ind=document.createElement('span');ind.className='pill-ind';ind.setAttribute('aria-hidden','true');p.insertBefore(ind,p.firstChild);place(current(),false);
+    window.addEventListener('resize',function(){place(current(),false);});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(current(),false);});}
+  function enter(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('pg-enter');});});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enter);else enter();
+  window.addEventListener('pageshow',function(e){if(e.persisted)d.classList.remove('pg-leave','pg-enter');});
+
+  function file(u){return (u||'').split('#')[0].split('?')[0].split('/').pop();}
+  function runScript(old){var s=document.createElement('script');[].forEach.call(old.attributes,function(at){s.setAttribute(at.name,at.value);});s.text=old.text;old.parentNode.replaceChild(s,old);}
+  var busy=false;
+  function go(href,push){
+    if(busy)return; busy=true;
+    var target=file(href)||'index.html';
+    links().forEach(function(a){var on=file(a.getAttribute('href'))===target;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    place(current(),true);
+    d.classList.add('pg-leave');
+    var waited=new Promise(function(r){setTimeout(r,reduce?0:190);});
+    fetch(href,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
+      return waited.then(function(){
+        var doc=new DOMParser().parseFromString(html,'text/html');
+        var nw=doc.body.querySelector(':scope > div'), ow=document.body.querySelector(':scope > div');
+        if(!nw||!ow)throw 0;
+        // styles
+        var host=function(s){return s.textContent.indexOf(':root{color-scheme:light}')===0;};
+        [].slice.call(document.querySelectorAll('style')).forEach(function(s){ if(!host(s)&&!(ow.contains(s))) s.remove(); });
+        [].slice.call(doc.querySelectorAll('style')).forEach(function(s){ if(!host(s)&&!(nw.contains(s))) document.head.appendChild(document.importNode(s,true)); });
+        document.title=doc.title;
+        // header name link
+        var oh=ow.querySelector(':scope > header'), nh=nw.querySelector(':scope > header');
+        if(oh&&nh){var on=oh.querySelector(':scope > a'), nn=nh.querySelector(':scope > a');if(on&&nn)on.replaceWith(document.importNode(nn,true));}
+        // content
+        [].slice.call(ow.children).forEach(function(c){if(c.tagName!=='HEADER')c.remove();});
+        var added=[];
+        [].slice.call(nw.children).forEach(function(c){if(c.tagName==='HEADER'||c.classList.contains('loader'))return;var n=document.importNode(c,true);ow.appendChild(n);added.push(n);});
+        ow.setAttribute('style',nw.getAttribute('style')||'');
+        if(push)history.pushState({},'',href);
+        var gw=window.__goWork&&document.getElementById('work');window.__goWork=false;try{sessionStorage.removeItem('goWork')}catch(e){}if(gw)window.scrollTo(0,gw.getBoundingClientRect().top+window.pageYOffset-80);else window.scrollTo(0,0);
+        added.forEach(function(n){if(n.tagName==='SCRIPT')runScript(n);else [].slice.call(n.querySelectorAll('script')).forEach(runScript);});
+        [].slice.call(doc.body.querySelectorAll(':scope > script')).forEach(function(s){if(/smooth-nav-body/.test(s.text))return;var n=document.createElement('script');n.text=s.text;document.body.appendChild(n);});
+        d.classList.add('pg-enter'); d.classList.remove('pg-leave');
+        place(current(),false);
+        enter(); busy=false;
+      });
+    }).catch(function(){location.href=href;});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self')return;
+    var href=a.getAttribute('href');
+    if(!href||!/^[A-Za-z0-9_-]+\.html$/.test(href))return;
+    e.preventDefault();
+    if(file(href)===file(location.pathname)&&!a.closest('.card')){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
+    go(href,true);
+  });
+  window.addEventListener('popstate',function(){go(file(location.pathname)||'index.html',false);});
+})();
+</script>
+<script>/* seamless-header */(function(){if(window.__seamHdr)return;window.__seamHdr=true;var d=document.documentElement;function u(){d.classList.toggle('is-scrolled',window.pageYOffset>8);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+<script>/* go-work-on-load */(function(){var f;try{f=sessionStorage.getItem('goWork');sessionStorage.removeItem('goWork')}catch(e){}if(!f)return;function go(){var w=document.getElementById('work');if(w)window.scrollTo(0,w.getBoundingClientRect().top+window.pageYOffset-80);}if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 </body>
 </html>

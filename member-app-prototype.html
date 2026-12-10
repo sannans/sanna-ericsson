@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Member App Prototype</title>
+<style>
+:root{--bg:#0B0B0B;--text:#EDEDED;--muted:#9A9A9A;--line:rgba(255,255,255,.1);--accent:#22C55E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1000px;margin:0 auto;padding:48px 16px 72px;display:flex;gap:56px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.intro{flex:1 1 300px;max-width:380px;padding-top:24px}
+.back{color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--text)}
+h1{font-size:34px;font-weight:600;letter-spacing:-.02em;margin:18px 0 12px;line-height:1.15}
+.intro p{color:#A6A6A6;font-size:16px;line-height:1.6;margin:0 0 20px}
+.steps{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:8px}
+.steps li{font-size:14px;color:#BDBDBD;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#121212}
+.steps b{color:var(--text);font-weight:600}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap}
+button.b{font:inherit;font-size:14px;color:var(--text);background:#1A1A1A;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+button.b:hover{background:#222}
+.device{flex:none;width:384px;padding:12px;border-radius:58px;background:#1C1C1E;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6)}
+.screen{position:relative;width:360px;height:783px;border-radius:46px;overflow:hidden;background:#111113}
+.view{position:absolute;inset:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.view img.full{display:block;width:360px;height:783px}
+.view.off-right{transform:translateX(100%)}
+.view.off-left{transform:translateX(-28%);opacity:.6}
+.hidden{display:none!important}
+#home .scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+#home .scroll::-webkit-scrollbar{display:none}
+#home .scroll img{display:block;width:360px}
+.ovl{position:absolute;pointer-events:none}
+.hs{position:absolute;cursor:pointer;border-radius:14px}
+.flash .hs{background:rgba(34,197,94,.22);outline:2px solid rgba(34,197,94,.7)}
+.sheetwrap{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s}
+.sheetwrap.on{background:rgba(0,0,0,.45)}
+.sheet{position:absolute;inset:0;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sheetwrap.on .sheet{transform:none}
+.toast{position:absolute;left:0;right:0;top:0;height:132px;overflow:hidden;opacity:0;transform:translateY(-20px);transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.toast img{display:block;width:360px}
+@media(max-width:440px){.device{width:100%;max-width:384px;padding:8px;border-radius:52px}.screen{margin:0 auto}}
+</style></head><body>
+<div class="page">
+<div class="intro">
+<a class="back" href="brp-app.html">← Member App case study</a>
+<h1>Member app prototype</h1>
+<p>A clickable prototype put together from screens and a screen recording of the member app.</p>
+<ul class="steps">
+<li><b>Home</b> Scroll the dashboard. Tap the training programme to open it.</li>
+<li><b>Classes</b> Open Aerobic Dance, book it and confirm.</li>
+<li><b>Explore</b> Browse what the gym offers.</li>
+</ul>
+<div class="ctrl"><button class="b" id="restart">Restart</button><button class="b" id="show">Show tap areas</button></div>
+</div>
+<div class="device"><div class="screen" id="screen">
+
+<div class="view" id="home">
+  <div class="scroll" id="homeScroll"><img src="proto/home.webp" alt="Home: upcoming bookings, training programme, Tailored for you, News, Popular at Stride and contact information">
+    <div class="hs" data-go="program" style="left:14px;top:438px;width:332px;height:214px"></div>
+  </div>
+  <img class="ovl" src="proto/status.png" style="left:0;top:0;width:360px" alt="">
+  <img class="ovl" src="proto/fab.png" style="left:286px;top:638px;width:62px" alt="">
+</div>
+
+<div class="view hidden" id="program"><img class="full" src="proto/program.webp" alt="Training programme: week tracker, next workout and coach chat">
+  <div class="hs" data-back="home" style="left:12px;top:56px;width:44px;height:44px"></div></div>
+
+<div class="view hidden" id="classes"><img class="full" id="classesImg" src="proto/classes.webp" alt="Classes: a week strip and the day's classes with spots left">
+  <div class="hs" data-go="detail" style="left:13px;top:310px;width:334px;height:100px"></div></div>
+
+<div class="view hidden" id="detail"><img class="full" id="detailImg" src="proto/detail.webp" alt="Aerobic Dance class details with a Book button">
+  <div class="hs" data-back="classes" style="left:12px;top:56px;width:44px;height:44px"></div>
+  <div class="hs" id="bookBtn" style="left:15px;top:697px;width:330px;height:45px"></div>
+  <div class="toast" id="toast"><img src="proto/toast.webp" alt=""></div>
+  <div class="sheetwrap hidden" id="sheetwrap"><div class="sheet"><img class="full" src="proto/confirm.webp" alt="Confirm your booking: class, participants, instructor, gym and room">
+    <div class="hs" id="sheetClose" style="left:8px;top:66px;width:40px;height:40px"></div>
+    <div class="hs" id="confirmBtn" style="left:15px;top:597px;width:330px;height:44px"></div></div></div>
+</div>
+
+<div class="view hidden" id="explore"><img class="full" src="proto/explore.webp" alt="Explore: memberships, upcoming events and gift cards"></div>
+
+<img class="ovl" id="tabbar" src="proto/tabbar.png" style="left:0;bottom:0;width:360px" alt="">
+<div id="tabs" style="position:absolute;left:19px;right:19px;bottom:19px;height:55px;display:flex">
+  <div class="hs" data-tab="home" style="position:relative;flex:1"></div>
+  <div class="hs" data-tab="program" style="position:relative;flex:1"></div>
+  <div class="hs" data-tab="classes" style="position:relative;flex:1"></div>
+  <div class="hs" data-tab="explore" style="position:relative;flex:1"></div>
+  <div style="flex:1"></div>
+</div>
+</div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let cur='home',booked=false;
+const tabViews=['home','program','classes','explore'];
+function show(id,dir){
+  const from=$(cur),to=$(id); if(id===cur)return;
+  to.classList.remove('hidden');
+  if(dir==='push'){to.classList.add('off-right');to.offsetWidth;to.classList.remove('off-right');from.classList.add('off-left');}
+  else if(dir==='pop'){to.classList.add('off-left');to.offsetWidth;to.classList.remove('off-left');from.classList.add('off-right');}
+  const old=cur;cur=id;
+  setTimeout(()=>{if(cur!==old){from.classList.add('hidden');from.classList.remove('off-left','off-right');}},dir?340:0);
+  $('tabbar').style.display=id==='home'?'':'none';
+  $('tabs').style.display=tabViews.includes(id)?'flex':'none';
+}
+function setBooked(v){booked=v;$('detailImg').src=v?'proto/booked.webp':'proto/detail.webp';$('classesImg').src=v?'proto/classes-booked.webp':'proto/classes.webp'}
+document.querySelectorAll('[data-go]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();show(e.dataset.go,'push')});
+document.querySelectorAll('[data-back]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();closeSheet(true);show(e.dataset.back,'pop')});
+document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();closeSheet(true);show(e.dataset.tab)});
+function openSheet(){const w=$('sheetwrap');w.classList.remove('hidden');w.offsetWidth;w.classList.add('on')}
+function closeSheet(now){const w=$('sheetwrap');w.classList.remove('on');setTimeout(()=>w.classList.add('hidden'),now?0:380)}
+$('bookBtn').onclick=ev=>{ev.stopPropagation();if(booked){setBooked(false)}else openSheet()};
+$('sheetClose').onclick=ev=>{ev.stopPropagation();closeSheet()};
+$('confirmBtn').onclick=ev=>{ev.stopPropagation();closeSheet();setTimeout(()=>{setBooked(true);const t=$('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)},250)};
+$('screen').addEventListener('click',()=>{const s=$('screen');s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),500)});
+$('show').onclick=()=>{$('screen').classList.toggle('flash')};
+$('restart').onclick=()=>{closeSheet(true);setBooked(false);$('homeScroll').scrollTop=0;['program','classes','detail','explore'].forEach(v=>{$(v).classList.add('hidden');$(v).classList.remove('off-left','off-right')});$('home').classList.remove('hidden','off-left','off-right');cur='home';$('tabbar').style.display='';$('tabs').style.display='flex'};
+</script>
+</body></html>

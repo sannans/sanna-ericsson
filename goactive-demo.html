@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoActive prototype</title>
+<style>
+:root{--bg:#111113;--card:#1E1E21;--card2:#26262A;--line:rgba(255,255,255,.08);--text:#F5F5F7;--dim:#9A9AA0;--mute:#6E6E74;--green:#2ED47A;--green2:#22C55E;--red:#FF453A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+.status{position:absolute;top:0;left:0;right:0;height:50px;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font-weight:600;font-size:16px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.status svg{display:block}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .3s;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.off-right{transform:translateX(100%)}
+.screen.off-left{transform:translateX(-28%);opacity:.6}
+.screen.hidden{display:none}
+.pad-bottom{height:120px}
+/* nav header */
+.nav{position:sticky;top:0;z-index:20;padding:50px 16px 0;background:rgba(17,17,19,.82);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--line)}
+.nav-row{height:48px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav-row h1{margin:0;font-size:17px;font-weight:600}
+.back{position:absolute;left:0;top:6px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+.back:active{background:rgba(255,255,255,.08)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.section-h{display:flex;align-items:baseline;justify-content:space-between;margin:28px 16px 12px}
+.section-h h2{margin:0;font-size:18px;font-weight:600}
+.link{color:var(--green);font-weight:600;font-size:15px}
+.cardx{background:var(--card);border-radius:14px}
+/* home */
+.hero{position:relative;height:372px;background:url(ga-gym.jpg) center 20%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(17,17,19,0) 60%,var(--bg) 100%)}
+.hero-top{position:absolute;z-index:2;top:52px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.brand span{color:var(--green)}
+.hero-actions{display:flex;align-items:center;gap:14px}
+.avatar{width:34px;height:34px;border-radius:50%;background:url(ga-avatar.jpg) center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.loyal{position:relative;z-index:3;margin:-56px 12px 0;padding:16px;display:flex;align-items:center;gap:14px;background:rgba(30,30,33,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:16px;border:1px solid var(--line)}
+.medal{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:20px;color:#5c5c63;background:radial-gradient(circle at 35% 30%,#fafafa,#bdbdc4 55%,#8d8d95);box-shadow:inset 0 -2px 4px rgba(0,0,0,.25),0 2px 8px rgba(0,0,0,.4)}
+.loyal-mid{flex:1;min-width:0}
+.loyal-mid b{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.bar{height:5px;border-radius:3px;background:#3A3A3F;overflow:hidden}.bar i{display:block;height:100%;width:56%;background:#E8E8EC;border-radius:3px}
+.pts{display:flex;gap:10px;font-size:13px;font-weight:600}
+.pts span{display:flex;align-items:center;gap:5px}
+.dot-p{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;width:calc(100% - 24px);margin:14px 12px 0;height:48px;border-radius:12px;background:var(--card);font-weight:600;font-size:15px;border:1px solid var(--line);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.booking{margin:0 12px 10px;padding:12px 14px;width:calc(100% - 24px);text-align:left;display:block;transition:transform .15s}
+.booking:active{transform:scale(.985)}
+.booking .d{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;margin-bottom:8px}
+.badge-in{font-size:10px;font-weight:700;letter-spacing:.3px;color:var(--green);background:rgba(46,212,122,.12);padding:4px 7px;border-radius:5px;display:flex;align-items:center;gap:4px}
+.booking .b{display:flex;gap:18px;border-left:3px solid var(--green2);padding-left:12px}
+.booking .t{font-weight:600;font-size:17px;line-height:1.2}.booking .t small{display:block;color:var(--dim);font-weight:400;font-size:13px}
+.booking .n{font-weight:600;font-size:17px;line-height:1.2}.booking .n small{display:block;color:var(--dim);font-weight:400;font-size:13px;line-height:1.35}
+.news{margin:0 12px;overflow:hidden}
+.news-img{height:200px;background:url(ga-news.jpg) center 20%/cover}
+.news p{margin:0;padding:12px 14px 16px;color:#D0D0D5;font-size:14px;line-height:1.45}
+.news p b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+/* tab bar (glass) */
+.tabbar{position:absolute;left:12px;right:12px;bottom:22px;height:64px;padding:4px;display:flex;gap:2px;border-radius:32px;z-index:30;
+ background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 55%,rgba(255,255,255,.08));
+ -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.07),0 0 0 .5px rgba(255,255,255,.22),0 12px 30px rgba(0,0,0,.5);
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.tabbar.away{transform:translateY(120px);opacity:0}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:28px;color:#F5F5F7;font-size:10px;font-weight:500;transition:background .25s,color .25s}
+.tab svg{width:23px;height:23px}
+.tab.on{color:var(--green);background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.1)}
+.tab.on span{font-weight:600}
+.homeind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#EDEDED;z-index:41;pointer-events:none}
+/* class detail */
+.c-hero{position:relative;height:330px;background:center/cover;border-radius:0 0 22px 22px}
+.c-hero .back,.c-hero .heart{position:absolute;top:52px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,22,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15)}
+.c-hero .back{left:14px}.c-hero .heart{right:14px}
+.heart.on svg{fill:#FF375F;stroke:#FF375F}
+.c-body{padding:22px 18px 140px}
+.c-body h1{margin:0 0 16px;font-size:26px;font-weight:700;letter-spacing:-.3px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row svg{color:var(--dim)}
+.lbl{margin:20px 0 10px;font-size:14px;font-weight:600;color:var(--dim)}
+.who{display:flex;align-items:center;gap:12px;font-weight:600}
+.who i{width:36px;height:36px;border-radius:50%;background:center/cover}
+.desc{color:#C9C9CF;font-size:15px;line-height:1.55;margin:18px 0 0}
+.cta{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 34px;background:linear-gradient(180deg,rgba(17,17,19,0),var(--bg) 30%);z-index:25}
+.cta button{width:100%;height:52px;border-radius:14px;background:var(--green2);color:#062a14;font-weight:700;font-size:16px;transition:background .25s,transform .15s}
+.cta button:active{transform:scale(.98)}
+.cta button.booked{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.cta small{display:block;text-align:center;margin-top:10px;color:var(--dim);font-size:13px}
+/* coaching */
+.ctabs{display:flex;gap:28px;padding:0 4px}
+.ctabs button{padding:12px 4px 12px;font-size:16px;color:var(--dim);border-bottom:2px solid transparent;display:flex;align-items:center;gap:8px}
+.ctabs button.on{color:var(--text);border-color:var(--green)}
+.nb{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center}
+.p-hero{height:310px;background:url(ga-runners.jpg) center 30%/cover;position:relative}
+.p-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,var(--bg))}
+.prog{position:relative;z-index:2;margin:-70px 12px 0;padding:16px;display:block;width:calc(100% - 24px);text-align:left;background:rgba(30,30,33,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px}
+.prog .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:#D7D7DC}
+.prog .wk{display:flex;align-items:center;gap:14px;margin:12px 0 14px}
+.prog .wk b{display:block;font-size:22px;font-weight:600}
+.prog .wk small{color:var(--dim);font-size:12.5px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--dim)}
+.day i{width:100%;height:38px;border-radius:7px;background:#2E2E33;display:flex;align-items:center;justify-content:center;gap:3px;font-style:normal}
+.day i.today{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--red)}.dot.w{background:#E5E5EA}
+.ck{width:16px;height:16px;stroke:var(--green);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wo{margin:0 12px 10px;padding:12px;display:flex;align-items:center;gap:12px;width:calc(100% - 24px);text-align:left}
+.thumb{width:48px;height:48px;border-radius:9px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#2F3A33,#1F2622);color:var(--green)}
+.wo b{display:block;font-size:15px;font-weight:600}.wo small{color:var(--dim);font-size:13px}
+.chat{margin:0 12px 10px;padding:12px 14px;display:flex;align-items:center;gap:12px;width:calc(100% - 24px);text-align:left}
+.chat i{width:44px;height:44px;border-radius:50%;background:url(ga-coach.jpg) center/cover;flex:none}
+.chat div{flex:1;min-width:0}.chat b{display:block;font-size:16px}.chat small{display:block;color:#C9C9CF;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{margin:0 12px 10px;padding:14px;border:1px solid var(--line);border-radius:14px}
+.note b{display:block;font-size:15px}.note small{color:var(--dim);font-size:12.5px}
+.note p{margin:10px 0 0;color:#C9C9CF;font-size:14px;line-height:1.5}
+.addon{margin:0 12px 10px;padding:14px;display:flex;align-items:center;gap:14px;width:calc(100% - 24px);text-align:left}
+.addon .ic{width:40px;height:40px;border-radius:50%;background:#2A2F2C;display:grid;place-items:center;color:var(--green)}
+.addon div{flex:1}.addon b{display:block;font-size:16px;font-weight:600}.addon small{color:var(--dim);font-size:13px}
+.chev{color:var(--dim)}
+/* schedule */
+.week{margin:16px 12px 6px;padding:12px;border-radius:14px;background:var(--card)}
+.week .wh{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:12px}
+.week .wh button{width:26px;height:26px;border-radius:50%;background:#2E2E33;display:grid;place-items:center;color:var(--dim)}
+.week .days .day i.sel{background:#4A4A50}
+.dayh{margin:18px 14px 8px;font-size:14px;font-weight:600}
+.slot{margin:0 12px;padding:12px;display:flex;align-items:center;gap:12px;border-radius:14px;background:var(--card)}
+.slot.done{background:#183A26}
+.slot.today{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+.slot.empty{color:var(--mute);font-size:15px;padding:16px 14px}
+.slot div{flex:1}.slot b{display:block;font-size:15px;font-weight:600}.slot small{color:var(--dim);font-size:13px}
+/* book */
+.chips{display:flex;gap:8px;padding:14px 12px 4px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:9px 14px;border-radius:20px;background:var(--card);font-size:14px;font-weight:600;color:#D0D0D5;border:1px solid var(--line)}
+.chips button.on{background:var(--text);color:#111}
+.cls{margin:10px 12px 0;padding:10px;display:flex;align-items:center;gap:12px;width:calc(100% - 24px);text-align:left}
+.cls i{width:64px;height:64px;border-radius:10px;background:center/cover;flex:none}
+.cls div{flex:1}.cls b{display:block;font-size:16px;font-weight:600}.cls small{display:block;color:var(--dim);font-size:13px;line-height:1.4}
+.cls .tm{font-weight:700;font-size:15px;text-align:right}.cls .tm small{font-weight:500}
+.spots{color:var(--green)!important}.spots.low{color:#FF9F0A!important}
+/* toast */
+.toast{position:absolute;left:50%;top:58px;z-index:60;transform:translate(-50%,-20px);opacity:0;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:600;background:rgba(40,40,44,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);transition:all .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="status"><span>9:41</span><span style="display:flex;gap:6px;align-items:center">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.2 0 4.2.9 5.7 2.3l1.2-1.2A9.7 9.7 0 0 0 8 .8 9.7 9.7 0 0 0 1.1 3.6l1.2 1.2A8 8 0 0 1 8 2.5Zm0 3.4c1.3 0 2.5.5 3.4 1.3l1.2-1.2A6.5 6.5 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.3c-.5 0-1 .2-1.3.5L8 11l1.3-1.3c-.3-.3-.8-.5-1.3-.5Z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" fill-opacity=".4"/></svg></span></div>
+
+  <!-- HOME -->
+  <section class="screen" id="s-home" data-root="home">
+    <div class="hero"><div class="hero-top"><div class="brand">GoActive</div><div class="hero-actions">
+      <svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="avatar"></i></div></div></div>
+    <div class="loyal"><div class="medal">2</div><div class="loyal-mid"><b>Loyalty · Silver</b><div class="bar"><i></i></div></div>
+      <div class="pts"><span><i class="dot-p" style="background:#0A84FF">P</i>3,456</span><span><i class="dot-p" style="background:#FFC400;color:#5a3d00">★</i>124</span></div></div>
+    <button class="btn" data-go-tab="book">Book a class</button>
+    <div class="section-h"><h2>My bookings</h2><button class="link" data-go-tab="book">See all</button></div>
+    <button class="booking cardx" data-class="aerobic"><div class="d"><span>Monday 13 May</span><span class="badge-in"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CHECKED IN</span></div>
+      <div class="b"><div class="t">17:30<small>45 min</small></div><div class="n">Aerobic Dance<small>Sara Bengtsson<br>Studio 1</small></div></div></button>
+    <button class="booking cardx" data-class="spinning"><div class="d"><span>Tuesday 14 May</span></div>
+      <div class="b"><div class="t">17:30<small>30 min</small></div><div class="n">Spinning<small>Jonas Andersson<br>Cycle Studio</small></div></div></button>
+    <div class="section-h"><h2>News</h2><button class="link" style="color:var(--text);font-weight:500">See all</button></div>
+    <div class="news cardx"><div class="news-img"></div><p><b>5 ways to get more from your morning run</b>Small changes to warm-up, pace and recovery that make early sessions feel easier.</p></div>
+    <div class="pad-bottom"></div>
+  </section>
+
+  <!-- BOOK -->
+  <section class="screen hidden" id="s-book" data-root="book">
+    <div class="nav"><div class="nav-row"><h1>Book a class</h1></div></div>
+    <div class="chips"><button class="on">Today</button><button>Tue 14</button><button>Wed 15</button><button>Thu 16</button><button>Fri 17</button><button>Sat 18</button></div>
+    <div id="cls-list"></div>
+    <div class="pad-bottom"></div>
+  </section>
+
+  <!-- MY FITNESS / COACHING -->
+  <section class="screen hidden" id="s-fitness" data-root="fitness">
+    <div class="nav" style="padding-bottom:0"><div class="nav-row"><h1>Stronger Core, Level 2</h1></div>
+      <div class="ctabs"><button class="on">My coaching <span class="nb">5</span></button><button>Meet up</button></div></div>
+    <div class="p-hero"></div>
+    <button class="prog" data-push="schedule"><div class="top">Stronger Core, Level 2<svg class="i chev" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m9 18 6-6-6-6"/></svg></div>
+      <div class="wk"><svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#3A3A3F" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="35" transform="rotate(-90 18 18)"/></svg>
+        <div><b>Week 12 of 12</b><small>2 workouts remaining this week</small></div></div>
+      <div class="days" id="prog-days"></div></button>
+    <div class="section-h" style="margin-top:24px"><h2>Today</h2></div>
+    <button class="wo cardx" data-push="schedule"><span class="thumb"><svg class="i" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.66 21.51a2 2 0 1 1-2.83-2.83l-1.77 1.77a2 2 0 1 1-2.83-2.83l6.37-6.37a2 2 0 1 1 2.83 2.83l1.77-1.77a2 2 0 1 1 2.83 2.83z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.4 12.77a2 2 0 1 1-2.83-2.83l1.77-1.77a2 2 0 1 1-2.83-2.83l2.83-2.83a2 2 0 1 1 2.83 2.83l1.77-1.77a2 2 0 1 1 2.83 2.83z"/></svg></span><div><b>Core session</b><small>30 min · Strength training</small></div></button>
+    <div class="section-h" style="margin-top:18px"><h2>Coach</h2></div>
+    <button class="chat cardx"><i></i><div><b>Chat with Emma</b><small>Emma: Great work this week, keep it up for…</small></div><span class="nb">5</span><svg class="i chev" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="note"><b>Final week: finish strong</b><small>1 day ago</small><p>You've completed 11 weeks. This week we keep the volume steady and focus on form, so take your time on every rep.</p></div>
+    <div class="section-h" style="margin-top:18px"><h2>Add-ons</h2></div>
+    <button class="addon cardx"><span class="ic"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><b>Files</b><small>Program guide and nutrition plan</small></div><svg class="i chev" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button class="addon cardx"><span class="ic"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6 12h12"/><path d="M6 7v10"/><path d="M18 7v10"/><path d="M3 9v6"/><path d="M21 9v6"/></svg></span><div><b>Workouts</b><small>Exercise library with videos</small></div><svg class="i chev" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="pad-bottom"></div>
+  </section>
+
+  <!-- SCHEDULE (pushed) -->
+  <section class="screen hidden" id="s-schedule">
+    <div class="nav"><div class="nav-row"><button class="back" data-back aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h1>Workout schedule</h1></div></div>
+    <div class="week"><div class="wh"><button aria-label="Previous week"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="m15 18-6-6 6-6"/></svg></button>13 to 19 Jan<button aria-label="Next week"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="days" id="sched-days"></div></div>
+    <div id="sched-list"></div>
+    <div style="height:60px"></div>
+  </section>
+
+  <!-- CLASS DETAIL (pushed) -->
+  <section class="screen hidden" id="s-class">
+    <div class="c-hero" id="c-hero"><button class="back" data-back aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="heart" id="heart" aria-label="Save"><svg class="i" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button></div>
+    <div class="c-body">
+      <h1 id="c-name">Aerobic Dance</h1>
+      <div class="row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="c-when"></span></div>
+      <div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span id="c-spots"></span></div>
+      <div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span id="c-where"></span></div>
+      <div class="lbl">Instructor</div>
+      <div class="who"><i id="c-ins-img"></i><span id="c-ins"></span></div>
+      <p class="desc" id="c-desc"></p>
+    </div>
+    <div class="cta"><button id="book-btn">Book</button><small id="book-note">Included in your membership</small></div>
+  </section>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab on" data-tab="home"><svg class="i" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button>
+    <button class="tab" data-tab="fitness"><svg class="i" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span>My fitness</span></button>
+    <button class="tab" data-tab="book"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>Book</span></button>
+    <button class="tab" data-tab="discover"><svg class="i" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg><span>Discover</span></button>
+    <button class="tab" data-tab="social"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg><span>Social</span></button>
+  </nav>
+  <div class="homeind"></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+(function(){
+  var CLASSES={
+    aerobic:{name:'Aerobic Dance',img:'ga-aerobic.jpg',pos:'center 20%',when:'Mon 13 May · 17:30 · 45 min',time:'17:30',dur:'45 min',spots:12,cap:25,where:'City Centre · Studio 1',ins:'Sara Bengtsson',insImg:'ga-instructor.jpg',desc:'A high-energy dance workout to upbeat music. The choreography is easy to follow and builds stamina and coordination. No dance experience needed.'},
+    spinning:{name:'Spinning',img:'ga-gym.jpg',pos:'center 30%',when:'Tue 14 May · 17:30 · 30 min',time:'17:30',dur:'30 min',spots:4,cap:20,where:'City Centre · Cycle Studio',ins:'Jonas Andersson',insImg:'ga-avatar.jpg',desc:'Indoor cycling with intervals and climbs. You set the resistance, so it works for every fitness level.'},
+    run:{name:'Run Club',img:'ga-runners.jpg',pos:'center 30%',when:'Mon 13 May · 18:30 · 60 min',time:'18:30',dur:'60 min',spots:9,cap:30,where:'Meet at the main entrance',ins:'Emma Lind',insImg:'ga-coach.jpg',desc:'A social 5 to 8 km run at a conversational pace, with a short technique drill before we head out.'},
+    combat:{name:'Body Combat',img:'ga-gym.jpg',pos:'center 25%',when:'Mon 13 May · 19:00 · 45 min',time:'19:00',dur:'45 min',spots:6,cap:24,where:'City Centre · Studio 2',ins:'Jonas Andersson',insImg:'ga-avatar.jpg',desc:'Martial-arts-inspired cardio set to music. Punches, kicks and knee strikes in short rounds, great for burning off a long day.'},
+    hiit:{name:'Morning HIIT',img:'ga-news.jpg',pos:'center 20%',when:'Mon 13 May · 07:00 · 30 min',time:'07:00',dur:'30 min',spots:2,cap:16,where:'City Centre · Studio 2',ins:'Emma Lind',insImg:'ga-coach.jpg',desc:'Short, intense intervals to start the day. Expect bodyweight moves, kettlebells and plenty of energy.'}
+  };
+  var booked={aerobic:true,spinning:true};
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var ck='<svg class="ck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+  var red='<span class="dot"></span>', wht='<span class="dot w"></span>';
+  // program week: one state per day: check = done, red dot = missed, grey dot = upcoming
+  var week=[['M',ck],['T',red],['W',ck],['T',ck,'today'],['F',wht],['S',''],['S',wht]];
+  $('#prog-days').innerHTML=week.map(function(d){return '<div class="day"><i class="'+(d[2]||'')+'">'+d[1]+'</i>'+d[0]+'</div>'}).join('');
+  var sweek=[['M',red],['T',ck],['W',ck,'sel'],['T',''],['F',wht],['S',''],['S',wht]];
+  $('#sched-days').innerHTML=sweek.map(function(d){return '<div class="day"><i class="'+(d[2]||'')+'">'+d[1]+'</i>'+d[0]+'</div>'}).join('');
+  var sl=[['Monday, 13 Jan','Core session','missed'],['Tuesday, 14 Jan','Core session','done'],['Wednesday, 15 Jan',null],['Thursday, 16 Jan','Core session','today'],['Friday, 17 Jan',null],['Saturday, 18 Jan','Mobility flow','up'],['Sunday, 19 Jan',null]];
+  var thumb='<span class="thumb"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/><path d="M6 7v10"/><path d="M18 7v10"/><path d="M3 9v6"/><path d="M21 9v6"/></svg></span>';
+  $('#sched-list').innerHTML=sl.map(function(s){
+    if(!s[1])return '<div class="dayh">'+s[0]+'</div><div class="slot empty">Nothing planned</div>';
+    var st=s[2], end=st==='missed'?red:st==='done'?ck:st==='up'?wht:'';
+    return '<div class="dayh">'+s[0]+'</div><div class="slot '+(st==='done'?'done':st==='today'?'today':'')+'">'+thumb+'<div><b>'+s[1]+'</b><small>30 min · '+(s[1]==='Mobility flow'?'Mobility':'Strength training')+(st==='today'?' · Today':'')+'</small></div>'+end+'</div>';
+  }).join('');
+  $('#cls-list').innerHTML=['hiit','run','combat'].map(function(k){var c=CLASSES[k];var left=c.cap-c.spots;
+    return '<button class="cls cardx" data-class="'+k+'"><i style="background-image:url('+c.img+');background-position:'+c.pos+'"></i><div><b>'+c.name+'</b><small>'+c.ins+'</small><small class="spots'+(c.spots<=4?' low':'')+'">'+c.spots+' spots left</small></div><div class="tm">'+c.time+'<small>'+c.dur+'</small></div></button>'}).join('');
+
+  var stack=[], root='home', toastT;
+  function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show')},1700);}
+  function showRoot(name){
+    if(name==='discover'||name==='social'){toast((name==='discover'?'Discover':'Social')+' isn’t part of this prototype');return;}
+    while(stack.length){var s=stack.pop();s.classList.add('hidden');s.classList.add('off-right');}
+    $$('[data-root]').forEach(function(s){var on=s.getAttribute('data-root')===name;s.classList.toggle('hidden',!on);s.classList.remove('off-left');if(on&&root===name)s.scrollTo({top:0,behavior:'smooth'});});
+    root=name;
+    $$('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-tab')===name)});
+    $('#tabbar').classList.remove('away');
+  }
+  function current(){return stack.length?stack[stack.length-1]:$('[data-root="'+root+'"]');}
+  function push(id){
+    var from=current(), to=$('#s-'+id);
+    to.scrollTop=0; to.classList.remove('hidden'); to.classList.add('off-right');
+    void to.offsetWidth;
+    to.classList.remove('off-right'); from.classList.add('off-left');
+    stack.push(to);
+    $('#tabbar').classList.add('away');
+  }
+  function back(){
+    if(!stack.length)return;
+    var cur=stack.pop(), prev=current();
+    cur.classList.add('off-right'); prev.classList.remove('off-left');
+    setTimeout(function(){cur.classList.add('hidden')},420);
+    if(!stack.length)$('#tabbar').classList.remove('away');
+  }
+  var curClass=null;
+  function renderBook(){
+    var c=CLASSES[curClass], b=!!booked[curClass], btn=$('#book-btn');
+    $('#c-spots').textContent=(c.spots-(b&&curClass!=='aerobic'?1:0))+'/'+c.cap+' spots left';
+    btn.textContent=b?'Booked ✓  ·  Cancel booking':'Book';
+    btn.classList.toggle('booked',b);
+    $('#book-note').textContent=b?'You’ll get a reminder 2 hours before':'Included in your membership';
+  }
+  function openClass(k){
+    curClass=k; var c=CLASSES[k];
+    $('#c-hero').style.backgroundImage='url('+c.img+')'; $('#c-hero').style.backgroundPosition=c.pos;
+    $('#c-name').textContent=c.name; $('#c-when').textContent=c.when; $('#c-where').textContent=c.where;
+    $('#c-ins').textContent=c.ins; $('#c-ins-img').style.backgroundImage='url('+c.insImg+')'; $('#c-desc').textContent=c.desc;
+    $('#heart').classList.remove('on'); renderBook(); push('class');
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t)return;
+    if(t.hasAttribute('data-tab'))return showRoot(t.getAttribute('data-tab'));
+    if(t.hasAttribute('data-go-tab'))return showRoot(t.getAttribute('data-go-tab'));
+    if(t.hasAttribute('data-back'))return back();
+    if(t.hasAttribute('data-push'))return push(t.getAttribute('data-push'));
+    if(t.hasAttribute('data-class'))return openClass(t.getAttribute('data-class'));
+    if(t.id==='heart'){t.classList.toggle('on');return toast(t.classList.contains('on')?'Saved to favourites':'Removed from favourites');}
+    if(t.id==='book-btn'){booked[curClass]=!booked[curClass];renderBook();return toast(booked[curClass]?'You’re booked!':'Booking cancelled');}
+    if(t.parentElement&&t.parentElement.classList.contains('chips')){$$('.chips button').forEach(function(b){b.classList.toggle('on',b===t)});return;}
+    if(t.parentElement&&t.parentElement.classList.contains('ctabs')){if(t.textContent.indexOf('Meet')>-1)toast('Meet up isn’t part of this prototype');return;}
+  });
+})();
+</script>
+</body>
+</html>

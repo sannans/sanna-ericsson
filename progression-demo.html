@@ -1,0 +1,1258 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progression Instructor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root {
+    --bg:   #000000;
+    --bg-1: #1C1C1E;
+    --bg-2: #2C2C2E;
+    --bg-3: #3A3A3C;
+    --line:   rgba(84,84,88,0.65);
+    --line-2: rgba(84,84,88,0.45);
+    --text:      #FFFFFF;
+    --text-dim:  rgba(235,235,245,0.6);
+    --text-mute: rgba(235,235,245,0.3);
+    --accent:      #0A84FF;
+    --accent-ink:  #FFFFFF;
+    --accent-dim:  rgba(10,132,255,0.2);
+    --accent-line: rgba(10,132,255,0.38);
+    --warn:      #FF9F0A;
+    --warn-ink:  #3b2000;
+    --warn-dim:  rgba(255,159,10,0.18);
+    --danger:    #FF453A;
+    --danger-ink: #3b0808;
+    --danger-dim: rgba(255,69,58,0.18);
+    --info:     #0A84FF;
+    --info-dim: rgba(10,132,255,0.18);
+    --a0:    #48484A;
+    --a1:    #FF9F0A;
+    --a1-ink: #3b2000;
+    --a2:    #FFD60A;
+    --a3:    #30D158;
+    --pad-lg: 20px;
+    --pad:    16px;
+    --pad-sm: 12px;
+    --pad-xs:  8px;
+    --row-h:  56px;
+    --radius-lg: 16px;
+    --radius:    12px;
+    --radius-sm: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    --font-serif: 'New York', 'Iowan Old Style', Georgia, serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Courier New', monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg:    #F2F2F7;
+      --bg-1:  #FFFFFF;
+      --bg-2:  #F2F2F7;
+      --bg-3:  #E5E5EA;
+      --line:   rgba(60,60,67,0.29);
+      --line-2: rgba(60,60,67,0.18);
+      --text:      #000000;
+      --text-dim:  rgba(60,60,67,0.6);
+      --text-mute: rgba(60,60,67,0.3);
+      --accent:      #007AFF;
+      --accent-ink:  #FFFFFF;
+      --accent-dim:  rgba(0,122,255,0.15);
+      --accent-line: rgba(0,122,255,0.35);
+      --a0:  #C7C7CC;
+      --a1:  #FF9500;
+      --a3:  #34C759;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg:    #F2F2F7;
+    --bg-1:  #FFFFFF;
+    --bg-2:  #F2F2F7;
+    --bg-3:  #E5E5EA;
+    --line:   rgba(60,60,67,0.29);
+    --line-2: rgba(60,60,67,0.18);
+    --text:      #000000;
+    --text-dim:  rgba(60,60,67,0.6);
+    --text-mute: rgba(60,60,67,0.3);
+    --accent:      #007AFF;
+    --accent-ink:  #FFFFFF;
+    --accent-dim:  rgba(0,122,255,0.15);
+    --accent-line: rgba(0,122,255,0.35);
+    --a0:  #C7C7CC;
+    --a1:  #FF9500;
+    --a3:  #34C759;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  [data-density="compact"] {
+    --pad-lg: 14px; --pad: 12px; --pad-sm: 8px; --pad-xs: 6px;
+    --row-h: 46px; --radius-lg: 14px; --radius: 11px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overscroll-behavior: none;
+  }
+  button { font-family: inherit; color: inherit; }
+  input, textarea { font-family: inherit; color: inherit; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 8px; }
+  .hair { border: 1px solid var(--line); }
+  .card { background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius); }
+  :focus { outline: none; }
+  button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes slideUp { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.45; } 100% { transform: scale(1.9); opacity: 0; } }
+  .name-link:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+  .name-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .seg-pill { transition: transform .32s cubic-bezier(.2,.8,.2,1), width .32s cubic-bezier(.2,.8,.2,1); }
+  .arc-bg { stroke: var(--line-2); }
+  .arc-fg { stroke: var(--accent); transition: stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1); }
+  .t-row { transition: background .16s, transform .16s; }
+  .t-row:active { transform: scale(0.995); }
+  .pulse-dot { position: relative; }
+  .pulse-dot::before { content: ''; position: absolute; inset: -4px; border-radius: 9999px; background: currentColor; opacity: 0.25; animation: pulseRing 2s ease-out infinite; }
+  #root { min-height: 100vh; }
+  * { -webkit-tap-highlight-color: transparent; }
+  .tweaks-panel { position: fixed; right: 16px; bottom: 16px; z-index: 9999; width: 288px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.45); font-size: 13px; }
+  .tweaks-panel h4 { margin: 0 0 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mute); font-weight: 600; }
+  .tweaks-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tweaks-btn { flex: 1; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text-dim); cursor: pointer; font-size: 12px; transition: all .15s; }
+  .tweaks-btn[aria-pressed="true"] { background: var(--accent-dim); border-color: var(--accent-line); color: var(--text); }
+  .swatch { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all .15s; }
+  .swatch[aria-pressed="true"] { border-color: var(--text); transform: scale(1.1); }
+  .app-shell { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 720px) { .app-shell { padding: 0; } }
+  a { color: inherit; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
+  .btn:hover { background: var(--bg-2); }
+  .btn:active { transform: scale(0.98); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.06); background: var(--accent); }
+  .btn.ghost { border-color: transparent; color: var(--text-dim); }
+  .btn.ghost:hover { color: var(--text); background: var(--bg-2); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); color: var(--text-dim); }
+  @media (max-width: 600px) { .app-shell { padding: 0; } }
+</style>
+
+<div id="root"></div>
+
+<script>
+const TWEAK_DEFAULTS = { "theme": "dark", "accent": "blue", "density": "comfortable", "viewport": "auto" };
+window.__TWEAKS__ = { ...TWEAK_DEFAULTS };
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<script type="text/babel">
+// ── data.jsx ─────────────────────────────────────────────────
+const TODAY = new Date(2026, 3, 23);
+const fmtDateLong = (d) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+const fmtDateShort = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtTime = (d) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+function daysAgo(n) { const d = new Date(TODAY); d.setDate(d.getDate() - n); return d; }
+function daysAhead(n) { const d = new Date(TODAY); d.setDate(d.getDate() + n); return d; }
+const BADGES = [
+  { n: 1, name: 'Duckling',   color: '#7dd3fc', ink: '#082f49' },
+  { n: 2, name: 'Turtle',     color: '#86efac', ink: '#052e16' },
+  { n: 3, name: 'Otter',      color: '#fcd34d', ink: '#422006' },
+  { n: 4, name: 'Seal',       color: '#fdba74', ink: '#431407' },
+  { n: 5, name: 'Dolphin',    color: '#f9a8d4', ink: '#500724' },
+  { n: 6, name: 'Shark',      color: '#c4b5fd', ink: '#2e1065' },
+  { n: 7, name: 'Stingray',   color: '#67e8f9', ink: '#083344' },
+  { n: 8, name: 'Barracuda',  color: '#fca5a5', ink: '#450a0a' },
+  { n: 9, name: 'Marlin',     color: '#a5b4fc', ink: '#1e1b4b' },
+  { n: 10, name: 'Orca',      color: '#e5e7eb', ink: '#111827' },
+];
+const SKILL_DESCRIPTIONS = {
+  'Submerge head': 'Whole head fully under the surface for at least 3 seconds.',
+  'Blow bubbles': 'Exhale through nose and mouth with face submerged for 5+ seconds.',
+  'Retrieve submerged object': 'Pick up a sinking toy from waist-deep water without help.',
+  'Jump from edge': 'Confident jump in to chest-deep water, surface unaided and turn back to the wall.',
+  'Float on back 5s': 'Independent back float, ears in the water, hips at the surface, hold for 5 seconds.',
+  'Submerge & open eyes': 'Submerge fully and open eyes underwater. Identify a colour or held-up fingers.',
+  'Retrieve at 1m depth': 'Retrieve an object from approximately 1 m depth.',
+  'Glide on front 2m': 'Push off from the wall in a streamlined glide on front for at least 2 m.',
+  'Back float 10s': 'Relaxed back float for 10 s, no sculling.',
+  'Kick with board 5m': 'Flutter kick with a board for 5 m.',
+  'Glide on back 3m': 'Push off and glide on back for 3 m.',
+  'Kick on front 10m': 'Continuous flutter kick on front for 10 m.',
+  'Jump & recover': 'Jump into deep water, surface unaided, recover to a float.',
+  'Tread water 15s': 'Tread water in deep end for 15 s.',
+  'Forward roll': 'Tucked forward somersault in chest-deep water.',
+  'Front crawl arms 5m': 'Continuous front crawl arm action for 5 m.',
+  'Breaststroke legs 5m': 'Breaststroke kick with board for 5 m. Symmetrical, no scissor.',
+  'Glide & kick 10m': 'Push-and-glide followed by flutter kick to cover 10 m.',
+  'Back crawl start': 'Start back crawl from a push-off, alternating arms, for 5 m.',
+  'Sculling hands': 'Stationary sculling on back, hands describe figure-8 at the hips.',
+  '10m front crawl with bilateral breathing': 'Continuous front crawl over 10 m breathing on both sides every 3 strokes.',
+  'Somersault forward or backwards': 'Tucked forward or backward somersault in chest-deep water.',
+  '10m breast stroke with aids. Pull, kick and glide': '10 m of breaststroke using a pull-buoy or board.',
+  '10m head first scull with tub rotation': 'Head-first sculling on back for 10 m, then a controlled tuck rotation.',
+  'Surface dive to 1.5m': 'Tuck or pike surface dive to approximately 1.5 m depth.',
+  '25m front crawl': 'Continuous front crawl for 25 m without stopping.',
+  '15m breaststroke': '15 m of breaststroke with legal timing.',
+  'Back crawl 15m': '15 m of back crawl, alternating arms.',
+  'Sculling on back 10m': 'Sculling on back for 10 m.',
+  'Tread water 60s': 'Tread water in deep end for 60 seconds.',
+  '50m front crawl': '50 m of front crawl without stopping.',
+  '25m breaststroke legal': '25 m of breaststroke with legal stroke and turn timing.',
+  'Butterfly kick 10m': '10 m of butterfly kick on front.',
+  'Starting dive': 'Starting dive from the edge into a streamlined entry.',
+  'Rescue unconscious partner 10m': 'Tow an unconscious partner 10 m using a recognised lifesaving hold.',
+};
+const SKILLS_BY_LEVEL = {
+  '1-1': ['Submerge head', 'Blow bubbles', 'Retrieve submerged object', 'Jump from edge', 'Float on back 5s'],
+  '1-2': ['Submerge & open eyes', 'Retrieve at 1m depth', 'Glide on front 2m', 'Back float 10s', 'Kick with board 5m'],
+  '1-3': ['Glide on back 3m', 'Kick on front 10m', 'Jump & recover', 'Tread water 15s', 'Forward roll'],
+  '2-1': ['Front crawl arms 5m', 'Breaststroke legs 5m', 'Glide & kick 10m', 'Back crawl start', 'Sculling hands'],
+  '3-1': ['10m front crawl with bilateral breathing', 'Somersault forward or backwards', '10m breast stroke with aids. Pull, kick and glide', '10m head first scull with tub rotation', 'Surface dive to 1.5m'],
+  '3-2': ['25m front crawl', '15m breaststroke', 'Back crawl 15m', 'Sculling on back 10m', 'Tread water 60s'],
+  '3-3': ['50m front crawl', '25m breaststroke legal', 'Butterfly kick 10m', 'Starting dive', 'Rescue unconscious partner 10m'],
+};
+const AV = { teal:'#5eead4', sky:'#7dd3fc', blue:'#93c5fd', indigo:'#a5b4fc', violet:'#c4b5fd', pink:'#f9a8d4', rose:'#fda4af', slate:'#cbd5e1' };
+const PARTICIPANTS_RAW = [
+  { id: 'p1', name: 'Ella Thompson',  age: 7, level: '3-1', avatar: AV.teal },
+  { id: 'p2', name: 'Michael Smith',  age: 6, level: '3-1', avatar: AV.indigo, note: 'Needs extra encouragement in the water. Parents have requested a gentle approach.' },
+  { id: 'p3', name: 'Wilma McArdle',  age: 8, level: '3-1', avatar: AV.violet },
+  { id: 'p4', name: 'Sara Ford',      age: 7, level: '3-1', avatar: AV.rose, status: {kind:'unpaid',reason:'No direct debit mandate'} },
+  { id: 'p9', name: 'Jack Wilson',    age: 7, level: '3-1', avatar: AV.sky },
+  { id: 'p10', name: 'Isla Patel',    age: 8, level: '3-1', avatar: AV.pink, note: 'Peanut allergy: EpiPen in red bag by the poolside.' },
+  { id: 'p11', name: 'Harry Evans',   age: 6, level: '3-1', avatar: AV.slate, status: {kind:'ending',weeks:1,lastDate:'30 Apr'} },
+  { id: 'p5', name: 'Liam Hughes',    age: 7, level: '3-1', avatar: AV.sky },
+  { id: 'p6', name: 'Noah Chen',      age: 6, level: '3-1', avatar: AV.blue },
+  { id: 'p7', name: 'Ava Roberts',    age: 8, level: '3-1', avatar: AV.pink, status: {kind:'unpaid',reason:'Overdue invoice'} },
+  { id: 'p8', name: 'Oscar Davies',   age: 7, level: '3-1', avatar: AV.slate, note: 'Mild asthma: inhaler in locker 12.' },
+  { id: 'p12', name: 'Freya Walker',  age: 7, level: '3-1', avatar: AV.teal },
+  { id: 'p13', name: 'George Khan',   age: 8, level: '3-1', avatar: AV.indigo },
+  { id: 'p14', name: 'Poppy Bennett', age: 6, level: '3-1', avatar: AV.violet, status: {kind:'ending',weeks:2,lastDate:'7 May'} },
+  { id: 'q1', name: 'Elsie Morgan',   age: 5, level: '1-1', avatar: AV.teal },
+  { id: 'q2', name: 'Alfie Ward',     age: 5, level: '1-1', avatar: AV.indigo, note: 'Nervous about jumping in. Let him hold the wall at first.' },
+  { id: 'q3', name: 'Rosie Hall',     age: 4, level: '1-1', avatar: AV.sky, status: {kind:'ending',weeks:1,lastDate:'30 Apr'} },
+  { id: 'q4', name: 'Leo Turner',     age: 5, level: '1-1', avatar: AV.violet },
+  { id: 'q5', name: 'Ivy Shaw',       age: 4, level: '1-1', avatar: AV.rose },
+  { id: 'q6', name: 'Arlo Price',     age: 5, level: '1-1', avatar: AV.blue },
+  { id: 'r1', name: 'Amelia Scott',   age: 9, level: '3-2', avatar: AV.pink },
+  { id: 'r2', name: 'Elliot Green',   age:10, level: '3-2', avatar: AV.blue, note: 'Wears glasses: prescription goggles in his kit bag.' },
+  { id: 'r3', name: 'Mia Lewis',      age: 9, level: '3-2', avatar: AV.rose, status: {kind:'ending',weeks:1,lastDate:'1 May'} },
+  { id: 'r4', name: 'Oliver Baker',   age: 9, level: '3-2', avatar: AV.teal },
+  { id: 'r5', name: 'Grace Ali',      age:10, level: '3-2', avatar: AV.violet },
+  { id: 'r6', name: 'Theo Wright',    age: 9, level: '3-2', avatar: AV.slate },
+];
+function mkSession({ id, title, level, date, start, end, facility, lane, participants, status }) {
+  const [sh, sm] = start.split(':').map(Number);
+  const [eh, em] = end.split(':').map(Number);
+  const s = new Date(date); s.setHours(sh, sm);
+  const e = new Date(date); e.setHours(eh, em);
+  return { id, title, level, start: s, end: e, facility, lane, participants, status: status || 'upcoming' };
+}
+const SESSIONS = [
+  mkSession({ id: 's1', title: 'Badge 3 · Level 1', level: '3-1', date: TODAY,         start: '16:00', end: '16:45', facility: 'Riverside Pool', lane: 'Lane 2', participants: ['p1','p2','p3','p4','p9','p10','p11'], status: 'live' }),
+  mkSession({ id: 's2', title: 'Badge 3 · Level 1', level: '3-1', date: TODAY,         start: '17:00', end: '17:45', facility: 'Riverside Pool', lane: 'Lane 2', participants: ['p5','p6','p7','p8','p12','p13','p14'] }),
+  mkSession({ id: 's3', title: 'Duckling · Level 1', level: '1-1', date: TODAY,        start: '15:00', end: '15:30', facility: 'Riverside Pool', lane: 'Lane 1', participants: ['q1','q2','q3','q4','q5','q6'], status: 'done' }),
+  mkSession({ id: 's4', title: 'Badge 3 · Level 2', level: '3-2', date: daysAhead(1),  start: '16:00', end: '16:45', facility: 'Riverside Pool', lane: 'Lane 3', participants: ['r1','r2','r3','r4','r5','r6'] }),
+  mkSession({ id: 's5', title: 'Badge 3 · Level 1', level: '3-1', date: daysAhead(2),  start: '16:00', end: '16:45', facility: 'Riverside Pool', lane: 'Lane 2', participants: ['p1','p2','p3','p4','p9','p10','p11'] }),
+  mkSession({ id: 's6', title: 'Duckling · Level 1', level: '1-1', date: daysAhead(3), start: '15:00', end: '15:30', facility: 'Riverside Pool', lane: 'Lane 1', participants: ['q1','q2','q3','q4','q5','q6'] }),
+  mkSession({ id: 's7', title: 'Badge 3 · Level 1', level: '3-1', date: daysAhead(7),  start: '16:00', end: '16:45', facility: 'Riverside Pool', lane: 'Lane 2', participants: ['p1','p2','p3','p4','p9','p10','p11'] }),
+  mkSession({ id: 's8', title: 'Badge 3 · Level 2', level: '3-2', date: daysAhead(8),  start: '16:00', end: '16:45', facility: 'Riverside Pool', lane: 'Lane 3', participants: ['r1','r2','r3','r4','r5','r6'] }),
+  mkSession({ id: 's9', title: 'Badge 3 · Level 1', level: '3-1', date: daysAhead(14), start: '16:00', end: '16:45', facility: 'Riverside Pool', lane: 'Lane 2', participants: ['p1','p2','p3','p4','p9','p10','p11'] }),
+];
+function seedAssessments() {
+  const out = {};
+  const set = (sid, pid, level, idx, state, when) => { out[`${pid}:${level}:${idx}`] = { state, lastAssessed: when }; };
+  set(null,'p1','3-1',0,3,daysAgo(14)); set(null,'p1','3-1',1,3,daysAgo(14)); set(null,'p1','3-1',2,2,daysAgo(7)); set(null,'p1','3-1',3,3,daysAgo(7)); set(null,'p1','3-1',4,2,daysAgo(3));
+  set(null,'p2','3-1',0,1,daysAgo(14)); set(null,'p2','3-1',1,2,daysAgo(14)); set(null,'p2','3-1',2,1,daysAgo(7)); set(null,'p2','3-1',3,2,daysAgo(7));
+  set(null,'p3','3-1',0,3,daysAgo(14)); set(null,'p3','3-1',1,2,daysAgo(14)); set(null,'p3','3-1',2,2,daysAgo(7)); set(null,'p3','3-1',3,1,daysAgo(7)); set(null,'p3','3-1',4,1,daysAgo(3));
+  set(null,'p4','3-1',0,2,daysAgo(14)); set(null,'p4','3-1',1,2,daysAgo(14)); set(null,'p4','3-1',2,1,daysAgo(7)); set(null,'p4','3-1',4,1,daysAgo(3));
+  set(null,'p9','3-1',0,3,daysAgo(14)); set(null,'p9','3-1',1,3,daysAgo(14)); set(null,'p9','3-1',2,2,daysAgo(7)); set(null,'p9','3-1',3,2,daysAgo(7)); set(null,'p9','3-1',4,1,daysAgo(3));
+  set(null,'p10','3-1',0,2,daysAgo(14)); set(null,'p10','3-1',1,3,daysAgo(14)); set(null,'p10','3-1',2,2,daysAgo(7)); set(null,'p10','3-1',3,1,daysAgo(7));
+  set(null,'p11','3-1',0,2,daysAgo(14)); set(null,'p11','3-1',1,1,daysAgo(14)); set(null,'p11','3-1',2,2,daysAgo(7)); set(null,'p11','3-1',3,1,daysAgo(7)); set(null,'p11','3-1',4,1,daysAgo(3));
+  set(null,'p5','3-1',0,2,daysAgo(14)); set(null,'p5','3-1',1,2,daysAgo(14)); set(null,'p5','3-1',2,1,daysAgo(7)); set(null,'p5','3-1',3,1,daysAgo(7));
+  set(null,'p6','3-1',0,3,daysAgo(14)); set(null,'p6','3-1',1,2,daysAgo(14)); set(null,'p6','3-1',2,2,daysAgo(7)); set(null,'p6','3-1',3,1,daysAgo(7)); set(null,'p6','3-1',4,1,daysAgo(3));
+  set(null,'p7','3-1',0,2,daysAgo(14)); set(null,'p7','3-1',1,1,daysAgo(14)); set(null,'p7','3-1',2,1,daysAgo(7)); set(null,'p7','3-1',4,1,daysAgo(3));
+  set(null,'p8','3-1',0,3,daysAgo(14)); set(null,'p8','3-1',1,2,daysAgo(14)); set(null,'p8','3-1',2,1,daysAgo(7)); set(null,'p8','3-1',3,1,daysAgo(7));
+  set(null,'p12','3-1',0,3,daysAgo(14)); set(null,'p12','3-1',1,3,daysAgo(14)); set(null,'p12','3-1',2,2,daysAgo(7)); set(null,'p12','3-1',3,1,daysAgo(7)); set(null,'p12','3-1',4,1,daysAgo(3));
+  set(null,'p13','3-1',0,2,daysAgo(14)); set(null,'p13','3-1',1,2,daysAgo(14)); set(null,'p13','3-1',2,2,daysAgo(7)); set(null,'p13','3-1',3,1,daysAgo(7));
+  set(null,'p14','3-1',0,2,daysAgo(14)); set(null,'p14','3-1',1,1,daysAgo(14)); set(null,'p14','3-1',2,1,daysAgo(7)); set(null,'p14','3-1',3,1,daysAgo(7));
+  return out;
+}
+
+// ── icons.jsx ────────────────────────────────────────────────
+function Icon({ name, size = 20, stroke = 1.6, style }) {
+  const s = { width: size, height: size, display: 'inline-block', verticalAlign: 'middle', ...style };
+  const p = { fill: 'none', stroke: 'currentColor', strokeWidth: stroke, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  switch (name) {
+    case 'back':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M15 18l-6-6 6-6"/></svg>;
+    case 'forward':  return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M9 6l6 6-6 6"/></svg>;
+    case 'calendar': return <svg viewBox="0 0 24 24" style={s}><rect {...p} x="3" y="5" width="18" height="16" rx="2"/><path {...p} d="M3 9h18M8 3v4M16 3v4"/></svg>;
+    case 'clock':    return <svg viewBox="0 0 24 24" style={s}><circle {...p} cx="12" cy="12" r="9"/><path {...p} d="M12 7v5l3 2"/></svg>;
+    case 'users':    return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle {...p} cx="9" cy="7" r="4"/><path {...p} d="M22 21v-2a4 4 0 00-3-3.87M16 3.13A4 4 0 0116 11"/></svg>;
+    case 'pin':      return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle {...p} cx="12" cy="10" r="2.5"/></svg>;
+    case 'logout':   return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>;
+    case 'search':   return <svg viewBox="0 0 24 24" style={s}><circle {...p} cx="11" cy="11" r="7"/><path {...p} d="M21 21l-4.3-4.3"/></svg>;
+    case 'sort':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M3 6h18M6 12h12M10 18h4"/></svg>;
+    case 'filter':   return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M3 5h18l-7 9v5l-4 2v-7L3 5z"/></svg>;
+    case 'alert':    return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M10.3 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>;
+    case 'card':     return <svg viewBox="0 0 24 24" style={s}><rect {...p} x="2" y="5" width="20" height="14" rx="2"/><path {...p} d="M2 10h20M6 15h3"/></svg>;
+    case 'check':    return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M20 6L9 17l-5-5"/></svg>;
+    case 'x':        return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M18 6L6 18M6 6l12 12"/></svg>;
+    case 'chevronDown':  return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M6 9l6 6 6-6"/></svg>;
+    case 'chevronUp':    return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M18 15l-6-6-6 6"/></svg>;
+    case 'chevronRight': return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M9 6l6 6-6 6"/></svg>;
+    case 'grid':     return <svg viewBox="0 0 24 24" style={s}><rect {...p} x="3" y="3" width="7" height="7" rx="1"/><rect {...p} x="14" y="3" width="7" height="7" rx="1"/><rect {...p} x="3" y="14" width="7" height="7" rx="1"/><rect {...p} x="14" y="14" width="7" height="7" rx="1"/></svg>;
+    case 'book':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM6 17h13"/></svg>;
+    case 'move':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>;
+    case 'wifi-off': return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.58 9M1.42 9a15.91 15.91 0 014.7-2.88M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>;
+    case 'wifi':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M5 12.55a11 11 0 0114 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>;
+    case 'refresh':  return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>;
+    case 'history':  return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M1 4v6h6M3.51 15a9 9 0 102.13-9.36L1 10"/><path {...p} d="M12 7v5l4 2"/></svg>;
+    case 'trophy':   return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M6 9a6 6 0 0012 0V3H6v6zM4 5H2v2a4 4 0 004 4M20 5h2v2a4 4 0 01-4 4M12 15v4M8 21h8"/></svg>;
+    case 'sparkle':  return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/></svg>;
+    case 'wave':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 7c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>;
+    case 'more':     return <svg viewBox="0 0 24 24" style={s}><circle {...p} cx="12" cy="5" r="1"/><circle {...p} cx="12" cy="12" r="1"/><circle {...p} cx="12" cy="19" r="1"/></svg>;
+    case 'undo':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M3 7v6h6M3 13a9 9 0 103-7.7L3 8"/></svg>;
+    case 'note':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path {...p} d="M14 2v6h6M8 13h8M8 17h5"/></svg>;
+    case 'plus':     return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M12 5v14M5 12h14"/></svg>;
+    case 'minus':    return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M5 12h14"/></svg>;
+    case 'cloud':    return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>;
+    case 'cloud-off':return <svg viewBox="0 0 24 24" style={s}><path {...p} d="M22.61 16.95A5 5 0 0018 10h-1.26a8 8 0 00-7.05-6M5 5a8 8 0 004 15h9a5 5 0 001.7-.3M1 1l22 22"/></svg>;
+    case 'settings': return <svg viewBox="0 0 24 24" style={s}><circle {...p} cx="12" cy="12" r="3"/><path {...p} d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>;
+    default: return null;
+  }
+}
+
+// ── primitives.jsx ───────────────────────────────────────────
+const ASSESS_STATES = [
+  { key: 0, label: 'Not assessed', short: 'Not',      color: 'var(--a0)', ink: '#fff' },
+  { key: 1, label: 'Needs practice', short: 'Practice', color: 'var(--a1)', ink: '#2a0a4a' },
+  { key: 2, label: 'Nearly there',  short: 'Nearly',  color: 'var(--a2)', ink: '#3b2a05' },
+  { key: 3, label: 'Passed',        short: 'Passed',  color: 'var(--a3)', ink: '#052e16' },
+];
+function PaymentChip({ alert, detail = false, onClick }) {
+  if (!alert) return null;
+  const high = alert.severity === 'high';
+  const label = { 'no-plan':'No plan','undebited':'Undebited','missing-mandate':'No mandate','due-invoice':'Overdue' }[alert.subKind] || 'Payment';
+  return (
+    <span onClick={onClick} title={alert.text} style={{ display:'inline-flex',alignItems:'center',gap:4,padding:detail?'2px 8px':'1px 6px 1px 5px',borderRadius:999,fontSize:detail?11:10,fontWeight:600,background:high?'color-mix(in oklab, var(--danger) 14%, var(--bg-2))':'color-mix(in oklab, var(--warn) 14%, var(--bg-2))',color:high?'var(--danger)':'var(--warn)',border:`1px solid ${high?'var(--danger)':'var(--warn)'}`,cursor:onClick?'pointer':'default',whiteSpace:'nowrap' }}>
+      <Icon name="card" size={detail?12:10}/>{label}
+    </span>
+  );
+}
+// Status: who needs attention before the lesson. Normal payment shows nothing.
+function statusInfo(s){
+  if(!s) return null;
+  if(s.kind==='unpaid') return { tone:'danger', icon:'card', short:'Not paid', title:'Payment missing', body:`${s.reason}.` };
+  if(s.kind==='ending') return { tone:'warn', icon:'clock', short:s.weeks===1?'Last week':`${s.weeks} weeks left`, title:s.weeks===1?'Last week of the course':`${s.weeks} weeks left of the course`, body:`Subscription ends after the lesson on ${s.lastDate}.` };
+  return null;
+}
+function StatusPill({ status, compact=false }) {
+  const i=statusInfo(status); if(!i) return null;
+  const col=`var(--${i.tone})`;
+  return (
+    <span role="status" aria-label={i.title} style={{ display:'inline-flex',alignItems:'center',gap:4,flexShrink:0,padding:compact?'2px 7px 2px 6px':'3px 9px 3px 7px',borderRadius:999,fontSize:compact?10.5:11.5,fontWeight:600,lineHeight:1.2,whiteSpace:'nowrap',color:col,background:`var(--${i.tone}-dim)` }}>
+      <Icon name={i.icon} size={compact?11:12} stroke={2}/>{i.short}
+    </span>
+  );
+}
+function StatusBanner({ status }) {
+  const i=statusInfo(status); if(!i) return null;
+  const col=`var(--${i.tone})`;
+  return (
+    <div role="status" style={{ display:'flex',alignItems:'flex-start',gap:12,padding:'12px 14px',borderRadius:12,marginBottom:14,background:`var(--${i.tone}-dim)` }}>
+      <span style={{ width:28,height:28,borderRadius:'50%',flexShrink:0,display:'grid',placeItems:'center',background:col,color:i.tone==='danger'?'#fff':'var(--warn-ink)' }}><Icon name={i.icon} size={15} stroke={2}/></span>
+      <span style={{ display:'flex',flexDirection:'column',gap:2,minWidth:0 }}>
+        <b style={{ fontSize:13.5,fontWeight:600,color:'var(--text)' }}>{i.title}</b>
+        <span style={{ fontSize:12.5,lineHeight:1.45,color:'var(--text-dim)' }}>{i.body}</span>
+      </span>
+    </div>
+  );
+}
+function InfoLine({ icon, tone, text }) {
+  const [open,setOpen]=React.useState(false);
+  const col=tone?`var(--${tone})`:'var(--text-mute)';
+  return (
+    <button onClick={()=>setOpen(o=>!o)} aria-expanded={open} title={open?'Show less':'Show more'} style={{ display:'flex',alignItems:'flex-start',gap:8,width:'100%',textAlign:'left',padding:'7px 10px',borderRadius:10,border:'none',cursor:'pointer',background:tone?`var(--${tone}-dim)`:'var(--bg-2)',color:'var(--text-dim)',font:'inherit',fontSize:12.5,lineHeight:1.4 }}>
+      <Icon name={icon} size={14} stroke={2} style={{ color:col,flexShrink:0,marginTop:1 }}/>
+      <span style={{ flex:1,minWidth:0,whiteSpace:open?'normal':'nowrap',overflow:'hidden',textOverflow:'ellipsis' }}>{text}</span>
+    </button>
+  );
+}
+function StatusLine({ status }) {
+  const i=statusInfo(status); if(!i) return null;
+  return <InfoLine icon={i.icon} tone={i.tone} text={<><b style={{ color:'var(--text)',fontWeight:600 }}>{i.title}.</b> {i.body}</>}/>;
+}
+function NameLink({ p, style }) {
+  return (
+    <button type="button" className="name-link" onClick={e=>{e.stopPropagation();window.__openProfile&&window.__openProfile(p);}} aria-label={`Open ${p.name}'s profile`} style={{ background:'none',border:'none',padding:0,margin:0,font:'inherit',color:'inherit',cursor:'pointer',textAlign:'left',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',minWidth:0,...style }}>{p.name}</button>
+  );
+}
+function ClassAlerts({ participants }) {
+  const items=participants.filter(p=>p.note);
+  const [open,setOpen]=React.useState(true);
+  if(!items.length) return null;
+  return (
+    <div style={{ borderRadius:14,background:'var(--bg-1)',border:'1px solid var(--line)',overflow:'hidden',flexShrink:0 }}>
+      <button onClick={()=>setOpen(o=>!o)} aria-expanded={open} style={{ display:'flex',alignItems:'center',gap:10,width:'100%',padding:'11px 12px',background:'none',border:'none',color:'var(--text)',font:'inherit',cursor:'pointer',textAlign:'left' }}>
+        <span style={{ width:26,height:26,borderRadius:8,display:'grid',placeItems:'center',background:'var(--bg-2)',color:'var(--text-dim)',flexShrink:0 }}><Icon name="note" size={14} stroke={2}/></span>
+        <span style={{ flex:1,fontSize:13,fontWeight:600 }}>Notes <span style={{ color:'var(--text-mute)',fontWeight:500 }}>· {items.length}</span></span>
+        <span style={{ color:'var(--text-mute)',transform:open?'rotate(90deg)':'none',transition:'transform .2s',display:'inline-flex' }}><Icon name="forward" size={14}/></span>
+      </button>
+      {open&&<div style={{ display:'flex',flexDirection:'column',borderTop:'1px solid var(--line)' }}>
+        {items.map((p,ix)=>(
+          <div key={p.id} style={{ display:'flex',gap:10,padding:'9px 12px',borderTop:ix?'1px solid var(--line)':'none',alignItems:'flex-start' }}>
+            <Avatar name={p.name} color={p.avatar} size={24}/>
+            <div style={{ flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:2 }}>
+              <span style={{ fontSize:12.5,fontWeight:600,display:'flex' }}><NameLink p={p}/></span>
+              <span style={{ fontSize:12,lineHeight:1.4,color:'var(--text-dim)' }}>{p.note}</span>
+            </div>
+          </div>))}
+      </div>}
+    </div>
+  );
+}
+// Skipped skills (this lesson only), shared between views
+const SKIPS={ v:{}, subs:new Set(), set(k,on){ this.v={...this.v,[k]:on}; this.subs.forEach(f=>f()); } };
+function useSkips(){ const [,f]=React.useState(0); React.useEffect(()=>{const s=()=>f(x=>x+1);SKIPS.subs.add(s);return()=>SKIPS.subs.delete(s);},[]); return SKIPS.v; }
+function SkillMore({ k }) {
+  const skips=useSkips(); const [open,setOpen]=React.useState(false); const on=!!skips[k];
+  React.useEffect(()=>{ if(!open) return; const h=()=>setOpen(false); setTimeout(()=>document.addEventListener('click',h,{once:true}),0); return()=>document.removeEventListener('click',h); },[open]);
+  return (
+    <span style={{ position:'relative',display:'inline-flex' }}>
+      <button type="button" aria-label="More options" aria-haspopup="menu" aria-expanded={open} onClick={e=>{e.stopPropagation();setOpen(o=>!o);}} style={{ width:28,height:28,borderRadius:8,border:'none',background:open?'var(--bg-3)':'transparent',color:'var(--text-mute)',display:'grid',placeItems:'center',cursor:'pointer' }}><Icon name="more" size={16}/></button>
+      {open&&<div role="menu" style={{ position:'absolute',right:0,top:32,zIndex:30,minWidth:190,padding:4,borderRadius:12,background:'var(--bg-2)',border:'1px solid var(--line)',boxShadow:'0 12px 30px rgba(0,0,0,.4)' }}>
+        <button role="menuitem" type="button" onClick={()=>{SKIPS.set(k,!on);setOpen(false);}} style={{ display:'flex',alignItems:'center',gap:8,width:'100%',padding:'9px 10px',borderRadius:8,border:'none',background:'transparent',color:'var(--text)',font:'inherit',fontSize:13,cursor:'pointer',textAlign:'left' }}><Icon name={on?'undo':'forward'} size={14}/>{on?'Undo skip':'Skip for this lesson'}</button>
+      </div>}
+    </span>
+  );
+}
+function SkippedRow({ k }) {
+  return (
+    <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'0 14px',height:40,borderRadius:999,border:'1px dashed var(--line-2)',color:'var(--text-mute)',fontSize:12.5 }}>
+      <span>Skipped for this lesson</span>
+      <button type="button" onClick={()=>SKIPS.set(k,false)} style={{ border:'none',background:'none',color:'var(--accent)',font:'inherit',fontSize:12.5,fontWeight:600,cursor:'pointer' }}>Undo</button>
+    </div>
+  );
+}
+// ── Segmented skill progress (to remove: set SHOW_SKILL_PROGRESS to false) ──
+const SHOW_SKILL_PROGRESS = true;
+function SkillProgress({ participant, level, skills, assessments }) {
+  const skips=useSkips();
+  if(!SHOW_SKILL_PROGRESS) return null;
+  const segs=skills.map((_,i)=>{const k=skillKey(participant.id,level,i);return skips[k]?'skip':(assessments[k]?.state??0);});
+  const passed=segs.filter(s=>s===3).length, nearly=segs.filter(s=>s===2).length, practice=segs.filter(s=>s===1).length, skipped=segs.filter(s=>s==='skip').length;
+  const parts=[`${passed} of ${skills.length} passed`, nearly&&`${nearly} nearly there`, practice&&`${practice} need practice`, skipped&&`${skipped} skipped`].filter(Boolean);
+  return (
+    <div style={{ marginTop:10,maxWidth:340 }} aria-label={parts.join(', ')}>
+      <div style={{ display:'flex',alignItems:'center',gap:10 }}>
+      <div style={{ flex:1,height:6,borderRadius:3,background:'var(--bg-3)',overflow:'hidden' }}><div style={{ height:'100%',width:`${Math.round(participantProgress(assessments,participant.id,level)*100)}%`,background:'var(--a3)',borderRadius:3,transition:'width .4s cubic-bezier(.2,.8,.2,1)' }}/></div>
+      <span style={{ fontSize:13,fontWeight:700,color:'var(--text)',fontVariantNumeric:'tabular-nums',minWidth:36,textAlign:'right' }}>{Math.round(participantProgress(assessments,participant.id,level)*100)}%</span>
+      </div>
+      <div style={{ fontSize:12,color:'var(--text-mute)',marginTop:6,display:'flex',flexWrap:'wrap',columnGap:6 }}><b style={{ color:'var(--text-dim)',fontWeight:600,whiteSpace:'nowrap' }}>{parts[0]}</b>{parts.slice(1).map((t,i)=><span key={i} style={{ whiteSpace:'nowrap' }}>· {t}</span>)}</div>
+    </div>
+  );
+}
+function Avatar({ name, color = '#86efac', tag, size = 40 }) {
+  const initials = (name||'?').split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase();
+  return (
+    <div style={{ width:size,height:size,borderRadius:'50%',background:color,color:'#0b1220',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:size*0.36,position:'relative',flexShrink:0,boxShadow:'inset 0 -8px 12px -8px rgba(0,0,0,0.2)' }}>
+      {initials}
+    </div>
+  );
+}
+function BadgeIcon({ badge, level, size = 44, ring = true }) {
+  const b = BADGES.find(x=>x.n===badge)||BADGES[0];
+  return (
+    <div style={{ width:size,height:size,borderRadius:'50%',background:`conic-gradient(from 210deg, ${b.color} 0 ${level*100}deg, color-mix(in oklab, ${b.color} 35%, transparent) ${level*100}deg 360deg)`,padding:3,flexShrink:0 }}>
+      <div style={{ width:'100%',height:'100%',borderRadius:'50%',background:b.color,color:b.ink,display:'flex',alignItems:'center',justifyContent:'center',fontWeight:800,fontSize:size*0.38,boxShadow:ring?'inset 0 -6px 10px -6px rgba(0,0,0,0.3)':'none' }}>{badge}</div>
+    </div>
+  );
+}
+function ProgressRing({ value=0, size=44, stroke=3, label, color }) {
+  const r=(size-stroke)/2, c=2*Math.PI*r, off=c*(1-Math.max(0,Math.min(1,value)));
+  return (
+    <div style={{ position:'relative',width:size,height:size,flexShrink:0 }}>
+      <svg width={size} height={size} style={{ transform:'rotate(-90deg)' }}>
+        <circle className="arc-bg" cx={size/2} cy={size/2} r={r} fill="none" strokeWidth={stroke}/>
+        <circle className="arc-fg" cx={size/2} cy={size/2} r={r} fill="none" strokeWidth={stroke} stroke={color||'var(--accent)'} strokeDasharray={c} strokeDashoffset={off} strokeLinecap="round"/>
+      </svg>
+      {label!=null && <div style={{ position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',fontSize:size*0.26,fontWeight:600,color:'var(--text)' }}>{label}</div>}
+    </div>
+  );
+}
+function ProgressBar({ value=0, color, height=4 }) {
+  return (
+    <div style={{ height,borderRadius:999,background:'var(--line)',overflow:'hidden',flex:1 }}>
+      <div style={{ height:'100%',width:`${Math.round(value*100)}%`,background:color||'var(--accent)',borderRadius:999,transition:'width .6s cubic-bezier(.2,.8,.2,1)' }}/>
+    </div>
+  );
+}
+function SegmentedTabs({ tabs, value, onChange, alerts }) {
+  const refs=React.useRef({}), [rect,setRect]=React.useState(null), containerRef=React.useRef(null);
+  React.useLayoutEffect(() => {
+    const el=refs.current[value], cont=containerRef.current;
+    if(el&&cont) setRect({ left:el.offsetLeft, width:el.offsetWidth });
+  },[value,tabs.length]);
+  return (
+    <div ref={containerRef} style={{ position:'relative',display:'flex',padding:4,background:'var(--bg-2)',borderRadius:999,border:'1px solid var(--line)',gap:2 }}>
+      {rect && <div className="seg-pill" style={{ position:'absolute',top:4,bottom:4,left:rect.left,width:rect.width,background:'var(--bg-3)',borderRadius:999,border:'1px solid var(--accent-line)',boxShadow:'0 2px 8px rgba(0,0,0,0.2)' }}/>}
+      {tabs.map(t=>(
+        <button key={t.key} ref={el=>(refs.current[t.key]=el)} onClick={()=>onChange(t.key)} style={{ flex:1,position:'relative',zIndex:1,padding:'10px 14px',border:'none',background:'transparent',borderRadius:999,cursor:'pointer',fontSize:13,fontWeight:600,color:value===t.key?'var(--text)':'var(--text-mute)',transition:'color .2s',display:'flex',alignItems:'center',justifyContent:'center',gap:6 }}>
+          {t.label}
+          {alerts?.[t.key]>0 && <span style={{ minWidth:18,height:18,padding:'0 5px',borderRadius:9999,background:'var(--danger)',color:'#fff',fontSize:10,fontWeight:700,display:'inline-flex',alignItems:'center',justifyContent:'center' }}>{alerts[t.key]}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+function AssessChipRow({ value=0, onChange, size='md', disabled=false }) {
+  return (
+    <div style={{ display:'grid',gridTemplateColumns:'repeat(4, 1fr)',gap:6 }}>
+      {ASSESS_STATES.map(s => {
+        const active=value===s.key, h=size==='sm'?30:size==='lg'?48:40, fs=size==='sm'?11:size==='lg'?14:12.5;
+        return <button key={s.key} onClick={()=>!disabled&&onChange?.(s.key)} className="t-row" style={{ height:h,borderRadius:9999,border:active?'none':'1px solid var(--line)',background:active?s.color:'transparent',color:active?s.ink:'var(--text-dim)',fontSize:fs,fontWeight:active?700:500,cursor:disabled?'not-allowed':'pointer',display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',padding:'0 4px',animation:active?'pop .3s':'none',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis' }}>{size==='sm'?s.short:s.label}</button>;
+      })}
+    </div>
+  );
+}
+function Toggle({ checked, onChange, size=28 }) {
+  const w=size*1.8;
+  return (
+    <button role="switch" aria-checked={checked} onClick={()=>onChange?.(!checked)} style={{ position:'relative',width:w,height:size,borderRadius:9999,border:'none',background:checked?'var(--accent)':'var(--bg-3)',transition:'background .25s',cursor:'pointer',padding:0,flexShrink:0,boxShadow:'inset 0 0 0 1px var(--line)' }}>
+      <div style={{ position:'absolute',top:2,left:checked?w-size+2:2,width:size-4,height:size-4,borderRadius:'50%',background:checked?'#fff':'#94a3b8',transition:'left .25s cubic-bezier(.2,.8,.2,1), background .25s',boxShadow:'0 1px 3px rgba(0,0,0,0.3)' }}/>
+    </button>
+  );
+}
+function SearchBar({ value, onChange, placeholder }) {
+  return (
+    <div style={{ display:'flex',alignItems:'center',gap:8,padding:'0 12px',height:40,background:'var(--bg-2)',borderRadius:999,border:'1px solid var(--line)',color:'var(--text-dim)',flex:1 }}>
+      <Icon name="search" size={16}/>
+      <input value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder||'Search'} style={{ border:'none',background:'transparent',outline:'none',flex:1,color:'var(--text)',fontSize:14 }}/>
+    </div>
+  );
+}
+function Sheet({ open, onClose, children, title, subtitle, side='bottom', width=420 }) {
+  const isSide=side==='right';
+  return (
+    <React.Fragment>
+      <div onClick={onClose} style={{ position:'fixed',inset:0,zIndex:100,background:'rgba(0,0,0,0.5)',opacity:open?1:0,pointerEvents:open?'auto':'none',transition:'opacity .2s',backdropFilter:'blur(4px)' }}/>
+      <div style={{ position:'fixed',zIndex:101,...(isSide?{top:0,right:0,bottom:0,width,transform:open?'translateX(0)':'translateX(100%)',maxWidth:'100vw'}:{left:0,right:0,bottom:0,transform:open?'translateY(0)':'translateY(100%)',maxHeight:'90vh',borderTopLeftRadius:24,borderTopRightRadius:24}),background:'var(--bg-1)',color:'var(--text)',border:'1px solid var(--line)',transition:'transform .3s cubic-bezier(.2,.8,.2,1)',display:'flex',flexDirection:'column',boxShadow:'0 -20px 60px rgba(0,0,0,0.5)',overflow:'hidden' }}>
+        {(title||subtitle)&&(
+          <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',padding:'var(--pad)',borderBottom:'1px solid var(--line)' }}>
+            <div>{title&&<div style={{ fontWeight:600,fontSize:16 }}>{title}</div>}{subtitle&&<div style={{ color:'var(--text-mute)',fontSize:12,marginTop:2 }}>{subtitle}</div>}</div>
+            <button onClick={onClose} className="btn ghost" style={{ padding:8,borderRadius:8 }}><Icon name="x" size={18}/></button>
+          </div>
+        )}
+        <div style={{ overflow:'auto',flex:1 }}>{children}</div>
+      </div>
+    </React.Fragment>
+  );
+}
+function Toast({ open, children, action, onAction }) {
+  return (
+    <div style={{ position:'fixed',left:'50%',bottom:24,zIndex:200,transform:`translateX(-50%) translateY(${open?0:40}px)`,opacity:open?1:0,transition:'transform .3s, opacity .2s',pointerEvents:open?'auto':'none',background:'var(--bg-3)',color:'var(--text)',padding:'10px 14px',borderRadius:999,border:'1px solid var(--line-2)',display:'flex',alignItems:'center',gap:12,fontSize:13,fontWeight:500,boxShadow:'0 10px 30px rgba(0,0,0,0.5)',maxWidth:'92vw' }}>
+      {children}
+      {action && <button onClick={onAction} style={{ background:'transparent',border:'none',color:'var(--accent)',fontWeight:600,cursor:'pointer',fontSize:13,padding:0 }}>{action}</button>}
+    </div>
+  );
+}
+function skillKey(pid, level, idx) { return `${pid}:${level}:${idx}`; }
+function useAssessments() {
+  const [a,setA]=React.useState(()=>seedAssessments());
+  const set=React.useCallback((pid,level,idx,state,when)=>{setA(prev=>({...prev,[skillKey(pid,level,idx)]:{state,lastAssessed:when||new Date()}}));},[]);
+  const get=React.useCallback((pid,level,idx)=>a[skillKey(pid,level,idx)]||{state:0,lastAssessed:null},[a]);
+  return { assessments:a, get, set, setAll:setA };
+}
+function participantProgress(assessments, pid, level) {
+  const skills=SKILLS_BY_LEVEL[level]||[]; if(!skills.length) return 0;
+  let passed=0; for(let i=0;i<skills.length;i++) if((assessments[skillKey(pid,level,i)]?.state??0)===3) passed++;
+  return passed/skills.length;
+}
+function skillClassProgress(assessments, pids, level, skillIdx) {
+  if(!pids.length) return 0; let passed=0;
+  for(const pid of pids) if((assessments[skillKey(pid,level,skillIdx)]?.state??0)===3) passed++;
+  return passed/pids.length;
+}
+function participantSkillStates(assessments, pid, level) {
+  const skills=SKILLS_BY_LEVEL[level]||[];
+  return skills.map((_,i)=>assessments[skillKey(pid,level,i)]?.state??0);
+}
+function SkillDots({ states, size=6, gap=3 }) {
+  if(!states||!states.length) return null;
+  const colorFor=s=>s===3?'var(--a3)':s===2?'var(--a2)':s===1?'var(--a1)':'var(--a0)';
+  return (
+    <div style={{ display:'inline-flex',alignItems:'center',gap,lineHeight:0 }}>
+      {states.map((s,i)=><span key={i} style={{ width:size,height:size,borderRadius:'50%',background:colorFor(s),opacity:s===0?0.55:1 }}/>)}
+    </div>
+  );
+}
+function timeAgo(d) {
+  if(!d) return 'Never assessed';
+  const diff=Math.max(0,(TODAY-d)/(1000*60*60*24));
+  if(diff<1) return 'Today'; if(diff<2) return 'Yesterday';
+  if(diff<14) return `${Math.floor(diff)} days ago`; if(diff<60) return `${Math.floor(diff/7)} weeks ago`;
+  if(diff<365) return `${Math.floor(diff/30)} months ago`; return `${Math.floor(diff/365)}y ago`;
+}
+
+// ── sessions-tablet.jsx ──────────────────────────────────────
+function SessionsHeader({ onOpenLearningScheme, online, onToggleOffline, pendingSync }) {
+  return (
+    <div style={{ position:'sticky',top:0,zIndex:10,background:'color-mix(in oklab, var(--bg) 85%, transparent)',backdropFilter:'blur(14px)',borderBottom:'1px solid var(--line)' }}>
+      <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',padding:'var(--pad) var(--pad-lg)',maxWidth:1280,margin:'0 auto' }}>
+        <div style={{ display:'flex',alignItems:'center',gap:12 }}>
+          <div style={{ width:36,height:36,borderRadius:10,background:'linear-gradient(135deg, var(--accent) 0%, color-mix(in oklab, var(--accent) 50%, var(--info)) 100%)',display:'flex',alignItems:'center',justifyContent:'center',color:'var(--accent-ink)' }}>
+            <Icon name="wave" size={20} stroke={2}/>
+          </div>
+          <div>
+            <div style={{ fontSize:15,fontWeight:600,lineHeight:1.1 }}>Hannah Clarke</div>
+            <div style={{ fontSize:11.5,color:'var(--text-mute)',display:'flex',alignItems:'center',gap:6,marginTop:2 }}>
+              <Icon name="pin" size={11}/> Riverside Pool · {fmtDateLong(TODAY)}
+            </div>
+          </div>
+        </div>
+        <div style={{ display:'flex',alignItems:'center',gap:6 }}>
+          <SyncIndicator online={online} onToggle={onToggleOffline} pending={pendingSync}/>
+          <button className="btn ghost" onClick={onOpenLearningScheme} title="Learning scheme" style={{ padding:8,borderRadius:10 }}><Icon name="book" size={18}/></button>
+          <button className="btn ghost" title="Sign out" style={{ padding:8,borderRadius:10 }}><Icon name="logout" size={18}/></button>
+        </div>
+      </div>
+    </div>
+  );
+}
+function SyncIndicator({ online, onToggle, pending }) {
+  return (
+    <button onClick={onToggle} className="btn ghost" style={{ padding:'6px 10px',borderRadius:999,fontSize:12,border:'1px solid var(--line)',color:online?'var(--text-dim)':'var(--warn)',display:'flex',alignItems:'center',gap:6 }}>
+      <Icon name={online?'cloud':'cloud-off'} size={14}/>
+      <span style={{ fontWeight:500 }}>{online?(pending>0?`Syncing ${pending}…`:'Synced'):'Offline'}</span>
+      {!online&&pending>0&&<span style={{ minWidth:16,padding:'0 5px',height:16,borderRadius:9999,background:'var(--warn)',color:'var(--warn-ink)',fontSize:10,fontWeight:700,display:'inline-flex',alignItems:'center',justifyContent:'center' }}>{pending}</span>}
+    </button>
+  );
+}
+function QuickRangeChip({ active, children, onClick }) {
+  return <button onClick={onClick} className="t-row" style={{ padding:'6px 12px',borderRadius:999,border:active?'1px solid var(--accent-line)':'1px solid var(--line)',background:active?'var(--accent-dim)':'transparent',color:active?'var(--text)':'var(--text-dim)',fontSize:12,fontWeight:active?600:500,cursor:'pointer' }}>{children}</button>;
+}
+function DayStepper({ anchor, setAnchor, range, setRange }) {
+  const days={'1':1,'7':7,'14':14,'30':30}[range]||1;
+  const isSingleDay=days===1, isToday=anchor.toDateString()===TODAY.toDateString();
+  const step=dir=>{const d=new Date(anchor);d.setDate(d.getDate()+dir*days);setAnchor(d);};
+  const endDate=new Date(anchor);endDate.setDate(endDate.getDate()+days-1);
+  const fmtShort=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  let label;
+  if(isSingleDay){label=isToday?'Today':anchor.toDateString()===new Date(TODAY.getTime()-86400000).toDateString()?'Yesterday':anchor.toDateString()===new Date(TODAY.getTime()+86400000).toDateString()?'Tomorrow':fmtDateLong(anchor);}
+  else{label=`${fmtShort(anchor)} to ${fmtShort(endDate)}`;}
+  const ranges=[{key:'1',label:'Today'},{key:'7',label:'Next 7 days'},{key:'14',label:'Next 14 days'},{key:'30',label:'Next 30 days'}];
+  const rangeContainsToday=anchor<=TODAY&&TODAY<=endDate;
+  return (
+    <div style={{ display:'flex',alignItems:'center',gap:10,flexWrap:'wrap',margin:'0 calc(var(--pad-lg) * -1)',padding:'2px var(--pad-lg)',overflowX:'auto',scrollbarWidth:'none',WebkitOverflowScrolling:'touch' }}>
+      <div style={{ display:'inline-flex',alignItems:'center',background:'var(--bg-2)',border:'1px solid var(--line)',borderRadius:999,padding:3,gap:2,flexShrink:0 }}>
+        <button onClick={()=>step(-1)} className="btn ghost" style={{ padding:6,borderRadius:999,minWidth:32,height:32 }}><Icon name="back" size={16}/></button>
+        <div style={{ padding:'0 12px',minWidth:150,textAlign:'center',fontSize:13,fontWeight:600,color:'var(--text)',fontVariantNumeric:'tabular-nums' }}>{label}</div>
+        <button onClick={()=>step(1)} className="btn ghost" style={{ padding:6,borderRadius:999,minWidth:32,height:32 }}><Icon name="forward" size={16}/></button>
+      </div>
+      {!rangeContainsToday&&<button onClick={()=>setAnchor(new Date(TODAY))} className="btn ghost" style={{ padding:'6px 10px',fontSize:11.5,color:'var(--text-mute)',flexShrink:0 }}>Jump to today</button>}
+      <div style={{ width:1,height:24,background:'var(--line)',flexShrink:0,margin:'0 2px' }}/>
+      {ranges.map(r=><div key={r.key} style={{ flexShrink:0 }}><QuickRangeChip active={range===r.key} onClick={()=>setRange(r.key)}><span style={{ whiteSpace:'nowrap' }}>{r.label}</span></QuickRangeChip></div>)}
+    </div>
+  );
+}
+function SessionCard({ session, onOpen, assessments }) {
+  const b=BADGES[parseInt(session.level.split('-')[0])-1]||BADGES[0];
+  const lv=parseInt(session.level.split('-')[1]);
+  const isToday=new Date(session.start).toDateString()===TODAY.toDateString();
+  const isLive=session.status==='live', isDone=session.status==='done';
+  return (
+    <button onClick={()=>onOpen(session)} className="card t-row" style={{ display:'grid',gridTemplateColumns:'auto 1fr auto',gap:14,padding:'var(--pad)',alignItems:'center',width:'100%',textAlign:'left',border:isLive?'1px solid var(--accent-line)':'1px solid var(--line)',background:isLive?'linear-gradient(180deg, color-mix(in oklab, var(--accent) 12%, var(--bg-1)) 0%, var(--bg-1) 80%)':'var(--bg-1)',color:'var(--text)',cursor:'pointer',position:'relative',overflow:'hidden' }}>
+      <BadgeIcon badge={b.n} level={lv} size={52}/>
+      <div style={{ minWidth:0 }}>
+        <div style={{ display:'flex',alignItems:'center',gap:8,marginBottom:6,flexWrap:'wrap' }}>
+          <div style={{ fontSize:15.5,fontWeight:600,letterSpacing:'-0.01em' }}>{b.name} · Level {lv}</div>
+          {isLive&&<span style={{ display:'inline-flex',alignItems:'center',gap:5,padding:'2px 8px 2px 6px',borderRadius:999,background:'var(--accent-dim)',color:'var(--accent)',fontSize:10.5,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em' }}><span className="pulse-dot" style={{ width:6,height:6,borderRadius:'50%',background:'var(--accent)',display:'inline-block',color:'var(--accent)' }}/>Live</span>}
+          {isDone&&<span className="chip" style={{ fontSize:10.5,padding:'2px 8px',color:'var(--text-mute)' }}>Completed</span>}
+        </div>
+        <div style={{ display:'flex',alignItems:'center',gap:14,color:'var(--text-dim)',fontSize:12,flexWrap:'wrap' }}>
+          <span style={{ display:'inline-flex',alignItems:'center',gap:5 }}><Icon name="calendar" size={12}/> {isToday?'Today':fmtDateShort(session.start)}</span>
+          <span style={{ display:'inline-flex',alignItems:'center',gap:5 }}><Icon name="clock" size={12}/> {fmtTime(session.start)} to {fmtTime(session.end)}</span>
+          <span style={{ display:'inline-flex',alignItems:'center',gap:5 }}><Icon name="users" size={12}/> {session.participants.length} booked</span>
+        </div>
+      </div>
+      <Icon name="chevronRight" size={18} style={{ color:'var(--text-mute)' }}/>
+    </button>
+  );
+}
+function DateDivider({ label, count }) {
+  return (
+    <div style={{ display:'flex',alignItems:'baseline',gap:10,padding:'20px 4px 8px' }}>
+      <div style={{ fontSize:11,fontWeight:600,color:'var(--text-mute)',letterSpacing:'.08em',textTransform:'uppercase' }}>{label}</div>
+      <div style={{ fontSize:11,color:'var(--text-mute)' }}>{count}</div>
+    </div>
+  );
+}
+function SessionsScreen({ onOpenSession, onOpenLearningScheme, assessments, online, onToggleOffline, pendingSync }) {
+  const [range,setRange]=React.useState('7'), [anchor,setAnchor]=React.useState(new Date(TODAY));
+  const days={'1':1,'7':7,'14':14,'30':30}[range]||1;
+  const start=new Date(anchor);start.setHours(0,0,0,0);
+  const end=new Date(start);end.setDate(end.getDate()+days-1);end.setHours(23,59,59,999);
+  const filtered=SESSIONS.filter(s=>s.start>=start&&s.start<=end);
+  const groups={};
+  for(const s of filtered){const key=new Date(s.start).toDateString();groups[key]=groups[key]||[];groups[key].push(s);}
+  const orderedKeys=Object.keys(groups).sort((a,b)=>new Date(a)-new Date(b));
+  return (
+    <div style={{ minHeight:'100vh' }}>
+      <SessionsHeader onOpenLearningScheme={onOpenLearningScheme} online={online} onToggleOffline={onToggleOffline} pendingSync={pendingSync}/>
+      <div className="app-shell" style={{ padding:'var(--pad-lg)' }}>
+        <div style={{ display:'flex',alignItems:'baseline',justifyContent:'space-between',marginBottom:14 }}>
+          <div>
+            <h1 style={{ fontSize:28,fontWeight:700,letterSpacing:'-0.02em',margin:0 }}>
+              {range==='1'?(anchor.toDateString()===TODAY.toDateString()?'Today':anchor.toDateString()===new Date(TODAY.getTime()-86400000).toDateString()?'Yesterday':anchor.toDateString()===new Date(TODAY.getTime()+86400000).toDateString()?'Tomorrow':fmtDateLong(anchor)):range==='7'?'Next 7 days':range==='14'?'Next 14 days':'Next 30 days'}
+            </h1>
+            <div style={{ color:'var(--text-mute)',fontSize:13,marginTop:4 }}><span style={{ color:'var(--accent)',fontWeight:600 }}>{filtered.length}</span> session{filtered.length===1?'':'s'} scheduled</div>
+          </div>
+        </div>
+        <DayStepper anchor={anchor} setAnchor={setAnchor} range={range} setRange={setRange}/>
+        <div style={{ marginTop:10 }}>
+          {orderedKeys.map(k=>{
+            const d=new Date(k), isToday=d.toDateString()===TODAY.toDateString(), label=isToday?'Today':fmtDateLong(d);
+            return <div key={k}><DateDivider label={label} count={`${groups[k].length} session${groups[k].length>1?'s':''}`}/><div style={{ display:'flex',flexDirection:'column',gap:10 }}>{groups[k].map(s=><SessionCard key={s.id} session={s} onOpen={onOpenSession} assessments={assessments}/>)}</div></div>;
+          })}
+        </div>
+        <div style={{ textAlign:'center',padding:'40px 0 24px',color:'var(--text-mute)',fontSize:12 }}>End of range · adjust above to load more</div>
+      </div>
+    </div>
+  );
+}
+
+// ── session-detail-tablet.jsx ────────────────────────────────
+function ParticipantCheckinRow({ p, rec, progress, onCheckIn, onUndo }) {
+  const checked=!!rec?.at;
+  const handle=()=>{if(checked)return;onCheckIn();if(navigator.vibrate)navigator.vibrate([5,20,15]);};
+  const time=checked?rec.at.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):null;
+  return (
+    <div className="t-row card" style={{ display:'flex',alignItems:'center',gap:12,padding:'var(--pad-sm) var(--pad)',background:checked?'color-mix(in oklab, var(--accent) 10%, var(--bg-1))':'var(--bg-1)',borderColor:checked?'var(--accent-line)':'var(--line)' }}>
+      <Avatar name={p.name} color={p.avatar} size={40}/>
+      <div style={{ flex:1,minWidth:0 }}>
+        <div style={{ fontSize:14,fontWeight:600,letterSpacing:'-0.01em',display:'flex',alignItems:'center',gap:8,flexWrap:'wrap' }}>
+          <NameLink p={p}/>{p.note&&<Icon name="note" size={12} style={{ color:'var(--text-mute)' }}/>}<StatusPill status={p.status}/>
+        </div>
+        <div style={{ fontSize:11.5,color:'var(--text-mute)',marginTop:2,display:'flex',alignItems:'center',gap:10 }}>
+          {checked?<span style={{ color:'var(--accent)',fontWeight:600,display:'inline-flex',alignItems:'center',gap:4 }}><Icon name="check" size={11}/> Checked in at {time}</span>:<span>{p.age} years old</span>}
+          <span style={{ color:'var(--line-2)' }}>·</span>
+          <span>{Math.round(progress*100)}% passed</span>
+        </div>
+      </div>
+      {checked?<button onClick={onUndo} className="btn ghost" style={{ padding:'6px 10px',fontSize:11,color:'var(--text-mute)' }} title="Undo check-in"><Icon name="undo" size={12}/></button>:<button onClick={handle} className="btn primary" style={{ padding:'8px 16px',fontSize:12.5,fontWeight:600 }}>Check in</button>}
+    </div>
+  );
+}
+function RegisterTab({ session, assessments, checkIns, setCheckIns }) {
+  const [q,setQ]=React.useState(''), [sort,setSort]=React.useState('name');
+  const participants=session.participants.map(pid=>PARTICIPANTS_RAW.find(p=>p.id===pid));
+  const filtered=participants.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):(a.age-b.age));
+  const checkedCount=participants.filter(p=>checkIns[p.id]?.at).length;
+  const checkAllRemaining=()=>{const now=new Date(),updates={};for(const p of participants)if(!checkIns[p.id]?.at)updates[p.id]={at:now};setCheckIns(prev=>({...prev,...updates}));if(navigator.vibrate)navigator.vibrate([5,20,15]);};
+  const setCheckedAt=(pid,at)=>setCheckIns(prev=>({...prev,[pid]:at?{at}:null}));
+  const allIn=checkedCount===participants.length&&participants.length>0;
+  return (
+    <div>
+      <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10,gap:8 }}>
+        <div>
+          <div style={{ fontSize:15,fontWeight:600 }}>Participants ({participants.length})</div>
+          <div style={{ fontSize:11.5,color:'var(--text-mute)',marginTop:2 }}><span style={{ color:'var(--accent)',fontWeight:600 }}>{checkedCount}</span> of {participants.length} checked in{(()=>{const u=participants.filter(x=>x.status&&x.status.kind==='unpaid').length,e=participants.filter(x=>x.status&&x.status.kind==='ending').length;return <>{u>0&&<><span style={{ color:'var(--line-2)' }}> · </span><span style={{ color:'var(--danger)',fontWeight:600 }}>{u} not paid</span></>}{e>0&&<><span style={{ color:'var(--line-2)' }}> · </span><span style={{ color:'var(--warn)',fontWeight:600 }}>{e} ending soon</span></>}</>;})()}</div>
+        </div>
+        <button onClick={checkAllRemaining} disabled={allIn} className="btn" style={{ padding:'8px 12px',fontSize:12,opacity:allIn?0.4:1,cursor:allIn?'default':'pointer' }}><Icon name="check" size={12}/> Check in all</button>
+      </div>
+      <div style={{ display:'flex',gap:8,marginBottom:12 }}>
+        <button className="btn" onClick={()=>setSort(sort==='name'?'age':'name')} style={{ padding:'8px 12px',minWidth:40 }} title={`Sort: ${sort}`}><Icon name="sort" size={14}/></button>
+        <SearchBar value={q} onChange={setQ} placeholder="Search participants…"/>
+      </div>
+      <div style={{ display:'flex',flexDirection:'column',gap:8 }}>
+        {filtered.map(p=>{const progress=participantProgress(assessments,p.id,session.level),rec=checkIns[p.id];return <ParticipantCheckinRow key={p.id} p={p} rec={rec} progress={progress} onCheckIn={()=>setCheckedAt(p.id,new Date())} onUndo={()=>setCheckedAt(p.id,null)}/>;})}
+        {filtered.length===0&&<div style={{ textAlign:'center',padding:40,color:'var(--text-mute)',fontSize:13 }}>No participants match "{q}"</div>}
+      </div>
+    </div>
+  );
+}
+
+// ── assess-views-tablet.jsx ──────────────────────────────────
+function SideListHeader({ title, count, sub }) {
+  return (
+    <div style={{ padding:'0 4px 8px',display:'flex',alignItems:'baseline',justifyContent:'space-between',gap:8 }}>
+      <div style={{ fontSize:13,fontWeight:600 }}>{title} <span style={{ color:'var(--text-mute)',fontWeight:500 }}>({count})</span></div>
+      {sub&&<div style={{ fontSize:11,color:'var(--text-mute)' }}>{sub}</div>}
+    </div>
+  );
+}
+function SideRegisterList({ participants, checkIns, session, assessments }) {
+  const checkedCount=participants.filter(p=>checkIns[p.id]?.at).length, total=participants.length;
+  const flagged=participants.filter(p=>p.status);
+  const left=participants.filter(p=>!checkIns[p.id]?.at);
+  const [attnOpen,setAttnOpen]=React.useState(true);
+  return (
+    <div style={{ display:'flex',flexDirection:'column',gap:12 }}>
+      <div style={{ padding:'14px',borderRadius:14,background:'var(--bg-1)',border:'1px solid var(--line)' }}>
+        <div style={{ display:'flex',alignItems:'baseline',justifyContent:'space-between',marginBottom:10 }}>
+          <span style={{ fontSize:13,fontWeight:600 }}>Attendance</span>
+          <span style={{ fontSize:13,color:'var(--text-mute)',fontVariantNumeric:'tabular-nums' }}><b style={{ color:'var(--accent)',fontWeight:700,fontSize:18 }}>{checkedCount}</b> / {total}</span>
+        </div>
+        <ProgressBar value={total?checkedCount/total:0} height={6}/>
+        <div style={{ fontSize:11.5,color:'var(--text-mute)',marginTop:8 }}>{left.length===0?'Everyone is checked in':`${left.length} still to check in`}</div>
+      </div>
+      <ClassAlerts participants={participants}/>
+      {flagged.length>0&&<div style={{ borderRadius:14,background:'var(--bg-1)',border:'1px solid var(--line)',overflow:'hidden' }}>
+        <button onClick={()=>setAttnOpen(o=>!o)} aria-expanded={attnOpen} style={{ display:'flex',alignItems:'center',gap:10,width:'100%',padding:'11px 12px',background:'none',border:'none',color:'var(--text)',font:'inherit',cursor:'pointer',textAlign:'left' }}>
+          <span style={{ width:26,height:26,borderRadius:8,display:'grid',placeItems:'center',background:'var(--bg-2)',color:'var(--text-dim)',flexShrink:0 }}><Icon name="card" size={14} stroke={2}/></span>
+          <span style={{ flex:1,fontSize:13,fontWeight:600 }}>Membership <span style={{ color:'var(--text-mute)',fontWeight:500 }}>· {flagged.length}</span></span>
+          <span style={{ color:'var(--text-mute)',transform:attnOpen?'rotate(90deg)':'none',transition:'transform .2s',display:'inline-flex' }}><Icon name="forward" size={14}/></span>
+        </button>
+        {attnOpen&&<div style={{ borderTop:'1px solid var(--line)' }}>{flagged.map((p,ix)=>{const i=statusInfo(p.status);return(
+          <div key={p.id} style={{ display:'flex',alignItems:'center',gap:10,padding:'9px 14px',borderTop:ix?'1px solid var(--line)':'none' }}>
+            <Avatar name={p.name} color={p.avatar} size={24}/>
+            <span style={{ flex:1,minWidth:0,fontSize:12.5,fontWeight:600,display:'flex' }}><NameLink p={p}/></span>
+            <StatusPill status={p.status} compact/>
+          </div>);})}</div>}
+      </div>}
+    </div>
+  );
+}
+function SideMembersList({ participants, session, assessments, selectedId, onSelect }) {
+  return (
+    <div>
+      <SideListHeader title="Participants" count={participants.length}/>
+      <div style={{ display:'flex',flexDirection:'column',gap:4 }}>
+        {participants.map(p=>{
+          const selected=p.id===selectedId, progress=participantProgress(assessments,p.id,session.level);
+          return (
+            <button key={p.id} onClick={()=>onSelect(p.id)} className="t-row" style={{ textAlign:'left',width:'100%',cursor:'pointer',border:`1px solid ${selected?'var(--accent-line)':'var(--line)'}`,borderLeft:selected?'3px solid var(--accent)':'1px solid var(--line)',borderRadius:12,background:selected?'color-mix(in oklab, var(--accent) 8%, var(--bg-1))':'var(--bg-1)',padding:'10px 12px',display:'flex',flexDirection:'column',gap:6 }}>
+              <div style={{ display:'flex',alignItems:'center',gap:10 }}>
+                <Avatar name={p.name} color={p.avatar} size={30}/>
+                <div style={{ flex:1,minWidth:0 }}>
+                  <div style={{ fontSize:13,fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',display:'flex',alignItems:'center',gap:6 }}>
+                    <span style={{ overflow:'hidden',textOverflow:'ellipsis' }}>{p.name}</span>
+                    {p.note&&<Icon name="note" size={11} style={{ color:'var(--text-mute)',flexShrink:0 }}/>}
+                    <StatusPill status={p.status} compact/>
+                  </div>
+                  <div style={{ marginTop:4 }}><SkillDots states={participantSkillStates(assessments,p.id,session.level)}/></div>
+                </div>
+                <span style={{ fontSize:10.5,color:'var(--text-mute)',fontVariantNumeric:'tabular-nums' }}>{Math.round(progress*100)}%</span>
+              </div>
+              <ProgressBar value={progress} height={3}/>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+function SideSkillsList({ skills, session, assessments, selectedIdx, onSelect }) {
+  return (
+    <div>
+      <SideListHeader title="Badge Skills" count={skills.length}/>
+      <div style={{ display:'flex',flexDirection:'column',gap:4 }}>
+        {skills.map((sk,idx)=>{
+          const selected=idx===selectedIdx, progress=skillClassProgress(assessments,session.participants,session.level,idx);
+          return (
+            <button key={idx} onClick={()=>onSelect(idx)} className="t-row" style={{ textAlign:'left',width:'100%',cursor:'pointer',border:`1px solid ${selected?'var(--accent-line)':'var(--line)'}`,borderLeft:selected?'3px solid var(--accent)':'1px solid var(--line)',borderRadius:12,background:selected?'color-mix(in oklab, var(--accent) 8%, var(--bg-1))':'var(--bg-1)',padding:'10px 12px',display:'flex',flexDirection:'column',gap:8 }}>
+              <div style={{ display:'flex',alignItems:'start',gap:8 }}>
+                <div style={{ flex:1,minWidth:0,fontSize:12.5,fontWeight:600,lineHeight:1.3 }}>{sk}</div>
+                <span style={{ fontSize:10.5,color:'var(--text-mute)',fontVariantNumeric:'tabular-nums',flexShrink:0 }}>{Math.round(progress*100)}%</span>
+              </div>
+              <ProgressBar value={progress} height={3}/>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+function RegisterDetail({ session, participants, assessments, checkIns, setCheckIns }) {
+  const [q,setQ]=React.useState(''), [sort,setSort]=React.useState('name');
+  const filtered=participants.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):(a.age-b.age));
+  const checkedCount=participants.filter(p=>checkIns[p.id]?.at).length;
+  const checkAllRemaining=()=>{const now=new Date(),updates={};for(const p of participants)if(!checkIns[p.id]?.at)updates[p.id]={at:now};setCheckIns(prev=>({...prev,...updates}));if(navigator.vibrate)navigator.vibrate([5,20,15]);};
+  const setCheckedAt=(pid,at)=>setCheckIns(prev=>({...prev,[pid]:at?{at}:null}));
+  const allIn=checkedCount===participants.length;
+  return (
+    <div>
+      <div style={{ display:'flex',alignItems:'start',justifyContent:'space-between',gap:12,marginBottom:14 }}>
+        <div>
+          <h2 style={{ fontSize:18,fontWeight:700,margin:0,letterSpacing:'-0.01em' }}>Check in</h2>
+          <div style={{ fontSize:12,color:'var(--text-mute)',marginTop:4 }}><span style={{ color:'var(--accent)',fontWeight:600 }}>{checkedCount}</span> of {participants.length} checked in</div>
+        </div>
+        <button onClick={checkAllRemaining} disabled={allIn} className="btn" style={{ padding:'8px 14px',fontSize:12.5,opacity:allIn?0.4:1,cursor:allIn?'default':'pointer' }}><Icon name="check" size={13}/> Check in all</button>
+      </div>
+      <div style={{ display:'flex',gap:8,marginBottom:12 }}>
+        <button className="btn" onClick={()=>setSort(sort==='name'?'age':'name')} style={{ padding:'8px 12px',minWidth:40 }} title={`Sort: ${sort}`}><Icon name="sort" size={14}/></button>
+        <SearchBar value={q} onChange={setQ} placeholder="Search participants…"/>
+      </div>
+      <div style={{ display:'flex',flexDirection:'column',gap:8 }}>
+        {filtered.map(p=>{const progress=participantProgress(assessments,p.id,session.level),rec=checkIns[p.id];return <ParticipantCheckinRow key={p.id} p={p} rec={rec} progress={progress} onCheckIn={()=>setCheckedAt(p.id,new Date())} onUndo={()=>setCheckedAt(p.id,null)}/>;})}
+      </div>
+    </div>
+  );
+}
+function MemberDetail({ session, participant, skills, assessments, setAssessment, onOpenProfile, onOpenMove, onToast }) {
+  const skips=useSkips();
+  if(!participant) return null;
+  const p=participant;
+  const passAll=()=>{skills.forEach((_,idx)=>setAssessment(p.id,session.level,idx,3));onToast?.(`All skills passed for ${p.name.split(' ')[0]}`);};
+  const allPassed=skills.every((_,idx)=>(assessments[skillKey(p.id,session.level,idx)]?.state??0)===3);
+  return (
+    <div>
+      <div style={{ display:'flex',alignItems:'start',gap:14,marginBottom:12 }}>
+        <Avatar name={p.name} color={p.avatar} size={52}/>
+        <div style={{ flex:1,minWidth:0 }}>
+          <h2 style={{ fontSize:20,fontWeight:700,margin:0,letterSpacing:'-0.01em' }}><NameLink p={p} style={{ display:'inline-flex',alignItems:'center',gap:4 }}/></h2>
+          <div style={{ fontSize:12.5,color:'var(--text-mute)',marginTop:4 }}>{p.age} years old</div>
+          <div style={{ fontSize:11.5,color:'var(--text-dim)',marginTop:6,display:'inline-flex',alignItems:'center',gap:5 }}><Icon name="trophy" size={11}/> {session.level}</div>
+          <SkillProgress participant={p} level={session.level} skills={skills} assessments={assessments}/>
+        </div>
+        <div style={{ display:'flex',gap:6,flexShrink:0 }}>
+          <button className="btn" onClick={()=>onOpenProfile(p)} style={{ padding:'7px 11px',fontSize:12 }}><Icon name="history" size={12}/> History</button>
+          <button className="btn" onClick={()=>onOpenMove(p)} style={{ padding:'7px 11px',fontSize:12 }}><Icon name="move" size={12}/> Move</button>
+          {allPassed?<button className="btn" disabled style={{ padding:'7px 12px',fontSize:12,background:'var(--accent-dim)',color:'var(--accent)',borderColor:'var(--accent-line)',cursor:'default' }}><Icon name="check" size={12}/> All passed</button>:<button className="btn primary" onClick={passAll} style={{ padding:'7px 12px',fontSize:12 }}><Icon name="check" size={12}/> Pass all</button>}
+        </div>
+      </div>
+      {(p.status||p.note)&&<div style={{ display:'flex',flexDirection:'column',gap:6,marginBottom:12 }}><StatusLine status={p.status}/>{p.note&&<InfoLine icon="note" text={p.note}/>}</div>}
+      <div style={{ fontSize:11,color:'var(--text-mute)',fontWeight:600,letterSpacing:'.08em',textTransform:'uppercase',marginTop:4,marginBottom:14 }}>Skills · Level {parseInt(session.level.split('-')[1])}</div>
+      <div style={{ display:'flex',flexDirection:'column',gap:18 }}>
+        {skills.map((sk,idx)=>{
+          const rec=assessments[skillKey(p.id,session.level,idx)]||{state:0,lastAssessed:null}, sk2=skillKey(p.id,session.level,idx);
+          return (
+            <div key={idx}>
+              <div style={{ display:'flex',alignItems:'baseline',justifyContent:'space-between',marginBottom:8,gap:8 }}>
+                <div style={{ fontSize:14,fontWeight:600,lineHeight:1.3 }}>{sk}</div>
+                <div style={{ display:'flex',alignItems:'center',gap:4 }}><span style={{ fontSize:11,color:'var(--text-mute)',fontStyle:'italic',whiteSpace:'nowrap' }}>{rec.lastAssessed?`Last assessed ${timeAgo(rec.lastAssessed)}`:'Never assessed'}</span><SkillMore k={sk2}/></div>
+              </div>
+              {skips[sk2]?<SkippedRow k={sk2}/>:<AssessChipRow value={rec.state} onChange={v=>setAssessment(p.id,session.level,idx,v)}/>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+function SkillDetail({ session, skillIdx, skillName, participants, assessments, setAssessment, onToast }) {
+  const skips=useSkips();
+  const passedCount=participants.filter(p=>(assessments[skillKey(p.id,session.level,skillIdx)]?.state??0)===3).length;
+  const allPassed=passedCount===participants.length;
+  const passAllForSkill=()=>{participants.forEach(p=>setAssessment(p.id,session.level,skillIdx,3));onToast?.(`Whole class passed "${skillName}"`);};
+  return (
+    <div>
+      <div style={{ display:'flex',alignItems:'start',justifyContent:'space-between',gap:12,marginBottom:18 }}>
+        <div style={{ flex:1,minWidth:0 }}>
+          <h2 style={{ fontSize:18,fontWeight:700,margin:0,letterSpacing:'-0.01em',lineHeight:1.3 }}>{skillName}</h2>
+          <div style={{ fontSize:12,color:'var(--text-dim)',marginTop:6,display:'flex',alignItems:'center',gap:8 }}>
+            <span style={{ display:'inline-flex',alignItems:'center',gap:4 }}><Icon name="trophy" size={11}/> {session.level}</span>
+            <span style={{ color:'var(--line-2)' }}>·</span>
+            <span><span style={{ color:'var(--accent)',fontWeight:600 }}>{passedCount}</span>/{participants.length} students passed</span>
+          </div>
+        </div>
+        {allPassed?<button className="btn" disabled style={{ padding:'8px 14px',fontSize:12.5,background:'var(--accent-dim)',color:'var(--accent)',borderColor:'var(--accent-line)',cursor:'default' }}><Icon name="check" size={13}/> All passed</button>:<button className="btn" onClick={passAllForSkill} style={{ padding:'8px 14px',fontSize:12.5 }}><Icon name="check" size={13}/> Pass all</button>}
+      </div>
+      <div style={{ display:'flex',flexDirection:'column',gap:18 }}>
+        {participants.map(p=>{
+          const rec=assessments[skillKey(p.id,session.level,skillIdx)]||{state:0,lastAssessed:null};
+          return (
+            <div key={p.id}>
+              <div style={{ display:'flex',alignItems:'baseline',justifyContent:'space-between',marginBottom:8,gap:8 }}>
+                <div><div style={{ fontSize:14,fontWeight:600 }}><NameLink p={p}/></div><div style={{ fontSize:11,color:'var(--text-mute)',marginTop:2 }}>{p.age} years old</div></div>
+                <div style={{ display:'flex',alignItems:'center',gap:4 }}><span style={{ fontSize:11,color:'var(--text-mute)',fontStyle:'italic',whiteSpace:'nowrap' }}>{rec.lastAssessed?`Last assessed ${timeAgo(rec.lastAssessed)}`:'Never assessed'}</span><SkillMore k={skillKey(p.id,session.level,skillIdx)}/></div>
+              </div>
+              {skips[skillKey(p.id,session.level,skillIdx)]?<SkippedRow k={skillKey(p.id,session.level,skillIdx)}/>:<AssessChipRow value={rec.state} onChange={v=>setAssessment(p.id,session.level,skillIdx,v)}/>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ── overlays.jsx ─────────────────────────────────────────────
+function LearningSchemeSheet({ open, onClose, targetLevel }) {
+  const [selBadge,setSelBadge]=React.useState(targetLevel?parseInt(targetLevel.split('-')[0]):3);
+  const [selLevel,setSelLevel]=React.useState(targetLevel?parseInt(targetLevel.split('-')[1]):1);
+  const key=`${selBadge}-${selLevel}`, skills=SKILLS_BY_LEVEL[key]||[], b=BADGES[selBadge-1];
+  return (
+    <Sheet open={open} onClose={onClose} side="right" width={480} title="Learning scheme" subtitle="All badges, levels and skills">
+      <div style={{ padding:'var(--pad)' }}>
+        <div style={{ fontSize:11,color:'var(--text-mute)',fontWeight:600,letterSpacing:'.08em',textTransform:'uppercase',marginBottom:8 }}>Badges</div>
+        <div style={{ display:'grid',gridTemplateColumns:'repeat(5, 1fr)',gap:8,marginBottom:16 }}>
+          {BADGES.map(bd=>(
+            <button key={bd.n} onClick={()=>setSelBadge(bd.n)} style={{ padding:'10px 6px',borderRadius:12,background:selBadge===bd.n?'var(--bg-3)':'var(--bg-2)',border:selBadge===bd.n?'1px solid var(--accent-line)':'1px solid var(--line)',cursor:'pointer',display:'flex',flexDirection:'column',alignItems:'center',gap:6 }}>
+              <BadgeIcon badge={bd.n} level={3} size={34}/>
+              <div style={{ fontSize:10,color:'var(--text-dim)',fontWeight:500 }}>{bd.name}</div>
+            </button>
+          ))}
+        </div>
+        <div style={{ fontSize:11,color:'var(--text-mute)',fontWeight:600,letterSpacing:'.08em',textTransform:'uppercase',marginBottom:8 }}>Levels</div>
+        <div style={{ display:'flex',gap:8,marginBottom:16 }}>
+          {[1,2,3].map(lv=><button key={lv} onClick={()=>setSelLevel(lv)} className="t-row" style={{ flex:1,padding:'var(--pad-sm)',borderRadius:10,background:selLevel===lv?'var(--accent-dim)':'var(--bg-2)',border:selLevel===lv?'1px solid var(--accent-line)':'1px solid var(--line)',color:'var(--text)',cursor:'pointer',fontWeight:600,fontSize:13 }}>Level {lv}</button>)}
+        </div>
+        <div style={{ display:'flex',alignItems:'center',gap:12,padding:'var(--pad)',background:'var(--bg-2)',borderRadius:12,border:'1px solid var(--line)',marginBottom:12 }}>
+          <BadgeIcon badge={selBadge} level={selLevel} size={46}/>
+          <div style={{ flex:1 }}>
+            <div style={{ fontSize:15,fontWeight:700 }}>{b.name} · Level {selLevel}</div>
+            <div style={{ fontSize:11.5,color:'var(--text-mute)',marginTop:2 }}>{skills.length} skills · Target for upcoming classes</div>
+          </div>
+        </div>
+        {skills.length>0?(
+          <div style={{ display:'flex',flexDirection:'column',gap:6 }}>
+            {skills.map((s,i)=>(
+              <div key={i} style={{ display:'flex',alignItems:'flex-start',gap:12,padding:'12px 14px',borderRadius:10,background:'var(--bg-2)',border:'1px solid var(--line)' }}>
+                <div style={{ width:22,height:22,borderRadius:'50%',background:'var(--bg-3)',color:'var(--text-dim)',fontSize:11,fontWeight:700,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,marginTop:1 }}>{i+1}</div>
+                <div style={{ flex:1,minWidth:0 }}>
+                  <div style={{ fontSize:13.5,fontWeight:600,lineHeight:1.35 }}>{s}</div>
+                  {SKILL_DESCRIPTIONS[s]&&<div style={{ fontSize:12,color:'var(--text-dim)',lineHeight:1.5,marginTop:5 }}>{SKILL_DESCRIPTIONS[s]}</div>}
+                </div>
+              </div>
+            ))}
+          </div>
+        ):<div style={{ textAlign:'center',padding:24,color:'var(--text-mute)',fontSize:12 }}>No skills defined for this level.</div>}
+      </div>
+    </Sheet>
+  );
+}
+function ProfileSheet({ open, onClose, participant, assessments }) {
+  if(!participant) return <Sheet open={open} onClose={onClose}/>;
+  const level=participant.level, skills=SKILLS_BY_LEVEL[level]||[], progress=participantProgress(assessments,participant.id,level);
+  const b=BADGES[parseInt(level.split('-')[0])-1], lv=parseInt(level.split('-')[1]);
+  const entries=skills.map((sk,i)=>{const rec=assessments[skillKey(participant.id,level,i)];if(!rec||!rec.lastAssessed)return null;return{skill:sk,idx:i,...rec};}).filter(Boolean).sort((a,b)=>b.lastAssessed-a.lastAssessed);
+  return (
+    <Sheet open={open} onClose={onClose} side="right" width={460} title="Participant">
+      <div style={{ padding:'var(--pad)' }}>
+        <div style={{ padding:'var(--pad)',borderRadius:14,background:'var(--bg-2)',border:'1px solid var(--line)',display:'flex',gap:14,alignItems:'center',marginBottom:14 }}>
+          <Avatar name={participant.name} color={participant.avatar} size={56}/>
+          <div style={{ flex:1 }}>
+            <div style={{ fontSize:17,fontWeight:700 }}>{participant.name}</div>
+            <div style={{ fontSize:12,color:'var(--text-mute)',marginTop:2 }}>{participant.age} years old</div>
+            <div style={{ display:'flex',alignItems:'center',gap:8,marginTop:8 }}><BadgeIcon badge={b.n} level={lv} size={24}/><div style={{ fontSize:12 }}>{b.name} · Level {lv}</div></div>
+          </div>
+          <ProgressRing value={progress} size={54} stroke={4} label={`${Math.round(progress*100)}%`}/>
+        </div>
+        <div style={{ fontSize:12,color:'var(--text-mute)',margin:'-4px 2px 14px',display:'flex',alignItems:'center',gap:6 }}><Icon name="card" size={13}/>{participant.status&&participant.status.kind==='unpaid'?<span style={{ color:'var(--danger)' }}>Not debited</span>:<span>Debited until <b style={{ color:'var(--text-dim)',fontWeight:600 }}>{participant.status&&participant.status.kind==='ending'?participant.status.lastDate+' 2026':'31 May 2026'}</b></span>}</div>
+        <StatusBanner status={participant.status}/>
+        {participant.note&&<div style={{ display:'flex',alignItems:'flex-start',gap:10,padding:'12px 14px',borderRadius:12,marginBottom:14,background:'var(--bg-2)',border:'1px solid var(--line)' }}><Icon name="note" size={15} style={{ color:'var(--text-mute)',flexShrink:0,marginTop:1 }}/><span style={{ fontSize:13,color:'var(--text-dim)',lineHeight:1.5 }}>{participant.note}</span></div>}
+        <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginBottom:18 }}>
+          <button className="btn" onClick={()=>window.__openMove&&window.__openMove(participant)} style={{ justifyContent:'flex-start',padding:'11px 12px',fontSize:13 }}><Icon name="move" size={14}/> Move to another course</button>
+          <button className="btn" onClick={()=>{const nx=lv<3?`${b.name} · Level ${lv+1}`:`${(BADGES[b.n]||b).name} · Level 1`;window.__toast&&window.__toast(`${nx} unlocked for ${participant.name.split(' ')[0]}`);}} style={{ justifyContent:'flex-start',padding:'11px 12px',fontSize:13,borderColor:'var(--accent-line)',color:'var(--accent)' }}><Icon name="sparkle" size={14}/> Unlock next level</button>
+        </div>
+        <div style={{ fontSize:11,color:'var(--text-mute)',fontWeight:600,letterSpacing:'.08em',textTransform:'uppercase',marginBottom:8 }}>Progression</div>
+        <div style={{ display:'flex',flexDirection:'column',gap:1,borderRadius:12,overflow:'hidden',border:'1px solid var(--line)',marginBottom:18 }}>
+          {(()=>{const rows=[];const prev=lv>1?[b.n,lv-1]:(b.n>1?[b.n-1,3]:null);if(prev)rows.push({n:prev[0],l:prev[1],st:'done'});rows.push({n:b.n,l:lv,st:'now'});if(lv<3)rows.push({n:b.n,l:lv+1,st:'next'});else if(BADGES[b.n])rows.push({n:b.n+1,l:1,st:'next'});
+            return rows.map((r,i)=>{const bb=BADGES[r.n-1];return(
+              <div key={i} style={{ display:'flex',alignItems:'center',gap:10,padding:'10px 12px',background:'var(--bg-2)' }}>
+                <BadgeIcon badge={r.n} level={r.l} size={22}/>
+                <div style={{ flex:1,fontSize:13,fontWeight:r.st==='now'?600:500,color:r.st==='next'?'var(--text-mute)':'var(--text)' }}>{bb.name} · Level {r.l}</div>
+                {r.st==='done'&&<span style={{ fontSize:11,fontWeight:600,color:'var(--a3)',display:'inline-flex',alignItems:'center',gap:3 }}><Icon name="check" size={11}/> Completed</span>}
+                {r.st==='now'&&<span style={{ fontSize:11,fontWeight:600,color:'var(--accent)' }}>In progress · {Math.round(progress*100)}%</span>}
+                {r.st==='next'&&<span style={{ fontSize:11,color:'var(--text-mute)' }}>Next</span>}
+              </div>);});})()}
+        </div>
+        <div style={{ fontSize:11,color:'var(--text-mute)',fontWeight:600,letterSpacing:'.08em',textTransform:'uppercase',marginBottom:8 }}>Assessment history</div>
+        {entries.length===0?<div style={{ padding:30,textAlign:'center',fontSize:12,color:'var(--text-mute)' }}>No past assessments yet.</div>:(
+          <div style={{ display:'flex',flexDirection:'column',gap:1,borderRadius:12,overflow:'hidden',border:'1px solid var(--line)' }}>
+            {entries.map((e,i)=>{const s=ASSESS_STATES[e.state];return(
+              <div key={i} style={{ display:'grid',gridTemplateColumns:'auto 1fr auto',gap:12,padding:'10px 12px',background:'var(--bg-2)',alignItems:'center' }}>
+                <span style={{ width:8,height:8,borderRadius:'50%',background:s.color,display:'inline-block' }}/>
+                <div><div style={{ fontSize:13,fontWeight:500 }}>{e.skill}</div><div style={{ fontSize:11,color:'var(--text-mute)' }}>Marked <b style={{ color:s.color }}>{s.label}</b></div></div>
+                <div style={{ fontSize:11,color:'var(--text-mute)',fontStyle:'italic' }}>{timeAgo(e.lastAssessed)}</div>
+              </div>
+            );})}
+          </div>
+        )}
+      </div>
+    </Sheet>
+  );
+}
+function MoveLevelSheet({ open, onClose, participant, onConfirm }) {
+  const [target,setTarget]=React.useState(null);
+  React.useEffect(()=>{if(open)setTarget(null);},[open]);
+  if(!participant) return <Sheet open={open} onClose={onClose}/>;
+  const curBadge=parseInt(participant.level.split('-')[0]), curLevel=parseInt(participant.level.split('-')[1]), b=BADGES[curBadge-1];
+  const options=[];
+  if(curLevel<3) options.push({level:`${curBadge}-${curLevel+1}`,label:`${b.name} · Level ${curLevel+1}`,tag:'Promote'});
+  if(curBadge<10) options.push({level:`${curBadge+1}-1`,label:`${BADGES[curBadge].name} · Level 1`,tag:'Advance to next badge'});
+  if(curLevel>1) options.push({level:`${curBadge}-${curLevel-1}`,label:`${b.name} · Level ${curLevel-1}`,tag:'Move down'});
+  options.push({level:participant.level,label:`${b.name} · Level ${curLevel}`,tag:'Keep (no change)'});
+  return (
+    <Sheet open={open} onClose={onClose} title={`Move ${participant.name}`} subtitle={`Currently ${b.name} · Level ${curLevel}`}>
+      <div style={{ padding:'var(--pad)',display:'flex',flexDirection:'column',gap:8 }}>
+        {options.map(o=>{const ob=BADGES[parseInt(o.level.split('-')[0])-1],olv=parseInt(o.level.split('-')[1]),active=target===o.level;return(
+          <button key={o.level+o.tag} onClick={()=>setTarget(o.level)} className="t-row" style={{ display:'flex',alignItems:'center',gap:12,padding:'var(--pad)',borderRadius:12,cursor:'pointer',background:active?'var(--accent-dim)':'var(--bg-2)',border:active?'1px solid var(--accent-line)':'1px solid var(--line)',color:'var(--text)',textAlign:'left',width:'100%' }}>
+            <BadgeIcon badge={ob.n} level={olv} size={40}/>
+            <div style={{ flex:1 }}><div style={{ fontSize:13.5,fontWeight:600 }}>{o.label}</div><div style={{ fontSize:11,color:'var(--text-mute)',marginTop:2 }}>{o.tag}</div></div>
+            {active&&<Icon name="check" size={18} style={{ color:'var(--accent)' }}/>}
+          </button>
+        );})}
+        <div style={{ display:'flex',justifyContent:'flex-end',gap:8,marginTop:12 }}>
+          <button className="btn" onClick={onClose} style={{ padding:'9px 16px' }}>Cancel</button>
+          <button className="btn primary" disabled={!target} onClick={()=>{onConfirm(target);onClose();}} style={{ padding:'9px 16px',opacity:target?1:0.5 }}>Confirm move</button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+// ── tweaks.jsx ───────────────────────────────────────────────
+const ACCENTS = [
+  { key:'blue',   color:'#0A84FF', ink:'#ffffff' },
+  { key:'green',  color:'#30D158', ink:'#052e16' },
+  { key:'orange', color:'#FF9F0A', ink:'#3b2000' },
+  { key:'pink',   color:'#FF375F', ink:'#3b0810' },
+  { key:'purple', color:'#BF5AF2', ink:'#1e0a2e' },
+  { key:'teal',   color:'#5AC8FA', ink:'#0a2535' },
+];
+function applyTweaks(t) {
+  const root=document.documentElement;
+  root.dataset.theme=t.theme||'dark';
+  root.dataset.density=t.density||'comfortable';
+  const a=ACCENTS.find(x=>x.key===t.accent)||ACCENTS[0];
+  root.style.setProperty('--accent',a.color);
+  root.style.setProperty('--accent-ink',a.ink);
+  root.style.setProperty('--accent-dim',`color-mix(in oklab, ${a.color} 18%, transparent)`);
+  root.style.setProperty('--accent-line',`color-mix(in oklab, ${a.color} 40%, transparent)`);
+  root.style.setProperty('--a3',t.theme==='light'?'#34C759':'#30D158');
+  window.__TWEAKS__={...t};
+}
+function TweaksPanel({ tweaks, setTweaks, onClose }) {
+  const update=patch=>{const next={...tweaks,...patch};setTweaks(next);try{window.parent.postMessage({type:'__edit_mode_set_keys',edits:patch},'*');}catch(e){}};
+  return (
+    <div className="tweaks-panel">
+      <div style={{ display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:12 }}>
+        <div style={{ fontSize:13,fontWeight:700 }}>Tweaks</div>
+        <button onClick={onClose} style={{ border:'none',background:'transparent',color:'var(--text-mute)',cursor:'pointer' }}><Icon name="x" size={16}/></button>
+      </div>
+      <h4>Theme</h4>
+      <div className="tweaks-row">{['dark','light'].map(t=><button key={t} className="tweaks-btn" aria-pressed={tweaks.theme===t} onClick={()=>update({theme:t})}>{t[0].toUpperCase()+t.slice(1)}</button>)}</div>
+      <h4>Accent</h4>
+      <div style={{ display:'flex',gap:8,marginBottom:12,flexWrap:'wrap' }}>{ACCENTS.map(a=><button key={a.key} className="swatch" aria-pressed={tweaks.accent===a.key} onClick={()=>update({accent:a.key})} style={{ background:a.color }} title={a.key}/>)}</div>
+      <h4>Density</h4>
+      <div className="tweaks-row">{['comfortable','compact'].map(d=><button key={d} className="tweaks-btn" aria-pressed={tweaks.density===d} onClick={()=>update({density:d})}>{d[0].toUpperCase()+d.slice(1)}</button>)}</div>
+    </div>
+  );
+}
+
+// ── app-tablet.jsx ───────────────────────────────────────────
+function App() {
+  const [tweaks,setTweaksState]=React.useState(window.__TWEAKS__);
+  const setTweaks=t=>{setTweaksState(t);applyTweaks(t);};
+  React.useEffect(()=>{applyTweaks(tweaks);},[]);
+  const [editMode,setEditMode]=React.useState(false);
+  React.useEffect(()=>{
+    const h=e=>{if(e.data?.type==='__activate_edit_mode')setEditMode(true);else if(e.data?.type==='__deactivate_edit_mode')setEditMode(false);};
+    window.addEventListener('message',h);
+    try{window.parent.postMessage({type:'__edit_mode_available'},'*');}catch(e){}
+    return()=>window.removeEventListener('message',h);
+  },[]);
+  const [route,setRoute]=React.useState({view:'detail',sessionId:'s1',tab:'members'});
+  React.useEffect(()=>{try{localStorage.setItem('progression:route:tablet',JSON.stringify(route));}catch(e){};},[route]);
+  const {assessments,get:getAssessment,set:_setAssess,setAll}=useAssessments();
+  const [checkIns,setCheckIns]=React.useState({});
+  const [pendingSync,setPendingSync]=React.useState(0);
+  const [online,setOnline]=React.useState(true);
+  const [toast,setToast]=React.useState(null);
+  const setAssessment=(pid,level,idx,state)=>{
+    const prev=assessments[skillKey(pid,level,idx)];
+    _setAssess(pid,level,idx,state);
+    if(!online)setPendingSync(s=>s+1);
+    const label=ASSESS_STATES[state].label, p=PARTICIPANTS_RAW.find(x=>x.id===pid);
+    showToast(`${label}: ${p?.name.split(' ')[0]}`,'Undo',()=>{if(prev)setAll(a=>({...a,[skillKey(pid,level,idx)]:prev}));else setAll(a=>{const n={...a};delete n[skillKey(pid,level,idx)];return n;});});
+  };
+  const toastTimer=React.useRef(null);
+  const showToast=(msg,action,onAction)=>{setToast({msg,action,onAction});clearTimeout(toastTimer.current);toastTimer.current=setTimeout(()=>setToast(null),3200);};
+  React.useEffect(()=>{if(online&&pendingSync>0){const t=setTimeout(()=>setPendingSync(0),1400);return()=>clearTimeout(t);}},[online,pendingSync]);
+  const [schemeOpen,setSchemeOpen]=React.useState(false);
+  const [profileFor,setProfileFor]=React.useState(null);
+  React.useEffect(()=>{window.__openProfile=p=>setProfileFor(p);window.__openMove=p=>{setProfileFor(null);setMoveFor(p);};window.__toast=m=>showToast(m);return()=>{window.__openProfile=null;window.__openMove=null;window.__toast=null;};},[]);
+  const [moveFor,setMoveFor]=React.useState(null);
+  const session=route.view==='detail'?SESSIONS.find(s=>s.id===route.sessionId):null;
+  const openSession=s=>setRoute({view:'detail',sessionId:s.id,tab:'register'});
+  const setTab=tab=>setRoute(r=>({...r,tab}));
+  return (
+    <div>
+      {route.view==='sessions'&&<SessionsScreen onOpenSession={openSession} onOpenLearningScheme={()=>setSchemeOpen(true)} assessments={assessments} online={online} onToggleOffline={()=>setOnline(o=>!o)} pendingSync={pendingSync}/>}
+      {route.view==='detail'&&session&&<SessionDetailTablet session={session} tab={route.tab||'register'} setTab={setTab} onBack={()=>setRoute({view:'sessions'})} onOpenScheme={()=>setSchemeOpen(true)} onOpenProfile={p=>setProfileFor(p)} onOpenMove={p=>setMoveFor(p)} assessments={assessments} setAssessment={setAssessment} checkIns={checkIns} setCheckIns={setCheckIns} online={online} onToggleOffline={()=>setOnline(o=>!o)} pendingSync={pendingSync} onToast={showToast}/>}
+      <LearningSchemeSheet open={schemeOpen} onClose={()=>setSchemeOpen(false)} targetLevel={session?.level}/>
+      <ProfileSheet open={!!profileFor} onClose={()=>setProfileFor(null)} participant={profileFor} assessments={assessments}/>
+      <MoveLevelSheet open={!!moveFor} onClose={()=>setMoveFor(null)} participant={moveFor} onConfirm={newLevel=>showToast(`${moveFor.name.split(' ')[0]} moved to ${newLevel}`,'Undo',()=>{})}/>
+      <Toast open={!!toast} action={toast?.action} onAction={()=>{toast?.onAction?.();setToast(null);}}>{toast?.msg}</Toast>
+      {editMode&&<TweaksPanel tweaks={tweaks} setTweaks={setTweaks} onClose={()=>setEditMode(false)}/>}
+    </div>
+  );
+}
+function SessionDetailTablet({ session, tab, setTab, onBack, onOpenScheme, onOpenProfile, onOpenMove, assessments, setAssessment, checkIns, setCheckIns, online, onToggleOffline, pendingSync, onToast }) {
+  const participants=session.participants.map(pid=>PARTICIPANTS_RAW.find(p=>p.id===pid));
+  const skills=SKILLS_BY_LEVEL[session.level]||[];
+  const [selectedMember,setSelectedMember]=React.useState(participants[1]?.id||participants[0]?.id);
+  const [checkedOnly,setCheckedOnly]=React.useState(false);
+  const shown=checkedOnly?participants.filter(p=>checkIns[p.id]?.at):participants;
+  const [selectedSkill,setSelectedSkill]=React.useState(0);
+  const b=BADGES[parseInt(session.level.split('-')[0])-1]||BADGES[0];
+  const lv=parseInt(session.level.split('-')[1]);
+  const isToday=new Date(session.start).toDateString()===TODAY.toDateString();
+  const when=isToday?'Today':fmtDateShort(session.start);
+  const [narrow,setNarrow]=React.useState(()=>window.innerWidth<900);
+  React.useEffect(()=>{const onR=()=>setNarrow(window.innerWidth<900);window.addEventListener('resize',onR);return()=>window.removeEventListener('resize',onR);},[]);
+  return (
+    <div style={{ minHeight:'100vh' }}>
+      <div style={{ position:'sticky',top:0,zIndex:10,background:'color-mix(in oklab, var(--bg) 88%, transparent)',backdropFilter:'blur(14px)',borderBottom:'1px solid var(--line)' }}>
+        <div style={{ maxWidth:1440,margin:'0 auto',padding:'10px 20px',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
+          <button onClick={onBack} className="btn ghost" style={{ padding:'6px 10px 6px 6px',borderRadius:10,gap:4 }}><Icon name="back" size={18}/><span style={{ fontSize:12.5,color:'var(--text-mute)' }}>My sessions</span></button>
+          <div style={{ display:'flex',alignItems:'center',gap:10,color:'var(--text-mute)',fontSize:11.5 }}>
+            <span style={{ display:'inline-flex',alignItems:'center',gap:5 }}><Icon name="pin" size={12}/> {session.facility} · {session.lane}</span>
+            <span style={{ fontFamily:'var(--font-mono)',fontSize:10.5 }}>ID {session.id.toUpperCase()}</span>
+            <button onClick={onOpenScheme} className="btn ghost" title="Learning scheme" style={{ padding:6,borderRadius:8 }}><Icon name="book" size={14}/></button>
+          </div>
+        </div>
+      </div>
+      <div style={{ maxWidth:1440,margin:'0 auto',padding:20,display:'grid',gridTemplateColumns:narrow?'1fr':'minmax(280px, 340px) 1fr',gap:20,alignItems:'start' }}>
+        <aside style={{ position:narrow?'static':'sticky',top:64,display:'flex',flexDirection:'column',gap:14,maxHeight:narrow?'none':'calc(100vh - 84px)' }}>
+          <div style={{ display:'flex',alignItems:'center',gap:12 }}>
+            <BadgeIcon badge={b.n} level={lv} size={44}/>
+            <div style={{ minWidth:0 }}>
+              <h1 style={{ fontSize:18,fontWeight:700,letterSpacing:'-0.02em',margin:0,lineHeight:1.15 }}>{b.name} · Level {lv}</h1>
+              <div style={{ fontSize:11.5,color:'var(--text-dim)',marginTop:3,display:'flex',alignItems:'center',gap:10,flexWrap:'wrap' }}>
+                <span style={{ display:'inline-flex',alignItems:'center',gap:4 }}><Icon name="calendar" size={11}/> {when}, {fmtTime(session.start)}</span>
+                <span style={{ display:'inline-flex',alignItems:'center',gap:4 }}><Icon name="users" size={11}/> {participants.length}</span>
+              </div>
+              <div style={{ fontSize:11.5,color:'var(--text-dim)',marginTop:3,display:'inline-flex',alignItems:'center',gap:4 }}><Icon name="pin" size={11}/> <b style={{ color:'var(--text)',fontWeight:600 }}>{session.lane}</b> · {session.facility}</div>
+            </div>
+          </div>
+          <SegmentedTabs tabs={[{key:'register',label:'Register'},{key:'members',label:'Members'},{key:'skills',label:'Skills'}]} value={tab} onChange={setTab} alerts={{}}/>
+          <div style={{ flex:1,minHeight:0,overflow:'auto',margin:'0 -4px',padding:'0 4px' }}>
+            {tab==='register'&&<SideRegisterList participants={participants} checkIns={checkIns} session={session} assessments={assessments}/>}
+            {tab!=='register'&&<label style={{ display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,padding:'8px 12px',marginBottom:10,borderRadius:12,background:'var(--bg-1)',border:'1px solid var(--line)',fontSize:13,cursor:'pointer' }}><span>Checked in only <span style={{ color:'var(--text-mute)' }}>· {participants.filter(p=>checkIns[p.id]?.at).length}</span></span><Toggle checked={checkedOnly} onChange={setCheckedOnly} size={24}/></label>}
+            {tab==='members'&&<SideMembersList participants={shown} session={session} assessments={assessments} selectedId={selectedMember} onSelect={setSelectedMember}/>}
+            {tab==='skills'&&<SideSkillsList skills={skills} session={session} assessments={assessments} selectedIdx={selectedSkill} onSelect={setSelectedSkill}/>}
+          </div>
+        </aside>
+        <section style={{ background:'var(--bg-1)',border:'1px solid var(--line)',borderRadius:18,padding:'var(--pad) var(--pad-lg)',minHeight:500 }}>
+          {tab==='register'&&<RegisterDetail session={session} participants={participants} assessments={assessments} checkIns={checkIns} setCheckIns={setCheckIns}/>}
+          {tab!=='register'&&shown.length===0&&<div style={{ padding:'60px 20px',textAlign:'center',color:'var(--text-mute)',fontSize:13 }}>No one is checked in yet.<br/>Check swimmers in on the Register tab, or turn off <b style={{ color:'var(--text-dim)' }}>Checked in only</b>.</div>}
+          {tab==='members'&&shown.length>0&&<MemberDetail session={session} participant={shown.find(p=>p.id===selectedMember)||shown[0]} skills={skills} assessments={assessments} setAssessment={setAssessment} onOpenProfile={onOpenProfile} onOpenMove={onOpenMove} onToast={onToast}/>}
+          {tab==='skills'&&shown.length>0&&<SkillDetail session={session} skillIdx={selectedSkill} skillName={skills[selectedSkill]} participants={shown} assessments={assessments} setAssessment={setAssessment} onToast={onToast}/>}
+        </section>
+      </div>
+      {!online&&(
+        <div style={{ position:'fixed',bottom:16,left:'50%',transform:'translateX(-50%)',padding:'8px 14px',borderRadius:999,background:'var(--warn-dim)',color:'var(--warn)',border:'1px solid var(--warn)',fontSize:12,fontWeight:600,zIndex:50,display:'flex',alignItems:'center',gap:8,boxShadow:'0 10px 30px rgba(0,0,0,0.3)' }}>
+          <Icon name="cloud-off" size={14}/>
+          Offline: {pendingSync} change{pendingSync===1?'':'s'} will sync when reconnected
+          <button onClick={onToggleOffline} style={{ border:'none',background:'var(--warn)',color:'var(--warn-ink)',padding:'4px 10px',borderRadius:999,fontWeight:700,fontSize:11,cursor:'pointer' }}>Reconnect</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actic · Sanna Ericsson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit}a:hover{color:inherit}
+.glow{text-shadow:0 0 24px rgba(255,255,255,.35),0 0 2px rgba(255,255,255,.6)}
+.serif{font-family:'Instrument Sans',system-ui,sans-serif;font-style:normal;font-weight:400;background:linear-gradient(100deg,#FFFFFF 10%,#8C8C8C 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.toplink{text-decoration:none}
+.toplink:hover{opacity:.7}
+.next:hover .arrow{transform:translateX(8px)}
+.arrow{transition:transform .3s ease}
+@media (max-width:640px){.ipad{padding:8px !important;border-radius:20px !important}.ipad-screen{border-radius:14px !important}}
+/* header-mobile-fix */
+@media (max-width:640px){header{padding:14px 16px !important;grid-template-columns:1fr auto !important}header>div:last-child{display:none !important}section{padding-left:16px !important;padding-right:16px !important}}
+.demo-cover{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer;font:inherit}
+.demo-cover span{padding:10px 18px;border-radius:999px;background:rgba(20,20,20,.85);border:1px solid rgba(255,255,255,.18);color:#F2F2F2;font-size:14px;font-weight:500;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;backdrop-filter:blur(8px)}
+.demo-cover:hover span,.demo-cover:focus-visible span{opacity:1;transform:none}
+@media (hover:none){.demo-cover span{opacity:1;transform:none}}
+.demo-cover[hidden]{display:none}
+/* smooth-nav */
+/* nav-v3 */
+.nav-wrap{justify-self:center;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:56px}
+.nav-glow{position:relative;z-index:2;width:24px;height:4px;margin-bottom:-2px;border-radius:2px;background:#F2F2F2;box-shadow:0 2px 25px 2px #fff;pointer-events:none}
+.nav-glow.anim{transition:transform .5s cubic-bezier(.33,1,.68,1)}
+.pill{position:relative;display:flex;justify-content:space-between;align-items:center;width:180px;height:48px;padding:0 6px;box-sizing:border-box;border-radius:24px;background-color:rgba(242,242,242,.05);border:1px solid rgba(242,242,242,.1);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:0 12px 30px rgba(0,0,0,.2);transition:box-shadow 1s cubic-bezier(.23,1,.32,1),border-color .6s cubic-bezier(.165,.84,.44,1),background-color .6s cubic-bezier(.165,.84,.44,1)}
+.pill:hover{background-color:rgba(242,242,242,.08);border-color:rgba(242,242,242,.2);box-shadow:0 15px 40px rgba(0,0,0,.3)}
+.pill a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:80px;height:36px;border-radius:18px;color:#F2F2F2;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.2px;line-height:18px;transition:all .2s cubic-bezier(.165,.84,.44,1)}
+.pill a:first-of-type:hover{background-image:linear-gradient(270deg,rgba(0,0,0,0),rgba(242,242,242,.05))}
+.pill a:last-of-type:hover{background-image:linear-gradient(90deg,rgba(0,0,0,0),rgba(242,242,242,.05))}
+.pill .pill-ind{position:absolute;top:5px;left:6px;width:80px;height:36px;border-radius:18px;background-color:rgba(242,242,242,.05);z-index:0;pointer-events:none}
+.pill .pill-ind.anim{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.nav-glow.anim,.pill .pill-ind.anim{transition:none}}
+
+body>div>section,body>div>footer{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+html.pg-enter body>div>section,html.pg-enter body>div>footer{opacity:0;transform:translateY(10px)}
+html.pg-leave body>div>section,html.pg-leave body>div>footer{opacity:0;transform:translateY(-6px);transition-duration:.18s,.18s}
+html.pg-skip-loader .loader{display:none !important}
+@media (prefers-reduced-motion:reduce){.pill .pill-ind.anim,body>div>section,body>div>footer{transition:none !important}}
+.phone-img{display:block;border-radius:40px;padding:6px;background:#0E0E0E;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.5)}
+.phone-img img{display:block;width:100%;height:auto;border-radius:34px}
+/* seamless header */
+header{isolation:isolate}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -28px 0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:linear-gradient(180deg,rgba(10,10,10,.78) 0%,rgba(10,10,10,.5) 60%,rgba(10,10,10,0) 100%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+html.is-scrolled header::before{opacity:1}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:22px;border:1px dashed rgba(255,255,255,.16);background:repeating-linear-gradient(135deg,#141414 0 14px,#181818 14px 28px);text-align:center;padding:24px;box-sizing:border-box}
+.ph-label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9A9A9A}
+.ph-hint{font-size:14px;color:#6E6E6E;max-width:320px}
+@media (max-width:640px){.ph{height:260px !important}}
+.ac-stage{display:flex;justify-content:center;gap:24px;padding:56px 24px 0;border-radius:20px;overflow:hidden;max-height:620px;box-sizing:border-box;background:radial-gradient(700px 420px at 50% 0,rgba(255,255,255,.08),rgba(0,0,0,0) 70%),#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ac-stage .phone-img{flex:0 1 280px;align-self:flex-start}
+@media (max-width:640px){.ac-stage{gap:10px;padding:28px 12px 0;max-height:420px}}
+.phone-img{display:block;border-radius:40px;padding:6px;background:#0E0E0E;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.5)}
+.phone-img img{display:block;width:100%;height:auto;border-radius:34px}
+.doc{border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.1)}
+.doc img{display:block;width:100%;height:auto}
+.doc-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.doc-pair{grid-template-columns:1fr}}
+.ac-stage .phone-img img{border-radius:28px}
+.diag{border-radius:16px;background:#141414;border:1px solid rgba(255,255,255,.08);padding:24px 16px;overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:640px;height:auto}
+.dp{border-radius:16px;background:#141414;border:1px solid rgba(255,255,255,.08);padding:8px 28px 20px}
+.dp-r{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.dp-k{font-size:15px;font-weight:600;color:#F2F2F2;padding:10px 14px;border-radius:4px;background:rgba(255,255,255,.06);align-self:start}
+.dp-t{font-size:18px;font-weight:500;color:#F2F2F2}.dp-d{font-size:15px;line-height:1.55;color:#9A9A9A;margin-top:4px}
+.dp-n{font-size:14px;color:#8F8F8F;padding-top:16px}
+@media (max-width:640px){.dp-r{grid-template-columns:1fr;gap:10px}.dp{padding:4px 18px 16px}}
+.before{border-radius:16px;overflow:hidden;background:#F1F1F1;display:flex;justify-content:center}
+.before img{display:block;width:100%;max-width:900px;height:auto}
+.nvg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:12px}
+.nv{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px;padding:22px;border-radius:4px;background:#141414;border:1px solid rgba(255,255,255,.08)}
+.nv-h{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:#F2F2F2}
+.nv-h svg{color:#9A9A9A}
+.nv ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;flex:1}
+.nv li{font-size:15px;line-height:1.45;color:#B5B5B5;padding-left:14px;position:relative}
+.nv li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;background:#6B6B6B}
+.nv-f{font-size:14px;line-height:1.45;color:#E6E6E6;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.nv-f span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8F8F8F;margin-bottom:4px}
+@media (max-width:900px){.nvg{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.nvg{grid-template-columns:1fr}}
+.before2{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.bf{display:flex;flex-direction:column;gap:6px}
+.bf-img{display:flex;align-items:center;justify-content:center;height:420px;margin-bottom:8px}
+.bf-img img{display:block;width:100%;height:100%;object-fit:contain}
+.bf-l{font-size:16px;font-weight:600;color:#F2F2F2}.bf-d{font-size:14px;color:#9A9A9A}
+@media (max-width:760px){.before2{grid-template-columns:1fr}.bf-img{height:300px}}
+.back-work{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:500;color:#9A9A9A;text-decoration:none;margin-bottom:8px;transition:color .2s}
+.back-work:hover{color:#F2F2F2}.back-work svg{transition:transform .3s cubic-bezier(.22,1,.36,1)}.back-work:hover svg{transform:translateX(-4px)}
+.bf-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.bf-pill{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0A0A0A;background:#D6D6D6;padding:4px 10px;border-radius:999px}
+.bf-title{font-size:16px;font-weight:500;color:#F2F2F2}
+.ac-full{max-height:none !important;padding-bottom:56px !important;align-items:flex-start}
+.ac-full .phone-img{border-radius:44px;padding:7px}.ac-full .phone-img img{border-radius:37px}
+@media (max-width:640px){.ac-full{padding-bottom:28px !important}.ac-full .phone-img{border-radius:22px;padding:4px}.ac-full .phone-img img{border-radius:18px}}
+/* phone-frame-scale */
+html body .phone-img.phone-img{container-type:inline-size;padding:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important}
+html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E0E0E !important;border-radius:14cqw !important;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.45)}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sec-h{margin:0 0 var(--sp-3);font-size:var(--fs-h2);line-height:1.15;font-weight:500;letter-spacing:-.025em;color:var(--c-text);text-wrap:balance;max-width:var(--w-edit)}
+.ob-join{position:relative}.ob-plus{position:absolute;left:50%;top:220px;z-index:3;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:300;line-height:1;color:#F2F2F2;background:#1C1C1C;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 0 8px #0A0A0A}@media (max-width:760px){.ob-plus{top:372px}}
+.ob-f{margin:0;display:flex;flex-direction:column;gap:14px}
+.ob-tile{position:relative;height:440px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.08),rgba(0,0,0,0) 70%),#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ob-twiik{position:absolute;left:50%;top:36px;width:112%;max-width:none;transform:translateX(-50%);display:block;height:auto}
+.ob-wide{position:absolute;left:50%;top:50%;width:88%;transform:translate(-50%,-50%);display:block;height:auto}
+.ob-f figcaption{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#9A9A9A}
+.ob-f figcaption b{font-size:16px;font-weight:500;color:#F2F2F2}
+@media (max-width:760px){.ob{grid-template-columns:1fr}.ob-tile{height:360px}}
+.ob-tag{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:500;color:#E6E6E6;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ob-caption-inside */
+.ob-f{position:relative;gap:0 !important}
+.ob-f figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:80px 26px 22px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,rgba(12,12,12,0),rgba(12,12,12,.85) 45%,rgba(12,12,12,.96));pointer-events:none}
+.ob-f figcaption b{font-size:20px !important;letter-spacing:-.01em}
+/* mobile-nav-center */
+@media (max-width:640px){header{grid-template-columns:1fr auto 1fr !important}header>div:last-child{display:block !important;visibility:hidden}header>a:first-child span:last-child{display:none}header>a:first-child span:first-child{font-size:15px !important;white-space:nowrap}.pill{width:150px !important}.pill a{width:65px !important}.pill .pill-ind{width:65px !important}}
+</style>
+<script>/* smooth-nav-head */(function(){var d=document.documentElement;d.classList.add('pg-enter');try{if(sessionStorage.getItem('pg-visited'))d.classList.add('pg-skip-loader');sessionStorage.setItem('pg-visited','1');}catch(e){}})();</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>/* actic-rework */
+.s-split .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:var(--sp-8);align-items:start;margin-top:var(--sp-5)}
+.dec-list .dec{padding:var(--sp-3) 0}
+.dec-list .dec:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.dec-compact .dec{padding:var(--sp-2) 0 var(--sp-3)}
+.dec-compact .dec h3{font-size:18px;margin:0}
+.split-fig{margin:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.split-stage{border-radius:20px;overflow:hidden;height:520px;padding:40px 48px 0;box-sizing:border-box;display:flex;justify-content:center;background:radial-gradient(420px 300px at 50% 0,rgba(255,255,255,.08),rgba(0,0,0,0) 70%),#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.split-stage .phone-img{width:100%;max-width:260px;align-self:flex-start}
+.l-edit + .l-narr.l-after{margin-top:var(--sp-1)}
+@media (max-width:900px){.s-split .split{grid-template-columns:1fr;gap:var(--sp-5)}.split-stage{height:440px}}
+@media (max-width:640px){.split-stage{height:380px;padding:28px 24px 0}.split-stage .phone-img{max-width:220px}}
+</style>
+<style>/* decisions-grid */
+.dec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-6)}
+.dec{padding:var(--sp-3) 0 var(--sp-5);border-top:1px solid rgba(255,255,255,.12)}
+.dec h3{margin:0 0 var(--sp-1);font-size:var(--fs-card);line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--c-text)}
+.dec p{margin:0;font-size:var(--fs-meta);line-height:1.6;color:#A8A8A8;max-width:46ch}
+@media (max-width:760px){.dec-grid{grid-template-columns:1fr}.dec{padding-bottom:var(--sp-3)}}
+</style>
+
+
+
+
+
+
+<style>.web-fig{margin:0;display:flex;flex-direction:column;gap:var(--sp-2)}.ac-pair{max-height:none !important}</style>
+<style>/* category-label */
+.cat{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;font-size:14px;color:#A6A6A6}
+.cat b{font-weight:500;color:#EDEDED}.cat > span{white-space:nowrap}
+.cat i{width:7px;height:7px;border-radius:50%;background:rgb(var(--t));box-shadow:0 0 0 3px rgba(var(--t),.18)}
+.work-grid .cat{font-size:13px;margin-bottom:2px}
+.wip-tag{display:inline-block;font-size:12px;font-weight:500;color:#F2D58A;background:rgba(242,213,138,.12);border:1px solid rgba(242,213,138,.28);padding:2px 9px;border-radius:999px}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>/* refine-tokens */
+:root{
+  /* type scale */
+  --fs-hero:clamp(48px,7vw,88px);
+  --fs-h2:clamp(28px,3.1vw,38px);
+  --fs-card:20px;
+  --fs-lead:22px;
+  --fs-body:19px;
+  --fs-meta:15px;
+  --fs-label:14px;
+  --fs-cap:14px;
+  /* text colours: primary, body, secondary, captions */
+  --c-text:#F2F2F2;
+  --c-lead:#C9C9C9;
+  --c-body:#B9B9B9;
+  --c-label:#A6A6A6;
+  --c-cap:#8C8C8C;
+  /* widths */
+  --w-read:64ch;
+  --w-edit:1040px;
+  --w-vis:1180px;
+  /* spacing, 8px based */
+  --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-5:40px;--sp-6:48px;--sp-8:64px;--sp-section:112px;
+}
+@media (max-width:640px){:root{--fs-body:17px;--fs-lead:19px;--sp-section:80px}}
+/* quieter glow on display type and the nav indicator */
+.glow{text-shadow:0 0 18px rgba(255,255,255,.09),0 0 1px rgba(255,255,255,.3) !important}
+.nav-glow{box-shadow:0 2px 16px 0 rgba(255,255,255,.55) !important}
+.pill{box-shadow:0 8px 24px rgba(0,0,0,.18) !important}
+[hidden]{display:none !important}
+
+/* three widths: reading (64ch), editorial (880px), visual (1180px container) */
+.s-t,.s-m,.s-v{max-width:var(--w-vis) !important;margin:0 auto !important;padding:0 40px var(--sp-section) !important;box-sizing:content-box !important}
+.s-hero{padding-top:96px !important;padding-bottom:var(--sp-8) !important}
+.s-t:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+.s-v:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-8) !important}
+.s-m{gap:var(--sp-6) !important}
+.s-m > .t-block{max-width:var(--w-edit) !important;margin:0 !important;width:100% !important}
+.s-t,.s-m > .t-block,.s-t > div[style*="flex-direction: column"]{gap:0 !important}
+
+/* text-only paragraphs that continue the previous section read as one flow */
+:is(.s-t,.s-m):has(+ .s-m > .t-block > p:first-child){padding-bottom:var(--sp-2) !important}
+.s-m:not(:has(> :not(.t-block))):has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+/* secondary text blocks (e.g. Key decisions) sit on the same left edge */
+.s-m > div[style*="max-width: 920px"]:not(.t-block){max-width:none !important;margin-left:0 !important;margin-right:0 !important;gap:0 !important}
+h2[style*="font-size: 14px"]{font-size:var(--fs-label) !important;letter-spacing:.01em;color:var(--c-label) !important;margin:0 0 14px !important}
+
+/* text roles */
+:is(.s-t,.s-m > .t-block) h2[style*="font-size: 14px"]{font-size:var(--fs-label) !important;font-weight:500 !important;letter-spacing:.01em;color:var(--c-label) !important;margin:0 0 14px !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 34px"]{font-size:var(--fs-h2) !important;line-height:1.15 !important;letter-spacing:-.025em !important;max-width:var(--w-edit);text-wrap:balance;margin:0 0 var(--sp-3) !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 18px"]{font-size:var(--fs-body) !important;line-height:1.6 !important;color:var(--c-body) !important;max-width:var(--w-read);text-wrap:pretty;margin:0 0 var(--sp-2) !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 18px"]:last-child{margin-bottom:0 !important}
+:is(.s-t,.s-m > .t-block) > div[style*="display: grid"]{max-width:none;margin-top:var(--sp-3) !important;gap:var(--sp-2) !important}
+
+/* hero */
+.s-hero .back-work{margin:0 0 var(--sp-5) !important}
+.s-hero > span{font-size:var(--fs-meta) !important;margin-bottom:var(--sp-2)}
+.s-hero h1{font-size:var(--fs-hero) !important;line-height:1 !important;letter-spacing:-.045em !important;max-width:10.2em;text-wrap:balance;margin:0 0 var(--sp-3) !important}
+.s-hero p[style*="font-size: 22px"]{font-size:var(--fs-lead) !important;line-height:1.5 !important;color:var(--c-lead) !important;max-width:52ch !important;text-wrap:pretty;margin:0 !important}
+.s-hero > div[style*="display: grid"]{margin-top:var(--sp-5) !important;padding-top:var(--sp-3) !important;font-size:var(--fs-meta) !important;gap:var(--sp-3) !important}
+.s-hero > div[style*="display: grid"]{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+@media (max-width:900px){.s-hero > div[style*="display: grid"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:var(--sp-2) !important}}
+.s-hero > div[style*="display: grid"] span[style*="#9A9A9A"]{font-size:var(--fs-label);color:var(--c-label) !important}
+
+/* figures and captions */
+figure[style*="gap: 12px"],figure[style*="gap: 14px"]{gap:var(--sp-2) !important}
+/* caption rows under hero visuals align to the grid like every other caption */
+.s-v > div[style*="justify-content: center; gap: 12px 24px"]{justify-content:flex-start !important;align-self:stretch !important;color:var(--c-cap) !important}
+.s-v[style*="align-items: center"]{align-items:stretch !important}
+.s-v[style*="align-items: center"] > .ipad{align-self:center}
+figcaption[style*="font-size: 14px"]{font-size:var(--fs-cap) !important;line-height:1.5;color:var(--c-cap) !important;max-width:var(--w-read)}
+
+/* cards: one padding, one title size, quieter surface */
+div[style*="padding: 22px; border-radius: 16px"]{padding:var(--sp-3) !important;gap:var(--sp-1) !important;background:#151515 !important;border-color:rgba(255,255,255,.07) !important}
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 17px"],div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 16px"]{font-size:var(--fs-card) !important;line-height:1.3 !important;letter-spacing:-.01em}
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 14px"],div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 15px"]{font-size:var(--fs-meta) !important;line-height:1.55 !important;color:#A8A8A8 !important}
+
+
+/* final pass: structured content uses the full grid, video gets more room */
+:is(.s-t,.s-m) div[style*="display: grid"][style*="border-top"]{max-width:none !important}
+.s-v .phone{max-width:340px !important;border-radius:56px !important;padding:9px !important}
+.s-v .phone-screen{border-radius:47px !important}
+.s-v > div:has(> .phone){padding:40px 24px !important}
+@media (max-width:640px){.s-v .phone{max-width:280px !important;border-radius:46px !important;padding:7px !important}.s-v .phone-screen{border-radius:39px !important}.s-v > div:has(> .phone){padding:28px 16px !important}}
+
+
+/* explicit layout widths: narrative (64ch) / editorial (1040px) / visual (1180px) */
+.l-narr{max-width:var(--w-edit);width:100%}
+.l-read{max-width:var(--w-read);font-size:var(--fs-body)}
+.l-read p{max-width:none !important}
+.l-edit{max-width:var(--w-edit);width:100%;margin-top:var(--sp-5)}
+.l-edit > div[style*="display: grid"]{max-width:none !important;margin-top:0 !important}
+.l-edit + .l-narr{margin-top:var(--sp-6)}
+.l-narr:not(:has(.l-read)) + .l-edit{margin-top:var(--sp-1)}
+.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:var(--sp-2) !important}
+.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]):has(> :nth-child(3):last-child, > :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+@media (max-width:760px){.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]),.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]):has(> :nth-child(3):last-child, > :nth-child(6):last-child){grid-template-columns:1fr !important}}
+.s-m > .t-block{max-width:var(--w-edit) !important}
+
+
+/* the next-project card is a new section, not the section's own visual */
+.s-t:has(+ .s-v > a.next){padding-bottom:var(--sp-section) !important}
+
+/* restrained next-project card: hairline border, no gradient frame */
+a.next{padding:0 !important;background:none !important;border:1px solid rgba(255,255,255,.1);border-radius:20px !important;transition:border-color .3s}
+a.next:hover{border-color:rgba(255,255,255,.22)}
+a.next > div{border-radius:19px !important;background:#121212 !important}
+/* consecutive text-only sections sit a little closer than text-to-visual breaks */
+.s-t:has(+ .s-t:not([hidden])){padding-bottom:88px !important}
+@media (max-width:640px){.s-t:has(+ .s-t:not([hidden])){padding-bottom:64px !important}}
+
+/* sticky header: more opaque so it stays calm over light product imagery */
+header::before{background:linear-gradient(180deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.82) 60%,rgba(10,10,10,0) 100%) !important;-webkit-backdrop-filter:blur(18px) saturate(.6) !important;backdrop-filter:blur(18px) saturate(.6) !important}
+
+/* continuation sections attach to the section before */
+.s-t:has(+ .s-cont){padding-bottom:var(--sp-5) !important}
+@media (max-width:640px){.s-t:has(+ .s-cont){padding-bottom:var(--sp-3) !important}}
+/* visual QA fixes */
+.nobr{white-space:nowrap}
+.s-t:has(+ .s-cont){padding-bottom:var(--sp-2) !important}
+.s-cont{padding-top:0 !important}
+.s-v:has(+ .s-cont){padding-bottom:var(--sp-6) !important}
+.s-cont > .l-edit:first-child{margin-top:0}
+/* paired screenshots: same height so captions share a baseline */
+.s-m > div[style*="display: grid"] > figure > img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+/* UI architecture sits centred in its panel */
+.ia{justify-content:center}
+/* single-sentence process cards read as text, not titles */
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 16px"]:last-child{font-size:17px !important;line-height:1.45 !important;font-weight:500}
+/* workout logging hero: show complete phones */
+.lg-stage{max-height:none !important;padding-bottom:var(--sp-6) !important}
+@media (max-width:640px){.lg-stage{padding-bottom:var(--sp-3) !important}}
+
+@media (max-width:640px){
+  .s-t,.s-m,.s-v{padding-left:16px !important;padding-right:16px !important}
+  .s-hero{padding-top:56px !important;padding-bottom:var(--sp-6) !important}
+  .s-t:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-5) !important}
+  .s-v:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+  .s-m{gap:var(--sp-5) !important}
+  .s-hero .back-work{margin-bottom:var(--sp-3) !important}
+}
+/* /refine-tokens */</style>
+<style>button,input,select,textarea{font-family:inherit}</style></head>
+<body>
+
+
+<div style="background: radial-gradient(1200px 700px at 50% -10%, #1E1E1E 0%, #0A0A0A 60%); color: #F2F2F2; font-family: 'Instrument Sans', system-ui, sans-serif; min-height: 100vh">
+
+  <header style="position: relative; top: 0; z-index: 20; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px">
+    <a href="index.html" class="toplink" style="display: flex; flex-direction: column; gap: 2px; justify-self: start">
+      <span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Sanna Ericsson</span>
+      <span style="font-size: 12px; color: #9A9A9A">Product Designer</span>
+    </a>
+    <div aria-hidden="true"></div>
+    <div style="display: flex; gap: 28px; justify-self: end; font-size: 14px; font-weight: 500">
+      <a href="https://www.linkedin.com/in/sanna-ericsson-1a466516a" class="toplink" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </header>
+
+  <section class="s-t s-hero" style="max-width: 1000px; margin: 0 auto; padding: 96px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+    <a href="index.html" class="back-work" onclick="window.__goWork=true;try{sessionStorage.setItem('goWork','1')}catch(e){}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+    <h1 class="glow" style="margin: 0; font-size: clamp(48px, 6.5vw, 88px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Actic</h1>
+    <h2 style="margin: -4px 0 10px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; color: #E6E6E6">A new member experience.</h2>
+    <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #B5B5B5; max-width: 760px">Bringing gym services, group classes and online training together in one app, informed by Actic’s member research.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding-top: 24px; margin-top: 16px; border-top: 1px solid rgba(255,255,255,.08); font-size: 15px">
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Role</span><span>Product designer</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Team</span><span>2 developers, product owner, client</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Timeline</span><span>Around 6 months</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Tools</span><span>Figma</span></div>
+    </div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 style="margin: 0 0 8px; font-size: 34px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">Two apps, and a reason to bring them together.</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Actic members previously used two separate apps. MyActic handled class bookings, membership and the loyalty programme, while Actic Anywhere focused on online training. The apps had different interfaces, separate logins and no shared profile.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Actic wanted to bring these experiences together, with the aim of improving the everyday member experience and supporting member retention.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I was responsible for designing the new app, working alongside Twiik’s development team.</p></div></div>
+  </section>
+
+  <!-- IMAGE PLACEHOLDER: Before -->
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <div class="l-narr" style="margin-top: calc(var(--sp-6) - 8px); margin-bottom: 24px"><h2 class="sec-h">The two apps before the merge</h2></div>
+    <div class="ob ob-join">
+      <span class="ob-plus" aria-hidden="true">+</span>
+      <figure class="ob-f">
+        <div class="ob-tile"><img class="ob-wide" src="actic-before.png" alt="MyActic on the website and in the app: class bookings, points, levels and badges" loading="lazy"></div>
+        <figcaption><b>MyActic</b>Class bookings, membership and the loyalty programme.</figcaption>
+      </figure>
+      <figure class="ob-f">
+        <div class="ob-tile"><img class="ob-twiik" src="actic-before-anywhere.png" alt="Actic Anywhere: a personal training log and an online workout" loading="lazy" style="width: 44%; top: 28px"></div>
+        <figcaption><b>Actic Anywhere</b>Online training, workouts and a training log.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 style="margin: 0 0 8px; font-size: 34px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">Understanding Actic’s members</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Actic had already conducted research into its members, identifying different member groups, their training habits and needs.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I used this research to inform the app’s structure, prioritise functionality and support different ways of training.</p></div></div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 style="margin: 0 0 8px; font-size: 34px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">Designing for different member needs</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Two groups within Actic’s member segmentation had different training habits, which helped shape the priorities of the new app.</p></div></div>
+    <div class="l-edit"><div class="dec-grid"><div class="dec"><h3>Members who prefer group classes</h3><p>These members primarily visit the gym for group classes and enjoy the social aspect of training. Upcoming bookings are prioritised on the homepage, with quick access to the class schedule.</p></div><div class="dec"><h3>Members who train independently</h3><p>These members train both at the gym and at home. Gym check-in and online training are accessible directly from the homepage.</p></div></div></div>
+  </section>
+
+  <section class="s-t s-split s-cont" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 style="margin: 0 0 8px; font-size: 34px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">Structuring the member experience</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The member research also informed the main navigation, with functionality organised into four areas. Each area was connected to Actic’s experience principles, such as making it easy to be a member and giving members control over their data and membership.</p></div></div>
+    <div class="split">
+  <div class="l-edit"><div class="dec-list"><div class="dec"><h3>Home</h3><p>News and offers from Actic and your gym, with shortcuts to check in, book a class and train online.</p></div><div class="dec"><h3>Training</h3><p>Group classes, PT and online training, with a calendar of what you’ve booked.</p></div><div class="dec"><h3>Me</h3><p>Your membership, your gym, your statistics and the loyalty programme.</p></div><div class="dec"><h3>Social</h3><p>Challenges to join and a feed with friends.</p></div></div></div>
+      <figure class="split-fig"><div class="split-stage"><div class="phone-img"><img src="actic-home.webp" alt="Actic member app home: my bookings, news and a check-in button" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A">Home: bookings first, with check-in one tap away.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 style="margin: 0 0 8px; font-size: 34px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">Prototyping and testing</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I explored different concepts for the app’s structure and key flows before developing an interactive Figma prototype. Actic tested the prototype, allowing us to review interactions such as class booking and gym check-in together.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Development progressed quickly, and members were invited to test a working beta of the app. I interviewed members during and after testing to understand how the experience fitted into their training routines.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Throughout development, Actic reviewed builds in a staging environment, and I worked closely with Twiik’s developers to address feedback and refine the experience.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Refinements during development included:</p></div></div>
+    <div class="l-edit"><div class="dec-grid dec-compact"><div class="dec"><h3>Clearer error messages</h3></div><div class="dec"><h3>Improved placement of the booking button</h3></div><div class="dec"><h3>Clearer filters in Actic Anywhere</h3></div><div class="dec"><h3>Colour and status guidelines for group classes</h3></div></div></div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 style="margin: 0 0 8px; font-size: 34px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">The final experience</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The new Actic app brought gym access, membership, group classes and online training together under one profile.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The product continued to evolve after launch, with additional features such as missions, achievements and streaks.</p></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <figure class="web-fig"><div class="ac-stage ac-full"><div class="phone-img"><img src="actic-home.webp" alt="Actic member app home: my bookings and what's new" loading="lazy"></div><div class="phone-img" style="margin-top: 48px"><img src="actic-bookings.webp" alt="Class bookings by day, with filters" loading="lazy"></div><div class="phone-img"><img src="actic-anywhere.webp" alt="Actic Anywhere: on-demand workouts" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A">Class bookings and Actic Anywhere, now in the same app.</figcaption></figure>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <a href="workout-logging.html" class="next" style="display: block; text-decoration: none; border-radius: 22px; padding: 6px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 60%)">
+      <div style="border-radius: 17px; background: linear-gradient(180deg, #1C1C1C, #111111); padding: 40px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; color: #9A9A9A">Next project</span>
+          <span style="font-size: 32px; font-weight: 500; letter-spacing: -0.02em">Go Active</span>
+          <span style="font-size: 18px; color: #A6A6A6">Bringing consistency to logging.</span>
+        </div>
+        <svg class="arrow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </a>
+  </section>
+</div>
+
+
+<script>/* smooth-nav-body v2 */
+(function(){
+  if(window.__smoothNav)return; window.__smoothNav=true;
+  var d=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ind=null;
+  function pill(){return document.querySelector('header .pill');}
+  function links(){var p=pill();return p?[].slice.call(p.querySelectorAll('a')):[];}
+  function current(){return links().filter(function(a){return a.getAttribute('aria-current')==='page';})[0];}
+  var glow=document.querySelector('header .nav-glow');
+  function place(a,animate){
+    if(!a)return;
+    var on=!!animate&&!reduce;
+    if(ind){ind.classList.toggle('anim',on);ind.style.transform='translateX('+(a.offsetLeft-6)+'px)';}
+    if(glow){glow.classList.toggle('anim',on);glow.style.transform='translateX('+(1+a.offsetLeft+a.offsetWidth/2-12)+'px)';}
+  }
+  var p=pill();
+  if(p){ind=document.createElement('span');ind.className='pill-ind';ind.setAttribute('aria-hidden','true');p.insertBefore(ind,p.firstChild);place(current(),false);
+    window.addEventListener('resize',function(){place(current(),false);});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(current(),false);});}
+  function enter(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('pg-enter');});});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enter);else enter();
+  window.addEventListener('pageshow',function(e){if(e.persisted)d.classList.remove('pg-leave','pg-enter');});
+
+  function file(u){return (u||'').split('#')[0].split('?')[0].split('/').pop();}
+  function runScript(old){var s=document.createElement('script');[].forEach.call(old.attributes,function(at){s.setAttribute(at.name,at.value);});s.text=old.text;old.parentNode.replaceChild(s,old);}
+  var busy=false;
+  function go(href,push){
+    if(busy)return; busy=true;
+    var target=file(href)||'index.html';
+    links().forEach(function(a){var on=file(a.getAttribute('href'))===target;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    place(current(),true);
+    d.classList.add('pg-leave');
+    var waited=new Promise(function(r){setTimeout(r,reduce?0:190);});
+    fetch(href,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
+      return waited.then(function(){
+        var doc=new DOMParser().parseFromString(html,'text/html');
+        var nw=doc.body.querySelector(':scope > div'), ow=document.body.querySelector(':scope > div');
+        if(!nw||!ow)throw 0;
+        // styles
+        var host=function(s){return s.textContent.indexOf(':root{color-scheme:light}')===0;};
+        [].slice.call(document.querySelectorAll('style')).forEach(function(s){ if(!host(s)&&!(ow.contains(s))) s.remove(); });
+        [].slice.call(doc.querySelectorAll('style')).forEach(function(s){ if(!host(s)&&!(nw.contains(s))) document.head.appendChild(document.importNode(s,true)); });
+        document.title=doc.title;
+        // header name link
+        var oh=ow.querySelector(':scope > header'), nh=nw.querySelector(':scope > header');
+        if(oh&&nh){var on=oh.querySelector(':scope > a'), nn=nh.querySelector(':scope > a');if(on&&nn)on.replaceWith(document.importNode(nn,true));}
+        // content
+        [].slice.call(ow.children).forEach(function(c){if(c.tagName!=='HEADER')c.remove();});
+        var added=[];
+        [].slice.call(nw.children).forEach(function(c){if(c.tagName==='HEADER'||c.classList.contains('loader'))return;var n=document.importNode(c,true);ow.appendChild(n);added.push(n);});
+        ow.setAttribute('style',nw.getAttribute('style')||'');
+        if(push)history.pushState({},'',href);
+        var gw=window.__goWork&&document.getElementById('work');window.__goWork=false;try{sessionStorage.removeItem('goWork')}catch(e){}if(gw)window.scrollTo(0,gw.getBoundingClientRect().top+window.pageYOffset-80);else window.scrollTo(0,0);
+        added.forEach(function(n){if(n.tagName==='SCRIPT')runScript(n);else [].slice.call(n.querySelectorAll('script')).forEach(runScript);});
+        [].slice.call(doc.body.querySelectorAll(':scope > script')).forEach(function(s){if(/smooth-nav-body/.test(s.text))return;var n=document.createElement('script');n.text=s.text;document.body.appendChild(n);});
+        d.classList.add('pg-enter'); d.classList.remove('pg-leave');
+        place(current(),false);
+        enter(); busy=false;
+      });
+    }).catch(function(){location.href=href;});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self')return;
+    var href=a.getAttribute('href');
+    if(!href||!/^[A-Za-z0-9_-]+\.html$/.test(href))return;
+    e.preventDefault();
+    if(file(href)===file(location.pathname)&&!a.closest('.card')){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
+    go(href,true);
+  });
+  window.addEventListener('popstate',function(){go(file(location.pathname)||'index.html',false);});
+})();
+</script>
+<script>/* seamless-header */(function(){if(window.__seamHdr)return;window.__seamHdr=true;var d=document.documentElement;function u(){d.classList.toggle('is-scrolled',window.pageYOffset>8);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+</body>
+</html>

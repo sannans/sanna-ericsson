@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRP Systems × Twiik · Sanna Ericsson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:inherit}a:hover{color:inherit}
+.glow{text-shadow:0 0 24px rgba(255,255,255,.35),0 0 2px rgba(255,255,255,.6)}
+.serif{font-family:'Instrument Sans',system-ui,sans-serif;font-style:normal;font-weight:400;background:linear-gradient(100deg,#FFFFFF 10%,#8C8C8C 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.toplink{text-decoration:none}
+.toplink:hover{opacity:.7}
+.next:hover .arrow{transform:translateX(8px)}
+.arrow{transition:transform .3s ease}
+@media (max-width:640px){.ipad{padding:8px !important;border-radius:20px !important}.ipad-screen{border-radius:14px !important}}
+/* header-mobile-fix */
+@media (max-width:640px){header{padding:14px 16px !important;grid-template-columns:1fr auto !important}header>div:last-child{display:none !important}section{padding-left:16px !important;padding-right:16px !important}}
+.demo-cover{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer;font:inherit}
+.demo-cover span{padding:10px 18px;border-radius:999px;background:rgba(20,20,20,.85);border:1px solid rgba(255,255,255,.18);color:#F2F2F2;font-size:14px;font-weight:500;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;backdrop-filter:blur(8px)}
+.demo-cover:hover span,.demo-cover:focus-visible span{opacity:1;transform:none}
+@media (hover:none){.demo-cover span{opacity:1;transform:none}}
+.demo-cover[hidden]{display:none}
+/* smooth-nav */
+/* nav-v3 */
+.nav-wrap{justify-self:center;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:56px}
+.nav-glow{position:relative;z-index:2;width:24px;height:4px;margin-bottom:-2px;border-radius:2px;background:#F2F2F2;box-shadow:0 2px 25px 2px #fff;pointer-events:none}
+.nav-glow.anim{transition:transform .5s cubic-bezier(.33,1,.68,1)}
+.pill{position:relative;display:flex;justify-content:space-between;align-items:center;width:180px;height:48px;padding:0 6px;box-sizing:border-box;border-radius:24px;background-color:rgba(242,242,242,.05);border:1px solid rgba(242,242,242,.1);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:0 12px 30px rgba(0,0,0,.2);transition:box-shadow 1s cubic-bezier(.23,1,.32,1),border-color .6s cubic-bezier(.165,.84,.44,1),background-color .6s cubic-bezier(.165,.84,.44,1)}
+.pill:hover{background-color:rgba(242,242,242,.08);border-color:rgba(242,242,242,.2);box-shadow:0 15px 40px rgba(0,0,0,.3)}
+.pill a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:80px;height:36px;border-radius:18px;color:#F2F2F2;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.2px;line-height:18px;transition:all .2s cubic-bezier(.165,.84,.44,1)}
+.pill a:first-of-type:hover{background-image:linear-gradient(270deg,rgba(0,0,0,0),rgba(242,242,242,.05))}
+.pill a:last-of-type:hover{background-image:linear-gradient(90deg,rgba(0,0,0,0),rgba(242,242,242,.05))}
+.pill .pill-ind{position:absolute;top:5px;left:6px;width:80px;height:36px;border-radius:18px;background-color:rgba(242,242,242,.05);z-index:0;pointer-events:none}
+.pill .pill-ind.anim{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.nav-glow.anim,.pill .pill-ind.anim{transition:none}}
+
+body>div>section,body>div>footer{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+html.pg-enter body>div>section,html.pg-enter body>div>footer{opacity:0;transform:translateY(10px)}
+html.pg-leave body>div>section,html.pg-leave body>div>footer{opacity:0;transform:translateY(-6px);transition-duration:.18s,.18s}
+html.pg-skip-loader .loader{display:none !important}
+@media (prefers-reduced-motion:reduce){.pill .pill-ind.anim,body>div>section,body>div>footer{transition:none !important}}
+.phone-img{display:block;border-radius:40px;padding:6px;background:#0E0E0E;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.5)}
+.phone-img img{display:block;width:100%;height:auto;border-radius:34px}
+/* seamless header */
+header{isolation:isolate}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -28px 0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:linear-gradient(180deg,rgba(10,10,10,.78) 0%,rgba(10,10,10,.5) 60%,rgba(10,10,10,0) 100%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+html.is-scrolled header::before{opacity:1}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:22px;border:1px dashed rgba(255,255,255,.16);background:repeating-linear-gradient(135deg,#141414 0 14px,#181818 14px 28px);text-align:center;padding:24px;box-sizing:border-box}
+.ph-label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9A9A9A}
+.ph-hint{font-size:14px;color:#6E6E6E;max-width:320px}
+@media (max-width:640px){.ph{height:260px !important}}
+.old-ph{border-radius:22px !important;padding:4px !important}
+.old-ph img{border-radius:18px !important}
+.ia{display:flex;align-items:center;gap:0;padding:36px 32px;border-radius:16px;background:radial-gradient(700px 400px at 30% 0,rgba(150,120,255,.10),rgba(0,0,0,0) 70%),#141414;border:1px solid rgba(255,255,255,.08);overflow-x:auto}
+.ia-flow{display:flex;align-items:center;flex:none}
+.ia-f{font-size:14px;font-weight:500;color:#E6E6E6;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.06);white-space:nowrap}
+.ia-arr{width:28px;height:1px;background:rgba(255,255,255,.3);position:relative;flex:none}
+.ia-arr::after{content:"";position:absolute;right:0;top:-3px;border:3.5px solid transparent;border-left:5px solid rgba(255,255,255,.5);border-right:0}
+.ia-tree{display:flex;flex-direction:column;gap:10px;padding-left:20px;border-left:1px solid rgba(255,255,255,.2);flex:1;min-width:560px}
+.ia-row{display:flex;align-items:center;position:relative}
+.ia-row::before{content:"";position:absolute;left:-20px;top:50%;width:20px;height:1px;background:rgba(255,255,255,.2)}
+.ia-s{flex:none;width:150px;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.ia-s b{font-size:15px;font-weight:600;color:#F2F2F2}
+.ia-s small,.ia-c small{font-size:12px;color:#8F8F8F;font-weight:400}
+.ia-home .ia-s{background:rgba(150,120,255,.2);border-color:rgba(150,120,255,.5)}
+.ia-line{width:24px;height:1px;background:rgba(255,255,255,.2);flex:none}
+.ia-kids{display:flex;flex-wrap:wrap;gap:8px}
+.ia-c{display:flex;flex-direction:column;gap:2px;font-size:14px;color:#D6D6D6;padding:9px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.12)}
+.ia-home .ia-c{border-color:rgba(150,120,255,.35)}
+@media (max-width:820px){.ia{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 18px}.ia-flow .ia-arr:last-child{display:none}.ia-tree{min-width:0;width:100%;box-sizing:border-box}.ia-row{flex-direction:column;align-items:flex-start;gap:8px}.ia-line{display:none}.ia-row::before{top:22px}}
+.back-work{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:500;color:#9A9A9A;text-decoration:none;margin-bottom:8px;transition:color .2s}
+.back-work:hover{color:#F2F2F2}.back-work svg{transition:transform .3s cubic-bezier(.22,1,.36,1)}.back-work:hover svg{transform:translateX(-4px)}
+.bf-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.bf-pill{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0A0A0A;background:#D6D6D6;padding:4px 10px;border-radius:999px}
+.bf-title{font-size:16px;font-weight:500;color:#F2F2F2}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ob-join{position:relative}.ob-plus{position:absolute;left:50%;top:220px;z-index:3;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:300;line-height:1;color:#F2F2F2;background:#1C1C1C;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 0 8px #0A0A0A}@media (max-width:760px){.ob-plus{top:372px}}
+.ob-f{margin:0;display:flex;flex-direction:column;gap:14px}
+.ob-tile{position:relative;height:440px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.08),rgba(0,0,0,0) 70%),#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ob-phones{position:absolute;inset:40px 24px 0;display:flex;justify-content:center;gap:5%}
+.ob-ph{width:26%;flex:none;align-self:flex-start;border-radius:30px !important;padding:5px !important}
+.ob-ph img{border-radius:25px !important}
+.ob-twiik{position:absolute;left:50%;top:36px;width:112%;max-width:none;transform:translateX(-50%);display:block;height:auto}
+.ob-f figcaption{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#9A9A9A}
+.ob-f figcaption b{font-size:16px;font-weight:500;color:#F2F2F2}
+@media (max-width:760px){.ob{grid-template-columns:1fr}.ob-tile{height:360px}}
+/* phone-frame-scale */
+html body .phone-img.phone-img{container-type:inline-size;padding:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important}
+html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E0E0E !important;border-radius:14cqw !important;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.45)}
+.ob-tag{position:absolute;top:14px;left:14px;z-index:2;font-size:12px;font-weight:500;color:#E6E6E6;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ob-caption-inside */
+.ob-f{position:relative;gap:0 !important}
+.ob-f figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:80px 26px 22px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,rgba(12,12,12,0),rgba(12,12,12,.85) 45%,rgba(12,12,12,.96));pointer-events:none}
+.ob-f figcaption b{font-size:20px !important;letter-spacing:-.01em}
+/* mobile-nav-center */
+@media (max-width:640px){header{grid-template-columns:1fr auto 1fr !important}header>div:last-child{display:block !important;visibility:hidden}header>a:first-child span:last-child{display:none}header>a:first-child span:first-child{font-size:15px !important;white-space:nowrap}.pill{width:150px !important}.pill a{width:65px !important}.pill .pill-ind{width:65px !important}}
+</style>
+<script>/* smooth-nav-head */(function(){var d=document.documentElement;d.classList.add('pg-enter');try{if(sessionStorage.getItem('pg-visited'))d.classList.add('pg-skip-loader');sessionStorage.setItem('pg-visited','1');}catch(e){}})();</script>
+
+
+
+
+
+
+
+
+<style>/* decisions-grid */
+.dec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-6)}
+.dec{padding:var(--sp-3) 0 var(--sp-5);border-top:1px solid rgba(255,255,255,.12)}
+.dec h3{margin:0 0 var(--sp-1);font-size:var(--fs-card);line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--c-text)}
+.dec p{margin:0;font-size:var(--fs-meta);line-height:1.6;color:#A8A8A8;max-width:46ch}
+@media (max-width:760px){.dec-grid{grid-template-columns:1fr}.dec{padding-bottom:var(--sp-3)}}
+</style>
+
+
+
+
+
+<style>/* category-label */
+.cat{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;font-size:14px;color:#A6A6A6}
+.cat b{font-weight:500;color:#EDEDED}.cat > span{white-space:nowrap}
+.cat i{width:7px;height:7px;border-radius:50%;background:rgb(var(--t));box-shadow:0 0 0 3px rgba(var(--t),.18)}
+.work-grid .cat{font-size:13px;margin-bottom:2px}
+.wip-tag{display:inline-block;font-size:12px;font-weight:500;color:#F2D58A;background:rgba(242,213,138,.12);border:1px solid rgba(242,213,138,.28);padding:2px 9px;border-radius:999px}
+</style>
+
+
+
+
+
+<style>/* brp-story */
+.sec-h{margin:0 0 var(--sp-3);font-size:var(--fs-h2);line-height:1.15;font-weight:500;letter-spacing:-.025em;color:var(--c-text);text-wrap:balance;max-width:var(--w-edit)}
+.ia-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ia-pair img{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.web-fig{margin:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+@media (max-width:760px){.ia-pair{grid-template-columns:1fr}}
+figure > div[style*="height: 520px"]{position:relative}
+</style>
+
+<style>/* wl-trio */
+.wl-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wl-trio > figure > div{height:auto !important;aspect-ratio:10/13;padding:36px 16px 0 !important}
+.wl-trio .phone-img{width:78% !important;max-width:300px !important}
+@media (max-width:760px){.wl-trio{grid-template-columns:1fr}.wl-trio > figure > div{aspect-ratio:auto;height:460px !important}.wl-trio .phone-img{width:62% !important}}
+</style>
+
+
+
+
+
+<style>/* refine-tokens */
+:root{
+  /* type scale */
+  --fs-hero:clamp(48px,7vw,88px);
+  --fs-h2:clamp(28px,3.1vw,38px);
+  --fs-card:20px;
+  --fs-lead:22px;
+  --fs-body:19px;
+  --fs-meta:15px;
+  --fs-label:14px;
+  --fs-cap:14px;
+  /* text colours: primary, body, secondary, captions */
+  --c-text:#F2F2F2;
+  --c-lead:#C9C9C9;
+  --c-body:#B9B9B9;
+  --c-label:#A6A6A6;
+  --c-cap:#8C8C8C;
+  /* widths */
+  --w-read:64ch;
+  --w-edit:1040px;
+  --w-vis:1180px;
+  /* spacing, 8px based */
+  --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-5:40px;--sp-6:48px;--sp-8:64px;--sp-section:112px;
+}
+@media (max-width:640px){:root{--fs-body:17px;--fs-lead:19px;--sp-section:80px}}
+/* quieter glow on display type and the nav indicator */
+.glow{text-shadow:0 0 18px rgba(255,255,255,.09),0 0 1px rgba(255,255,255,.3) !important}
+.nav-glow{box-shadow:0 2px 16px 0 rgba(255,255,255,.55) !important}
+.pill{box-shadow:0 8px 24px rgba(0,0,0,.18) !important}
+[hidden]{display:none !important}
+
+/* three widths: reading (64ch), editorial (880px), visual (1180px container) */
+.s-t,.s-m,.s-v{max-width:var(--w-vis) !important;margin:0 auto !important;padding:0 40px var(--sp-section) !important;box-sizing:content-box !important}
+.s-hero{padding-top:96px !important;padding-bottom:var(--sp-8) !important}
+.s-t:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+.s-v:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-8) !important}
+.s-m{gap:var(--sp-6) !important}
+.s-m > .t-block{max-width:var(--w-edit) !important;margin:0 !important;width:100% !important}
+.s-t,.s-m > .t-block,.s-t > div[style*="flex-direction: column"]{gap:0 !important}
+
+/* text-only paragraphs that continue the previous section read as one flow */
+:is(.s-t,.s-m):has(+ .s-m > .t-block > p:first-child){padding-bottom:var(--sp-2) !important}
+.s-m:not(:has(> :not(.t-block))):has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+/* secondary text blocks (e.g. Key decisions) sit on the same left edge */
+.s-m > div[style*="max-width: 920px"]:not(.t-block){max-width:none !important;margin-left:0 !important;margin-right:0 !important;gap:0 !important}
+h2[style*="font-size: 14px"]{font-size:var(--fs-label) !important;letter-spacing:.01em;color:var(--c-label) !important;margin:0 0 14px !important}
+
+/* text roles */
+:is(.s-t,.s-m > .t-block) h2[style*="font-size: 14px"]{font-size:var(--fs-label) !important;font-weight:500 !important;letter-spacing:.01em;color:var(--c-label) !important;margin:0 0 14px !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 34px"]{font-size:var(--fs-h2) !important;line-height:1.15 !important;letter-spacing:-.025em !important;max-width:var(--w-edit);text-wrap:balance;margin:0 0 var(--sp-3) !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 18px"]{font-size:var(--fs-body) !important;line-height:1.6 !important;color:var(--c-body) !important;max-width:var(--w-read);text-wrap:pretty;margin:0 0 var(--sp-2) !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 18px"]:last-child{margin-bottom:0 !important}
+:is(.s-t,.s-m > .t-block) > div[style*="display: grid"]{max-width:none;margin-top:var(--sp-3) !important;gap:var(--sp-2) !important}
+
+/* hero */
+.s-hero .back-work{margin:0 0 var(--sp-5) !important}
+.s-hero > span{font-size:var(--fs-meta) !important;margin-bottom:var(--sp-2)}
+.s-hero h1{font-size:var(--fs-hero) !important;line-height:1 !important;letter-spacing:-.045em !important;max-width:10.2em;text-wrap:balance;margin:0 0 var(--sp-3) !important}
+.s-hero p[style*="font-size: 22px"]{font-size:var(--fs-lead) !important;line-height:1.5 !important;color:var(--c-lead) !important;max-width:52ch !important;text-wrap:pretty;margin:0 !important}
+.s-hero > div[style*="display: grid"]{margin-top:var(--sp-5) !important;padding-top:var(--sp-3) !important;font-size:var(--fs-meta) !important;gap:var(--sp-3) !important}
+.s-hero > div[style*="display: grid"]{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+@media (max-width:900px){.s-hero > div[style*="display: grid"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:var(--sp-2) !important}}
+.s-hero > div[style*="display: grid"] span[style*="#9A9A9A"]{font-size:var(--fs-label);color:var(--c-label) !important}
+
+/* figures and captions */
+figure[style*="gap: 12px"],figure[style*="gap: 14px"]{gap:var(--sp-2) !important}
+/* caption rows under hero visuals align to the grid like every other caption */
+.s-v > div[style*="justify-content: center; gap: 12px 24px"]{justify-content:flex-start !important;align-self:stretch !important;color:var(--c-cap) !important}
+.s-v[style*="align-items: center"]{align-items:stretch !important}
+.s-v[style*="align-items: center"] > .ipad{align-self:center}
+figcaption[style*="font-size: 14px"]{font-size:var(--fs-cap) !important;line-height:1.5;color:var(--c-cap) !important;max-width:var(--w-read)}
+
+/* cards: one padding, one title size, quieter surface */
+div[style*="padding: 22px; border-radius: 16px"]{padding:var(--sp-3) !important;gap:var(--sp-1) !important;background:#151515 !important;border-color:rgba(255,255,255,.07) !important}
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 17px"],div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 16px"]{font-size:var(--fs-card) !important;line-height:1.3 !important;letter-spacing:-.01em}
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 14px"],div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 15px"]{font-size:var(--fs-meta) !important;line-height:1.55 !important;color:#A8A8A8 !important}
+
+/* final pass: structured content uses the full grid, video gets more room */
+:is(.s-t,.s-m) div[style*="display: grid"][style*="border-top"]{max-width:none !important}
+.s-v .phone{max-width:340px !important;border-radius:56px !important;padding:9px !important}
+.s-v .phone-screen{border-radius:47px !important}
+.s-v > div:has(> .phone){padding:40px 24px !important}
+@media (max-width:640px){.s-v .phone{max-width:280px !important;border-radius:46px !important;padding:7px !important}.s-v .phone-screen{border-radius:39px !important}.s-v > div:has(> .phone){padding:28px 16px !important}}
+
+/* explicit layout widths: narrative (64ch) / editorial (1040px) / visual (1180px) */
+.l-narr{max-width:var(--w-edit);width:100%}
+.l-read{max-width:var(--w-read);font-size:var(--fs-body)}
+.l-read p{max-width:none !important}
+.l-edit{max-width:var(--w-edit);width:100%;margin-top:var(--sp-5)}
+.l-edit > div[style*="display: grid"]{max-width:none !important;margin-top:0 !important}
+.l-edit + .l-narr{margin-top:var(--sp-6)}
+.l-narr:not(:has(.l-read)) + .l-edit{margin-top:var(--sp-1)}
+.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:var(--sp-2) !important}
+.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]):has(> :nth-child(3):last-child, > :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+@media (max-width:760px){.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]),.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]):has(> :nth-child(3):last-child, > :nth-child(6):last-child){grid-template-columns:1fr !important}}
+.s-m > .t-block{max-width:var(--w-edit) !important}
+
+/* the next-project card is a new section, not the section's own visual */
+.s-t:has(+ .s-v > a.next){padding-bottom:var(--sp-section) !important}
+
+/* restrained next-project card: hairline border, no gradient frame */
+a.next{padding:0 !important;background:none !important;border:1px solid rgba(255,255,255,.1);border-radius:20px !important;transition:border-color .3s}
+a.next:hover{border-color:rgba(255,255,255,.22)}
+a.next > div{border-radius:19px !important;background:#121212 !important}
+/* consecutive text-only sections sit a little closer than text-to-visual breaks */
+.s-t:has(+ .s-t:not([hidden])){padding-bottom:88px !important}
+@media (max-width:640px){.s-t:has(+ .s-t:not([hidden])){padding-bottom:64px !important}}
+
+/* sticky header: more opaque so it stays calm over light product imagery */
+header::before{background:linear-gradient(180deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.82) 60%,rgba(10,10,10,0) 100%) !important;-webkit-backdrop-filter:blur(18px) saturate(.6) !important;backdrop-filter:blur(18px) saturate(.6) !important}
+
+/* continuation sections attach to the section before */
+.s-t:has(+ .s-cont){padding-bottom:var(--sp-5) !important}
+@media (max-width:640px){.s-t:has(+ .s-cont){padding-bottom:var(--sp-3) !important}}
+/* visual QA fixes */
+.nobr{white-space:nowrap}
+.s-t:has(+ .s-cont){padding-bottom:var(--sp-2) !important}
+.s-cont{padding-top:0 !important}
+.s-v:has(+ .s-cont){padding-bottom:var(--sp-6) !important}
+.s-cont > .l-edit:first-child{margin-top:0}
+/* paired screenshots: same height so captions share a baseline */
+.s-m > div[style*="display: grid"] > figure > img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+/* UI architecture sits centred in its panel */
+.ia{justify-content:center}
+/* single-sentence process cards read as text, not titles */
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 16px"]:last-child{font-size:17px !important;line-height:1.45 !important;font-weight:500}
+/* workout logging hero: show complete phones */
+.lg-stage{max-height:none !important;padding-bottom:var(--sp-6) !important}
+@media (max-width:640px){.lg-stage{padding-bottom:var(--sp-3) !important}}
+
+@media (max-width:640px){
+  .s-t,.s-m,.s-v{padding-left:16px !important;padding-right:16px !important}
+  .s-hero{padding-top:56px !important;padding-bottom:var(--sp-6) !important}
+  .s-t:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-5) !important}
+  .s-v:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+  .s-m{gap:var(--sp-5) !important}
+  .s-hero .back-work{margin-bottom:var(--sp-3) !important}
+}
+/* /refine-tokens */</style>
+<style>button,input,select,textarea{font-family:inherit}</style></head>
+<body>
+
+<div style="background: radial-gradient(1200px 700px at 50% -10%, #1E1E1E 0%, #0A0A0A 60%); color: #F2F2F2; font-family: 'Instrument Sans', system-ui, sans-serif; min-height: 100vh">
+
+  <header style="position: relative; top: 0; z-index: 20; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px">
+    <a href="index.html" class="toplink" style="display: flex; flex-direction: column; gap: 2px; justify-self: start">
+      <span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Sanna Ericsson</span>
+      <span style="font-size: 12px; color: #9A9A9A">Product Designer</span>
+    </a>
+    <div aria-hidden="true"></div>
+    <div style="display: flex; gap: 28px; justify-self: end; font-size: 14px; font-weight: 500">
+      <a href="https://www.linkedin.com/in/sanna-ericsson-1a466516a" class="toplink" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </header>
+
+  <section class="s-t s-hero" style="max-width: 1000px; margin: 0 auto; padding: 96px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+    <a href="index.html" class="back-work" onclick="window.__goWork=true;try{sessionStorage.setItem('goWork','1')}catch(e){}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+    <h1 class="glow" style="margin: 0; font-size: clamp(48px, 6.5vw, 88px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">BRP Systems × Twiik</h1>
+    <h2 style="margin: -4px 0 10px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; color: #E6E6E6">Bringing two products together.</h2>
+    <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #B5B5B5; max-width: 760px">Combining BRP’s gym member app and Twiik’s coaching app into a single white-label product.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding-top: 24px; margin-top: 16px; border-top: 1px solid rgba(255,255,255,.08); font-size: 15px">
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Role</span><span>Product designer</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Team</span><span>6+ developers, product owner, QA</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Timeline</span><span>12 months</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Tools</span><span>Figma</span></div>
+    </div>
+  </section>
+
+<section class="s-v" hidden data-hidden="hero-video" style="max-width: 1180px; margin: 0 auto; padding: 16px 40px 112px; display: flex; flex-direction: column; align-items: center; gap: 20px">
+    <div style="width: 100%; border-radius: 28px; padding: 56px 24px; box-sizing: border-box; background: radial-gradient(700px 420px at 50% 0, rgba(46,212,122,.14), rgba(0,0,0,0) 70%), linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center">
+      <div class="phone" style="width: 100%; max-width: 280px; border-radius: 50px; padding: 8px; box-sizing: border-box; background: #0E0E0E; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 60px 10px rgba(0,0,0,.4)">
+        <div class="phone-screen" style="position: relative; width: 100%; aspect-ratio: 720 / 1566; border-radius: 42px; overflow: hidden; background: #111113">
+          <video src="stride-demo.mp4" poster="stride-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the member app: home, booking a class and Explore" style="display: block; width: 100%; height: 100%; object-fit: cover"></video>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; font-size: 14px; color: #9A9A9A">
+      <span>Recorded in the iOS simulator.</span>
+    </div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Combining two existing apps</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">After BRP acquired Twiik, there were two established apps. BRP’s member app handled gym memberships, class bookings, facility access and member services. Twiik’s app was about training: coaching, workout logging and online programmes.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I was the primary designer throughout, and worked on the product structure, navigation, member experience and visual redesign.</p></div></div>
+  </section>
+
+<section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Who we were designing for</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The app needed to support four key user groups, each with different needs and priorities.</p></div></div>
+    <div class="l-edit"><div class="dec-grid"><div class="dec"><h3>Gyms &amp; fitness centres</h3><p>Brand identity, promoting services and communicating with members.</p></div><div class="dec"><h3>Independent gym members</h3><p>Quick access to the gym, membership management and optional workout tracking.</p></div><div class="dec"><h3>Group training members</h3><p>Finding classes, booking sessions and viewing upcoming bookings.</p></div><div class="dec"><h3>Online training &amp; coaching members</h3><p>Accessing training programmes, following workouts, logging activities and tracking progress.</p></div></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <div class="l-narr" style="margin-top: calc(var(--sp-6) - 8px); margin-bottom: 24px"><h2 class="sec-h">The two apps before the merge</h2></div>
+    <div class="ob ob-join">
+      <span class="ob-plus" aria-hidden="true">+</span>
+      <figure class="ob-f">
+        <div class="ob-tile"><div class="ob-phones"><div class="phone-img ob-ph"><img src="old-brp-classes.webp" alt="The original BRP member app: all classes by day, with spots left" loading="lazy"></div><div class="phone-img ob-ph" style="margin-top: 7%"><img src="old-brp-bookings.webp" alt="The original BRP member app: upcoming bookings, booked and checked in" loading="lazy"></div></div></div>
+        <figcaption><b>BRP member app</b>Built around club services and class booking.</figcaption>
+      </figure>
+      <figure class="ob-f">
+        <div class="ob-tile"><img class="ob-twiik" src="old-twiik.webp" alt="The original Twiik coaching app: training programmes, a discover feed of workouts and a class list" loading="lazy" style="width: 62%; top: 30px"></div>
+        <figcaption><b>Twiik coaching app</b>Focused on online training and programmes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Defining the product structure</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Together with the product owners, developers and QA, I mapped the functionality of both apps to understand how their features could fit together. This formed the basis for my work on the information architecture and navigation of the combined product.</p></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <style>.ia-pair{margin:0;display:grid;grid-template-columns:1186fr 1552fr;gap:20px;align-items:start}@media(max-width:760px){.ia-pair{grid-template-columns:1fr}}.ia-open{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px}.ia-open img{display:block;width:100%;height:auto;transition:transform .4s cubic-bezier(.22,1,.36,1)}.ia-open:hover img{transform:scale(1.01)}.ia-zoom{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;font:500 13px/1 'Instrument Sans',system-ui,sans-serif;color:#F2F2F2;background:rgba(20,20,20,.75);border:1px solid rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.85;transition:opacity .2s}.ia-open:hover .ia-zoom,.ia-open:focus-visible .ia-zoom{opacity:1}.ia-open:focus-visible{outline:2px solid #F2F2F2;outline-offset:4px}.ia-lb{position:fixed;inset:0;z-index:1000;background:#070707;display:none;flex-direction:column}.ia-lb.on{display:flex}.ia-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;color:#BDBDBD;font:500 14px/1.3 'Instrument Sans',system-ui,sans-serif}.ia-lb-bar .grp{display:flex;gap:8px}.ia-lb button.b{font:inherit;color:#F2F2F2;background:#1C1C1C;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;cursor:pointer}.ia-lb button.b:hover{background:#262626}.ia-lb-view{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:0 20px 20px;cursor:zoom-in}.ia-lb-view img{display:block;max-width:100%;max-height:100%;height:auto;border-radius:12px}.ia-lb.zoomed .ia-lb-view{align-items:flex-start;justify-content:flex-start;cursor:zoom-out}.ia-lb.zoomed .ia-lb-view img{max-width:none;max-height:none}@media(max-width:640px){.ia-lb-bar{padding:12px}.ia-lb-bar .t{font-size:13px}.ia-lb button.b{padding:8px 11px}.ia-lb .lbl{display:none}}</style><figure class="ia-pair"><button type="button" class="ia-open" data-full="brp-ia-v1-l3.webp" aria-label="Open larger view: Early UI architecture: sign-up and onboarding lead to Book, App home, Discover and BRP Engage. Home holds My Pages, facility entry and the exercise diary"><img src="brp-ia-v1-l3.webp" alt="Early UI architecture: sign-up and onboarding lead to Book, App home, Discover and BRP Engage. Home holds My Pages, facility entry and the exercise diary" loading="lazy"><span class="ia-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>View larger</span></button><button type="button" class="ia-open" data-full="brp-ia-v3-l3.webp" aria-label="Open larger view: UI architecture version 3: My Gym home with booking, My Pages, facility entry and the feed, plus My Fitness, Discover, Engage and Community"><img src="brp-ia-v3-l3.webp" alt="UI architecture version 3: My Gym home with booking, My Pages, facility entry and the feed, plus My Fitness, Discover, Engage and Community" loading="lazy"><span class="ia-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>View larger</span></button><figcaption style="grid-column: 1 / -1; font-size: 14px; color: #9A9A9A">Two early architecture explorations. Version 3 brought booking, facility entry and the feed together on a “My Gym” home. Select a diagram to view it larger.</figcaption></figure><div class="ia-lb" role="dialog" aria-modal="true" aria-label="Architecture diagram"><div class="ia-lb-bar"><span class="t"></span><div class="grp"><button type="button" class="b" data-a="prev">←<span class="lbl"> Previous</span></button><button type="button" class="b" data-a="next"><span class="lbl">Next </span>→</button><button type="button" class="b" data-a="zoom">Zoom in</button><button type="button" class="b" data-a="close"><span class="lbl">Close </span>✕</button></div></div><div class="ia-lb-view"><img alt=""></div></div><script>(function(){
+if(window.__iaLb)return;window.__iaLb=1;
+function lb(){return document.querySelector('.ia-lb')}
+var idx=0;
+function items(){return [].slice.call(document.querySelectorAll('.ia-open'))}
+function show(i){var it=items();if(!it.length)return;idx=(i+it.length)%it.length;var b=it[idx],L=lb(),im=L.querySelector('.ia-lb-view img');im.src=b.dataset.full;im.alt=b.querySelector('img').alt;L.querySelector('.t').textContent=(idx===0?'Early exploration':'Version 3');setZoom(false);}
+function setZoom(z){var L=lb();L.classList.toggle('zoomed',z);var im=L.querySelector('.ia-lb-view img');im.style.width=z&&im.naturalWidth?Math.round(Math.min(im.naturalWidth*0.7,Math.max(innerWidth*1.8,1000)))+'px':'';L.querySelector('[data-a=zoom]').textContent=z?'Fit':'Zoom in';}
+function open(i){var L=lb();if(L.parentNode!==document.body)document.body.appendChild(L);show(i);L.classList.add('on');document.documentElement.style.overflow='hidden';L.querySelector('[data-a=close]').focus();}
+function close(){var L=lb();if(!L)return;L.classList.remove('on');document.documentElement.style.overflow='';var it=items()[idx];if(it)it.focus();}
+document.addEventListener('click',function(e){
+ var o=e.target.closest&&e.target.closest('.ia-open');if(o){e.preventDefault();open(items().indexOf(o));return;}
+ var L=lb();if(!L||!L.classList.contains('on'))return;
+ var a=e.target.closest('[data-a]');
+ if(a){var k=a.dataset.a;if(k==='close')close();else if(k==='prev')show(idx-1);else if(k==='next')show(idx+1);else if(k==='zoom')setZoom(!L.classList.contains('zoomed'));return;}
+ if(e.target.closest('.ia-lb-view img'))setZoom(!L.classList.contains('zoomed'));
+ else if(e.target.classList.contains('ia-lb-view'))close();
+});
+document.addEventListener('keydown',function(e){var L=lb();if(!L||!L.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(idx+1);else if(e.key==='ArrowLeft')show(idx-1);});
+})();</script>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Balancing branding and functionality</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The previous BRP homepage was largely focused on branding and promoting the gym’s services. A large image, logo and slogan occupied the top third of the screen, followed by promotional cards for memberships, group training and personal training.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">My goal was to create a homepage that prioritised members’ everyday needs while still supporting the gyms’ brand identity and commercial needs.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">In my initial redesign, I removed the branded image entirely and introduced a compact text logo in the header to make more room for member functionality. Following feedback from gyms, who wanted to retain a stronger visual identity, I reintroduced the image into the shared layout.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The final design balances brand presence with a clearer information hierarchy, giving greater prominence to gym access, upcoming bookings and active training programmes.</p></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="position: relative; border-radius: 22px; padding: 48px 24px 48px; overflow: hidden; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><span class="ob-tag">Before</span><div class="phone-img" style="width: 62%; max-width: 260px; align-self: flex-start"><img src="old-ego-home.webp" alt="The previous app for EGO: a large image, logo and slogan, then large cards for group training, membership, passes and personal training" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A"><b>Before.</b> The previous app, here for EGO.</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="position: relative; border-radius: 22px; padding: 48px 24px 48px; overflow: hidden; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><span class="ob-tag">After</span><div class="phone-img" style="width: 62%; max-width: 260px; align-self: flex-start"><img src="stride-home-full.webp" alt="The new homepage: a compact header logo and a branded image, then upcoming bookings and the training programme" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A"><b>After.</b> A compact logo, the branded image kept, and member content first.</figcaption></figure></div>
+  </section>
+
+  <section class="s-v" hidden data-hidden="dashboard-images" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="border-radius: 22px; padding: 48px 24px 0; overflow: hidden; height: 520px; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><div class="phone-img" style="width: 62%; max-width: 280px; align-self: flex-start"><img src="stride-home-full.webp" alt="The homepage with an active programme: upcoming bookings, then the training programme" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A"><b>With an active programme.</b> Upcoming bookings stay at the top. The training programme follows, showing the current week, the days completed and the next session. Tailored for you comes further down.</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="border-radius: 22px; padding: 48px 24px 0; overflow: hidden; height: 520px; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><div class="phone-img" style="width: 62%; max-width: 280px; align-self: flex-start"><img src="stride-home-noprog.webp" alt="The homepage without a programme: upcoming bookings, then Tailored for you and News" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A"><b>Without a programme.</b> The programme section is left out, so Tailored for you and News move up. In both versions the key button for gym access stays in the same place.</figcaption></figure></div>
+  </section>
+
+  <section class="s-t" hidden data-hidden="white-label" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">One app for many gyms</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The app is used by many gyms and fitness businesses, each with its own brand and services, so the design needed one consistent structure that works under any of them.</p></div></div>
+  </section>
+
+  <section class="s-v" hidden data-hidden="white-label" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div class="wl-trio"><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="border-radius: 22px; padding: 48px 24px 0; overflow: hidden; height: 520px; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><div class="phone-img" style="width: 62%; max-width: 280px; align-self: flex-start"><img src="wl-forma.webp" alt="The homepage branded as Forma, with a teal primary colour and a yoga header image" loading="lazy"></div></div></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="border-radius: 22px; padding: 48px 24px 0; overflow: hidden; height: 520px; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><div class="phone-img" style="width: 62%; max-width: 280px; align-self: flex-start"><img src="wl-pulse.webp" alt="The homepage branded as Pulse, with a lime primary colour and a weightlifting header image" loading="lazy"></div></div></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="border-radius: 22px; padding: 48px 24px 0; overflow: hidden; height: 520px; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><div class="phone-img" style="width: 62%; max-width: 280px; align-self: flex-start"><img src="wl-moveclub.webp" alt="The homepage branded as Move Club, with a purple primary colour and a group class header image" loading="lazy"></div></div></figure></div><figcaption style="font-size: 14px; color: #9A9A9A">Illustrative brand configurations demonstrating the product’s white-label capabilities.</figcaption></figure>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">The combined product</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The new app brings gym memberships, facility access, class bookings, coaching and online training together in a single member experience.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The homepage follows a shared structure, with upcoming bookings and active training programmes displayed when relevant to the member. This allowed us to integrate Twiik’s coaching functionality without adding unnecessary content for members who don’t use it.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The same shared structure also lets gyms offer different combinations of services while keeping the experience consistent across the app.</p></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <div class="wl-trio"><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="border-radius: 22px; padding: 48px 24px 0; overflow: hidden; height: 520px; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><div class="phone-img" style="width: 62%; max-width: 280px; align-self: flex-start"><img src="stride-explore.jpg" alt="Explore: memberships, training, swim and gift cards the gym offers" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A"><b>Explore.</b> Everything the gym offers, in one place.</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="border-radius: 22px; padding: 48px 24px 0; overflow: hidden; height: 520px; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><div class="phone-img" style="width: 62%; max-width: 280px; align-self: flex-start"><img src="stride-classes.webp" alt="Classes: a week strip and the day’s classes with spots left" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A"><b>Classes.</b> Finding and booking the week’s classes.</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div style="border-radius: 22px; padding: 48px 24px 0; overflow: hidden; height: 520px; box-sizing: border-box; background: linear-gradient(180deg, #1A1A1A, #0E0E0E); border: 1px solid rgba(255,255,255,.08); display: flex; justify-content: center"><div class="phone-img" style="width: 62%; max-width: 280px; align-self: flex-start"><img src="stride-program.jpg" alt="Training programme: week tracker, next workout and coach chat" loading="lazy"></div></div><figcaption style="font-size: 14px; color: #9A9A9A"><b>Training programme.</b> The programme, next workout and coach.</figcaption></figure></div>
+  </section>
+
+<section hidden data-hidden class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Try the prototype</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">A clickable prototype built from the app’s screens and a screen recording. Scroll the homepage, open the training programme or book a class.</p></div></div>
+  </section>
+
+  <section hidden data-hidden class="s-v proto-sec" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <style>.proto-wrap{border-radius:20px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.07),rgba(0,0,0,0) 70%),#141414;display:flex;justify-content:center;padding:24px 0 8px}.proto-wrap::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid rgba(255,255,255,.32);-webkit-mask:linear-gradient(180deg,#000,rgba(0,0,0,.55));mask:linear-gradient(180deg,#000,rgba(0,0,0,.55))}.proto-wrap iframe{display:block;width:464px;max-width:100%;height:930px;border:0;background:transparent}.proto-open{display:none}@media(max-width:560px){.proto-wrap iframe{display:none}.proto-wrap{padding:28px 20px}.proto-open{display:inline-flex}}.proto-open{align-items:center;gap:10px;font-size:16px;font-weight:500;color:#F2F2F2;text-decoration:none;padding:14px 22px;border-radius:999px;background:#1C1C1C;border:1px solid rgba(255,255,255,.16)}</style>
+    <div class="proto-wrap"><iframe src="member-app-proto-embed.html" title="Clickable prototype of the member app" loading="lazy"></iframe><a class="proto-open" href="member-app-prototype.html?view=full">Open the prototype <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <a href="actic-app.html" class="next" style="display: block; text-decoration: none; border-radius: 22px; padding: 6px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 60%)">
+      <div style="border-radius: 17px; background: linear-gradient(180deg, #1C1C1C, #111111); padding: 40px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; color: #9A9A9A">Next project</span>
+          <span style="font-size: 32px; font-weight: 500; letter-spacing: -0.02em">Actic</span>
+          <span style="font-size: 18px; color: #A6A6A6">A new member experience.</span>
+        </div>
+        <svg class="arrow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </a>
+  </section>
+</div>
+
+<script>/* smooth-nav-body v2 */
+(function(){
+  if(window.__smoothNav)return; window.__smoothNav=true;
+  var d=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ind=null;
+  function pill(){return document.querySelector('header .pill');}
+  function links(){var p=pill();return p?[].slice.call(p.querySelectorAll('a')):[];}
+  function current(){return links().filter(function(a){return a.getAttribute('aria-current')==='page';})[0];}
+  var glow=document.querySelector('header .nav-glow');
+  function place(a,animate){
+    if(!a)return;
+    var on=!!animate&&!reduce;
+    if(ind){ind.classList.toggle('anim',on);ind.style.transform='translateX('+(a.offsetLeft-6)+'px)';}
+    if(glow){glow.classList.toggle('anim',on);glow.style.transform='translateX('+(1+a.offsetLeft+a.offsetWidth/2-12)+'px)';}
+  }
+  var p=pill();
+  if(p){ind=document.createElement('span');ind.className='pill-ind';ind.setAttribute('aria-hidden','true');p.insertBefore(ind,p.firstChild);place(current(),false);
+    window.addEventListener('resize',function(){place(current(),false);});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(current(),false);});}
+  function enter(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('pg-enter');});});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enter);else enter();
+  window.addEventListener('pageshow',function(e){if(e.persisted)d.classList.remove('pg-leave','pg-enter');});
+
+  function file(u){return (u||'').split('#')[0].split('?')[0].split('/').pop();}
+  function runScript(old){var s=document.createElement('script');[].forEach.call(old.attributes,function(at){s.setAttribute(at.name,at.value);});s.text=old.text;old.parentNode.replaceChild(s,old);}
+  var busy=false;
+  function go(href,push){
+    if(busy)return; busy=true;
+    var target=file(href)||'index.html';
+    links().forEach(function(a){var on=file(a.getAttribute('href'))===target;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    place(current(),true);
+    d.classList.add('pg-leave');
+    var waited=new Promise(function(r){setTimeout(r,reduce?0:190);});
+    fetch(href,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
+      return waited.then(function(){
+        var doc=new DOMParser().parseFromString(html,'text/html');
+        var nw=doc.body.querySelector(':scope > div'), ow=document.body.querySelector(':scope > div');
+        if(!nw||!ow)throw 0;
+        // styles
+        var host=function(s){return s.textContent.indexOf(':root{color-scheme:light}')===0;};
+        [].slice.call(document.querySelectorAll('style')).forEach(function(s){ if(!host(s)&&!(ow.contains(s))) s.remove(); });
+        [].slice.call(doc.querySelectorAll('style')).forEach(function(s){ if(!host(s)&&!(nw.contains(s))) document.head.appendChild(document.importNode(s,true)); });
+        document.title=doc.title;
+        // header name link
+        var oh=ow.querySelector(':scope > header'), nh=nw.querySelector(':scope > header');
+        if(oh&&nh){var on=oh.querySelector(':scope > a'), nn=nh.querySelector(':scope > a');if(on&&nn)on.replaceWith(document.importNode(nn,true));}
+        // content
+        [].slice.call(ow.children).forEach(function(c){if(c.tagName!=='HEADER')c.remove();});
+        var added=[];
+        [].slice.call(nw.children).forEach(function(c){if(c.tagName==='HEADER'||c.classList.contains('loader'))return;var n=document.importNode(c,true);ow.appendChild(n);added.push(n);});
+        ow.setAttribute('style',nw.getAttribute('style')||'');
+        if(push)history.pushState({},'',href);
+        var gw=window.__goWork&&document.getElementById('work');window.__goWork=false;try{sessionStorage.removeItem('goWork')}catch(e){}if(gw)window.scrollTo(0,gw.getBoundingClientRect().top+window.pageYOffset-80);else window.scrollTo(0,0);
+        added.forEach(function(n){if(n.tagName==='SCRIPT')runScript(n);else [].slice.call(n.querySelectorAll('script')).forEach(runScript);});
+        [].slice.call(doc.body.querySelectorAll(':scope > script')).forEach(function(s){if(/smooth-nav-body/.test(s.text))return;var n=document.createElement('script');n.text=s.text;document.body.appendChild(n);});
+        d.classList.add('pg-enter'); d.classList.remove('pg-leave');
+        place(current(),false);
+        enter(); busy=false;
+      });
+    }).catch(function(){location.href=href;});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self')return;
+    var href=a.getAttribute('href');
+    if(!href||!/^[A-Za-z0-9_-]+\.html$/.test(href))return;
+    e.preventDefault();
+    if(file(href)===file(location.pathname)&&!a.closest('.card')){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
+    go(href,true);
+  });
+  window.addEventListener('popstate',function(){go(file(location.pathname)||'index.html',false);});
+})();
+</script>
+<script>/* seamless-header */(function(){if(window.__seamHdr)return;window.__seamHdr=true;var d=document.documentElement;function u(){d.classList.toggle('is-scrolled',window.pageYOffset>8);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+</body>
+</html>

@@ -3,98 +3,431 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swim instructor app — Sanna Ericsson</title>
+<title>Life Leisure · Sanna Ericsson</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap">
 <style>
 body{margin:0;background:#0A0A0A}
 a{color:inherit}a:hover{color:inherit}
 .glow{text-shadow:0 0 24px rgba(255,255,255,.35),0 0 2px rgba(255,255,255,.6)}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;background:linear-gradient(100deg,#FFFFFF 10%,#8C8C8C 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.serif{font-family:'Instrument Sans',system-ui,sans-serif;font-style:normal;font-weight:400;background:linear-gradient(100deg,#FFFFFF 10%,#8C8C8C 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .toplink{text-decoration:none}
 .toplink:hover{opacity:.7}
-.pill a{text-decoration:none}
 .next:hover .arrow{transform:translateX(8px)}
 .arrow{transition:transform .3s ease}
+@media (max-width:640px){.ipad{padding:5px !important;border-radius:18px !important}.ipad-screen{border-radius:13px !important}}
+/* header-mobile-fix */
+@media (max-width:640px){header{padding:14px 16px !important;grid-template-columns:1fr auto !important}header>div:last-child{display:none !important}section{padding-left:16px !important;padding-right:16px !important}}
+.demo-cover{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer;font:inherit}
+.demo-cover span{padding:10px 18px;border-radius:999px;background:rgba(20,20,20,.85);border:1px solid rgba(255,255,255,.18);color:#F2F2F2;font-size:14px;font-weight:500;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;backdrop-filter:blur(8px)}
+.demo-cover:hover span,.demo-cover:focus-visible span{opacity:1;transform:none}
+@media (hover:none){.demo-cover span{opacity:1;transform:none}}
+.demo-cover[hidden]{display:none}
+/* smooth-nav */
+/* nav-v3 */
+.nav-wrap{justify-self:center;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:56px}
+.nav-glow{position:relative;z-index:2;width:24px;height:4px;margin-bottom:-2px;border-radius:2px;background:#F2F2F2;box-shadow:0 2px 25px 2px #fff;pointer-events:none}
+.nav-glow.anim{transition:transform .5s cubic-bezier(.33,1,.68,1)}
+.pill{position:relative;display:flex;justify-content:space-between;align-items:center;width:180px;height:48px;padding:0 6px;box-sizing:border-box;border-radius:24px;background-color:rgba(242,242,242,.05);border:1px solid rgba(242,242,242,.1);-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:0 12px 30px rgba(0,0,0,.2);transition:box-shadow 1s cubic-bezier(.23,1,.32,1),border-color .6s cubic-bezier(.165,.84,.44,1),background-color .6s cubic-bezier(.165,.84,.44,1)}
+.pill:hover{background-color:rgba(242,242,242,.08);border-color:rgba(242,242,242,.2);box-shadow:0 15px 40px rgba(0,0,0,.3)}
+.pill a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:80px;height:36px;border-radius:18px;color:#F2F2F2;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.2px;line-height:18px;transition:all .2s cubic-bezier(.165,.84,.44,1)}
+.pill a:first-of-type:hover{background-image:linear-gradient(270deg,rgba(0,0,0,0),rgba(242,242,242,.05))}
+.pill a:last-of-type:hover{background-image:linear-gradient(90deg,rgba(0,0,0,0),rgba(242,242,242,.05))}
+.pill .pill-ind{position:absolute;top:5px;left:6px;width:80px;height:36px;border-radius:18px;background-color:rgba(242,242,242,.05);z-index:0;pointer-events:none}
+.pill .pill-ind.anim{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.nav-glow.anim,.pill .pill-ind.anim{transition:none}}
+
+body>div>section,body>div>footer{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+html.pg-enter body>div>section,html.pg-enter body>div>footer{opacity:0;transform:translateY(10px)}
+html.pg-leave body>div>section,html.pg-leave body>div>footer{opacity:0;transform:translateY(-6px);transition-duration:.18s,.18s}
+html.pg-skip-loader .loader{display:none !important}
+@media (prefers-reduced-motion:reduce){.pill .pill-ind.anim,body>div>section,body>div>footer{transition:none !important}}
+/* seamless header */
+header{isolation:isolate}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -28px 0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:linear-gradient(180deg,rgba(10,10,10,.78) 0%,rgba(10,10,10,.5) 60%,rgba(10,10,10,0) 100%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+html.is-scrolled header::before{opacity:1}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:22px;border:1px dashed rgba(255,255,255,.16);background:repeating-linear-gradient(135deg,#141414 0 14px,#181818 14px 28px);text-align:center;padding:24px;box-sizing:border-box}
+.ph-label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9A9A9A}
+.ph-hint{font-size:14px;color:#6E6E6E;max-width:340px}
+@media (max-width:640px){.ph{height:240px !important}}
+.back-work{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;font-weight:500;color:#9A9A9A;text-decoration:none;margin-bottom:8px;transition:color .2s}
+.back-work:hover{color:#F2F2F2}.back-work svg{transition:transform .3s cubic-bezier(.22,1,.36,1)}.back-work:hover svg{transform:translateX(-4px)}
+/* phone-frame-scale */
+html body .phone-img.phone-img{container-type:inline-size;padding:0 !important;background:none !important;box-shadow:none !important;border-radius:0 !important}
+html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E0E0E !important;border-radius:14cqw !important;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 50px rgba(0,0,0,.45)}
+/* mobile-nav-center */
+@media (max-width:640px){header{grid-template-columns:1fr auto 1fr !important}header>div:last-child{display:block !important;visibility:hidden}header>a:first-child span:last-child{display:none}header>a:first-child span:first-child{font-size:15px !important;white-space:nowrap}.pill{width:150px !important}.pill a{width:65px !important}.pill .pill-ind{width:65px !important}}
 </style>
-</head>
+<script>/* smooth-nav-head */(function(){var d=document.documentElement;d.classList.add('pg-enter');try{if(sessionStorage.getItem('pg-visited'))d.classList.add('pg-skip-loader');sessionStorage.setItem('pg-visited','1');}catch(e){}})();</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>/* swim-rework */
+.shot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.shot{margin:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:2400/1432;object-fit:cover;object-position:top left;border-radius:16px;border:1px solid rgba(255,255,255,.1)}
+.web-fig{margin:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.shot figcaption b{color:var(--c-text);font-weight:500}
+.dec-3{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+.demo-cover span{opacity:1 !important;transform:none !important}
+@media (max-width:760px){.shot-pair,.dec-3{grid-template-columns:1fr !important}}
+</style>
+<style>/* decisions-grid */
+.dec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-6)}
+.dec{padding:var(--sp-3) 0 var(--sp-5);border-top:1px solid rgba(255,255,255,.12)}
+.dec h3{margin:0 0 var(--sp-1);font-size:var(--fs-card);line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--c-text)}
+.dec p{margin:0;font-size:var(--fs-meta);line-height:1.6;color:#A8A8A8;max-width:46ch}
+@media (max-width:760px){.dec-grid{grid-template-columns:1fr}.dec{padding-bottom:var(--sp-3)}}
+</style>
+
+
+
+
+
+<style>/* category-label */
+.cat{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;font-size:14px;color:#A6A6A6}
+.cat b{font-weight:500;color:#EDEDED}.cat > span{white-space:nowrap}
+.cat i{width:7px;height:7px;border-radius:50%;background:rgb(var(--t));box-shadow:0 0 0 3px rgba(var(--t),.18)}
+.work-grid .cat{font-size:13px;margin-bottom:2px}
+.wip-tag{display:inline-block;font-size:12px;font-weight:500;color:#F2D58A;background:rgba(242,213,138,.12);border:1px solid rgba(242,213,138,.28);padding:2px 9px;border-radius:999px}
+</style>
+
+
+
+<style>/* flow */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:f}
+.flow li{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 20px 0 0;border-top:1px solid rgba(255,255,255,.14);counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;top:-12px;left:0;width:22px;height:22px;border-radius:50%;background:#0A0A0A;border:1px solid rgba(255,255,255,.3);font-size:12px;line-height:22px;text-align:center;color:#C9C9C9}
+.flow b{font-size:17px;font-weight:500;color:var(--c-text)}
+.flow span{font-size:14px;line-height:1.5;color:#A8A8A8}
+.flow-note{margin:var(--sp-3) 0 0;font-size:14px;color:#A8A8A8;display:flex;align-items:center;gap:8px}
+.flow-note::before{content:"\21BB";font-size:16px;color:#C9C9C9}
+@media (max-width:760px){.flow{grid-template-columns:1fr;gap:20px;padding-left:0}.flow li{padding:0 0 0 36px;border-top:0}.flow li::before{top:0}}
+.dec-grid .dec p{max-width:52ch}
+</style>
+
+
+<style>/* ll-pass3 */
+.sec-h{margin:0 0 var(--sp-3);font-size:var(--fs-h2);line-height:1.15;font-weight:500;letter-spacing:-.025em;color:var(--c-text);text-wrap:balance;max-width:var(--w-edit)}
+.l-narr > .sec-h:last-child{margin-bottom:0}
+.wf{border-radius:20px;background:#141414;border:1px solid rgba(255,255,255,.08);padding:28px;display:flex;flex-direction:column}
+.wf-step{display:flex;gap:16px;align-items:center;position:relative;padding-bottom:28px}
+.wf-step::after{content:"";position:absolute;left:25px;top:56px;bottom:6px;width:1px;background:rgba(255,255,255,.16)}
+.wf-step > div{display:flex;flex-direction:column;gap:3px}
+.wf b{font-size:17px;font-weight:500;color:var(--c-text)}
+.wf span{font-size:15px;line-height:1.5;color:#A8A8A8}
+.wf-ic{flex:none;width:52px;height:52px;border-radius:14px;background:#1E1E1E;border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;color:#E6E6E6}
+.wf-ic.sm{width:auto;height:auto;background:none;border:0;display:block;color:#C9C9C9;margin-bottom:6px}
+.wf-loop{border-radius:16px;border:1px solid rgba(255,255,255,.16);background:#171717;padding:20px}
+.wf-loop-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#C9C9C9}
+.wf-loop-h b{color:var(--c-text)}
+.wf-loop-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wf-loop-g > div{border-radius:12px;background:#202020;border:1px solid rgba(255,255,255,.08);padding:16px 18px;display:flex;flex-direction:column;gap:3px}
+.detail-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start;max-width:880px;margin:0 auto}
+.detail-pair img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.1)}
+@media (max-width:760px){.wf{padding:20px}.wf-loop-g,.detail-pair{grid-template-columns:1fr}.wf-ic{width:44px;height:44px}.wf-step::after{left:21px;top:48px}}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>/* refine-tokens */
+:root{
+  /* type scale */
+  --fs-hero:clamp(48px,7vw,88px);
+  --fs-h2:clamp(28px,3.1vw,38px);
+  --fs-card:20px;
+  --fs-lead:22px;
+  --fs-body:19px;
+  --fs-meta:15px;
+  --fs-label:14px;
+  --fs-cap:14px;
+  /* text colours: primary, body, secondary, captions */
+  --c-text:#F2F2F2;
+  --c-lead:#C9C9C9;
+  --c-body:#B9B9B9;
+  --c-label:#A6A6A6;
+  --c-cap:#8C8C8C;
+  /* widths */
+  --w-read:64ch;
+  --w-edit:1040px;
+  --w-vis:1180px;
+  /* spacing, 8px based */
+  --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-5:40px;--sp-6:48px;--sp-8:64px;--sp-section:112px;
+}
+@media (max-width:640px){:root{--fs-body:17px;--fs-lead:19px;--sp-section:80px}}
+/* quieter glow on display type and the nav indicator */
+.glow{text-shadow:0 0 18px rgba(255,255,255,.09),0 0 1px rgba(255,255,255,.3) !important}
+.nav-glow{box-shadow:0 2px 16px 0 rgba(255,255,255,.55) !important}
+.pill{box-shadow:0 8px 24px rgba(0,0,0,.18) !important}
+[hidden]{display:none !important}
+
+/* three widths: reading (64ch), editorial (880px), visual (1180px container) */
+.s-t,.s-m,.s-v{max-width:var(--w-vis) !important;margin:0 auto !important;padding:0 40px var(--sp-section) !important;box-sizing:content-box !important}
+.s-hero{padding-top:96px !important;padding-bottom:var(--sp-8) !important}
+.s-t:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+.s-v:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-8) !important}
+.s-m{gap:var(--sp-6) !important}
+.s-m > .t-block{max-width:var(--w-edit) !important;margin:0 !important;width:100% !important}
+.s-t,.s-m > .t-block,.s-t > div[style*="flex-direction: column"]{gap:0 !important}
+
+/* text-only paragraphs that continue the previous section read as one flow */
+:is(.s-t,.s-m):has(+ .s-m > .t-block > p:first-child){padding-bottom:var(--sp-2) !important}
+.s-m:not(:has(> :not(.t-block))):has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+/* secondary text blocks (e.g. Key decisions) sit on the same left edge */
+.s-m > div[style*="max-width: 920px"]:not(.t-block){max-width:none !important;margin-left:0 !important;margin-right:0 !important;gap:0 !important}
+h2[style*="font-size: 14px"]{font-size:var(--fs-label) !important;letter-spacing:.01em;color:var(--c-label) !important;margin:0 0 14px !important}
+
+/* text roles */
+:is(.s-t,.s-m > .t-block) h2[style*="font-size: 14px"]{font-size:var(--fs-label) !important;font-weight:500 !important;letter-spacing:.01em;color:var(--c-label) !important;margin:0 0 14px !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 34px"]{font-size:var(--fs-h2) !important;line-height:1.15 !important;letter-spacing:-.025em !important;max-width:var(--w-edit);text-wrap:balance;margin:0 0 var(--sp-3) !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 18px"]{font-size:var(--fs-body) !important;line-height:1.6 !important;color:var(--c-body) !important;max-width:var(--w-read);text-wrap:pretty;margin:0 0 var(--sp-2) !important}
+:is(.s-t,.s-m > .t-block) p[style*="font-size: 18px"]:last-child{margin-bottom:0 !important}
+:is(.s-t,.s-m > .t-block) > div[style*="display: grid"]{max-width:none;margin-top:var(--sp-3) !important;gap:var(--sp-2) !important}
+
+/* hero */
+.s-hero .back-work{margin:0 0 var(--sp-5) !important}
+.s-hero > span{font-size:var(--fs-meta) !important;margin-bottom:var(--sp-2)}
+.s-hero h1{font-size:var(--fs-hero) !important;line-height:1 !important;letter-spacing:-.045em !important;max-width:10.2em;text-wrap:balance;margin:0 0 var(--sp-3) !important}
+.s-hero p[style*="font-size: 22px"]{font-size:var(--fs-lead) !important;line-height:1.5 !important;color:var(--c-lead) !important;max-width:52ch !important;text-wrap:pretty;margin:0 !important}
+.s-hero > div[style*="display: grid"]{margin-top:var(--sp-5) !important;padding-top:var(--sp-3) !important;font-size:var(--fs-meta) !important;gap:var(--sp-3) !important}
+.s-hero > div[style*="display: grid"]{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+@media (max-width:900px){.s-hero > div[style*="display: grid"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:var(--sp-2) !important}}
+.s-hero > div[style*="display: grid"] span[style*="#9A9A9A"]{font-size:var(--fs-label);color:var(--c-label) !important}
+
+/* figures and captions */
+figure[style*="gap: 12px"],figure[style*="gap: 14px"]{gap:var(--sp-2) !important}
+/* caption rows under hero visuals align to the grid like every other caption */
+.s-v > div[style*="justify-content: center; gap: 12px 24px"]{justify-content:flex-start !important;align-self:stretch !important;color:var(--c-cap) !important}
+.s-v[style*="align-items: center"]{align-items:stretch !important}
+.s-v[style*="align-items: center"] > .ipad{align-self:center}
+figcaption[style*="font-size: 14px"]{font-size:var(--fs-cap) !important;line-height:1.5;color:var(--c-cap) !important;max-width:var(--w-read)}
+
+/* cards: one padding, one title size, quieter surface */
+div[style*="padding: 22px; border-radius: 16px"]{padding:var(--sp-3) !important;gap:var(--sp-1) !important;background:#151515 !important;border-color:rgba(255,255,255,.07) !important}
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 17px"],div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 16px"]{font-size:var(--fs-card) !important;line-height:1.3 !important;letter-spacing:-.01em}
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 14px"],div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 15px"]{font-size:var(--fs-meta) !important;line-height:1.55 !important;color:#A8A8A8 !important}
+
+
+/* final pass: structured content uses the full grid, video gets more room */
+:is(.s-t,.s-m) div[style*="display: grid"][style*="border-top"]{max-width:none !important}
+.s-v .phone{max-width:340px !important;border-radius:56px !important;padding:9px !important}
+.s-v .phone-screen{border-radius:47px !important}
+.s-v > div:has(> .phone){padding:40px 24px !important}
+@media (max-width:640px){.s-v .phone{max-width:280px !important;border-radius:46px !important;padding:7px !important}.s-v .phone-screen{border-radius:39px !important}.s-v > div:has(> .phone){padding:28px 16px !important}}
+
+
+/* explicit layout widths: narrative (64ch) / editorial (1040px) / visual (1180px) */
+.l-narr{max-width:var(--w-edit);width:100%}
+.l-read{max-width:var(--w-read);font-size:var(--fs-body)}
+.l-read p{max-width:none !important}
+.l-edit{max-width:var(--w-edit);width:100%;margin-top:var(--sp-5)}
+.l-edit > div[style*="display: grid"]{max-width:none !important;margin-top:0 !important}
+.l-edit + .l-narr{margin-top:var(--sp-6)}
+.l-narr:not(:has(.l-read)) + .l-edit{margin-top:var(--sp-1)}
+.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:var(--sp-2) !important}
+.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]):has(> :nth-child(3):last-child, > :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+@media (max-width:760px){.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]),.l-edit > div[style*="display: grid"]:has(> div[style*="padding: 22px"]):has(> :nth-child(3):last-child, > :nth-child(6):last-child){grid-template-columns:1fr !important}}
+.s-m > .t-block{max-width:var(--w-edit) !important}
+
+
+/* the next-project card is a new section, not the section's own visual */
+.s-t:has(+ .s-v > a.next){padding-bottom:var(--sp-section) !important}
+
+/* restrained next-project card: hairline border, no gradient frame */
+a.next{padding:0 !important;background:none !important;border:1px solid rgba(255,255,255,.1);border-radius:20px !important;transition:border-color .3s}
+a.next:hover{border-color:rgba(255,255,255,.22)}
+a.next > div{border-radius:19px !important;background:#121212 !important}
+/* consecutive text-only sections sit a little closer than text-to-visual breaks */
+.s-t:has(+ .s-t:not([hidden])){padding-bottom:88px !important}
+@media (max-width:640px){.s-t:has(+ .s-t:not([hidden])){padding-bottom:64px !important}}
+
+/* sticky header: more opaque so it stays calm over light product imagery */
+header::before{background:linear-gradient(180deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.82) 60%,rgba(10,10,10,0) 100%) !important;-webkit-backdrop-filter:blur(18px) saturate(.6) !important;backdrop-filter:blur(18px) saturate(.6) !important}
+
+/* continuation sections attach to the section before */
+.s-t:has(+ .s-cont){padding-bottom:var(--sp-5) !important}
+@media (max-width:640px){.s-t:has(+ .s-cont){padding-bottom:var(--sp-3) !important}}
+/* visual QA fixes */
+.nobr{white-space:nowrap}
+.s-t:has(+ .s-cont){padding-bottom:var(--sp-2) !important}
+.s-cont{padding-top:0 !important}
+.s-v:has(+ .s-cont){padding-bottom:var(--sp-6) !important}
+.s-cont > .l-edit:first-child{margin-top:0}
+/* paired screenshots: same height so captions share a baseline */
+.s-m > div[style*="display: grid"] > figure > img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+/* UI architecture sits centred in its panel */
+.ia{justify-content:center}
+/* single-sentence process cards read as text, not titles */
+div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 16px"]:last-child{font-size:17px !important;line-height:1.45 !important;font-weight:500}
+/* workout logging hero: show complete phones */
+.lg-stage{max-height:none !important;padding-bottom:var(--sp-6) !important}
+@media (max-width:640px){.lg-stage{padding-bottom:var(--sp-3) !important}}
+
+@media (max-width:640px){
+  .s-t,.s-m,.s-v{padding-left:16px !important;padding-right:16px !important}
+  .s-hero{padding-top:56px !important;padding-bottom:var(--sp-6) !important}
+  .s-t:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-5) !important}
+  .s-v:has(+ .s-v:not([hidden])){padding-bottom:var(--sp-6) !important}
+  .s-m{gap:var(--sp-5) !important}
+  .s-hero .back-work{margin-bottom:var(--sp-3) !important}
+}
+/* /refine-tokens */</style>
+<style>/* objectives-list */ .dec-list{margin:0;padding-left:1.1em;font-size:var(--fs-meta);line-height:1.6;color:#A8A8A8;max-width:46ch} .dec-list li+li{margin-top:4px}</style>
+<style>button,input,select,textarea{font-family:inherit}</style></head>
 <body>
 
 
-<div style="background: radial-gradient(1200px 700px at 50% -10%, #1E1E1E 0%, #0A0A0A 60%); color: #F2F2F2; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 3000px">
+<div style="background: radial-gradient(1200px 700px at 50% -10%, #1E1E1E 0%, #0A0A0A 60%); color: #F2F2F2; font-family: 'Instrument Sans', system-ui, sans-serif; min-height: 100vh">
 
-  <header style="position: sticky; top: 0; z-index: 20; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px">
+  <header style="position: relative; top: 0; z-index: 20; padding: 22px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px">
     <a href="index.html" class="toplink" style="display: flex; flex-direction: column; gap: 2px; justify-self: start">
       <span style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em">Sanna Ericsson</span>
       <span style="font-size: 12px; color: #9A9A9A">Product Designer</span>
     </a>
-    <nav class="pill" aria-label="Main" style="display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(40,40,40,.6); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 rgba(255,255,255,.08)">
-      <a href="index.html" aria-current="page" style="padding: 10px 20px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 14px; font-weight: 500">Work</a>
-      <a href="info.html" style="padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #C8C8C8">Info</a>
-    </nav>
+    <div aria-hidden="true"></div>
     <div style="display: flex; gap: 28px; justify-self: end; font-size: 14px; font-weight: 500">
-      <a href="https://linkedin.com/in/[handle]" class="toplink">LinkedIn ↗</a>
-      <a href="https://[resume-link]" class="toplink">Resume ↗</a>
+      <a href="https://www.linkedin.com/in/sanna-ericsson-1a466516a" class="toplink" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </header>
 
-  <section style="max-width: 1000px; margin: 0 auto; padding: 96px 40px 56px; display: flex; flex-direction: column; gap: 24px">
-    <span style="font-size: 14px; color: #9A9A9A"><span style="color: #E6E6E6; font-weight: 500">Life Leisure, '2X</span> — iPad app for swimming instructors</span>
-    <h1 class="glow" style="margin: 0; font-size: clamp(48px, 6.5vw, 88px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Swim instructor <span class="serif">app.</span></h1>
-    <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #B5B5B5; max-width: 760px">An iPad app for Life Leisure’s swimming instructors in the UK, to take attendance and check off each swimmer’s skills right at the poolside.</p>
+  <section class="s-t s-hero" style="max-width: 1000px; margin: 0 auto; padding: 96px 40px 56px; display: flex; flex-direction: column; gap: 24px">
+    <a href="index.html" class="back-work" onclick="window.__goWork=true;try{sessionStorage.setItem('goWork','1')}catch(e){}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+    <h1 class="glow" style="margin: 0; font-size: clamp(48px, 6.5vw, 88px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Life Leisure</h1>
+    <h2 style="margin: -4px 0 10px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; color: #E6E6E6">From design to production <span class="nobr">with AI.</span></h2>
+    <p style="margin: 0; font-size: 22px; line-height: 1.45; color: #B5B5B5; max-width: 760px">Designing a swim school platform for instructors and parents, using Claude Code to work directly within the product’s codebase.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding-top: 24px; margin-top: 16px; border-top: 1px solid rgba(255,255,255,.08); font-size: 15px">
-      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Role</span><span>UX Lead</span><span style="color: #B5B5B5; line-height: 1.45">Interaction Design, Visual Design, User Flows, Rapid Prototyping</span></div>
-      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Team</span><span>1 designer (me), 2 developers, product owner &amp; client</span></div>
-      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Timeline</span><span>[6 months]</span></div>
-      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Tools</span><span>Figma, Claude Code, GitHub</span><span style="color: #B5B5B5; line-height: 1.45">Prototypes handed off as code — the developers built directly on them.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Role</span><span>Product designer</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Team</span><span>2 developers, product owner, client</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Timeline</span><span>Apr to Nov 2026</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="color: #9A9A9A">Tools</span><span>Figma, Claude Code, GitHub</span></div>
     </div>
   </section>
 
-  <section style="max-width: 1180px; margin: 0 auto; padding: 32px 40px 112px">
-    <div style="border-radius: 22px; padding: 6px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 50%); box-shadow: 0 30px 90px rgba(0,0,0,.55)">
-      <div style="border-radius: 17px; overflow: hidden; background: #1A1A1A">
-        <div style="height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #262626">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840"></span>
-        </div>
-        <div style="height: 620px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #161616 0 14px, #1B1B1B 14px 28px); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A">[Hero image — the iPad app]</div>
+<section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 32px 40px 112px; display: flex; justify-content: center">
+    <div class="ipad" style="width: 100%; max-width: 860px; border-radius: 30px; padding: 8px; box-sizing: border-box; background: #0E0E0E; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 60px 10px rgba(0,0,0,.35)"><div class="ipad-screen" style="position: relative; width: 100%; aspect-ratio: 2360 / 1410; border-radius: 22px; overflow: hidden; background: #000"><img src="progression-members.png" alt="The instructor iPad app: a session with the participant list and one swimmer’s skills, note and assessments" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left"></div></div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">A new solution for swim schools</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Life Leisure was moving from CoursePro to BRP, with the requirement that the new solution should support the functionality they already relied on.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I was responsible for designing two connected experiences: an iPad app for instructors to manage attendance, assess swimming skills and track progression, and a web interface for parents to follow their children’s progress.</p></div></div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Design objectives</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The goal was to simplify the day-to-day experience for swimming instructors while giving parents better visibility of their children’s progress.</p></div></div>
+    <div class="l-edit"><div class="dec-grid"><div class="dec"><h3>Instructors</h3><ul class="dec-list"><li>Simplify navigation between everyday tasks.</li><li>Make important information easy to access.</li><li>Enable quick and efficient assessments during lessons.</li></ul></div><div class="dec"><h3>Parents</h3><ul class="dec-list"><li>Provide a clear overview of swimming skills, achievements and progression.</li></ul></div></div></div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">From Figma to Claude Code</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I started with detailed wireframes in Figma to define the structure and functionality of the instructor app. As this was a new product without an established component library, I used Claude Code to develop the visual interface and build a working prototype within the project repository.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I continued refining the design directly in code, adjusting the visual hierarchy, colours, course information and interactions as I worked.</p></div></div>
+    <div class="l-edit"><div class="wf"><div class="wf-step"><span class="wf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Customer brief</b><span>Developing Life Leisure’s initial ideas and requirements.</span></div></div><div class="wf-step"><span class="wf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><div><b>Figma wireframes</b><span>Defining the structure and functionality.</span></div></div><div class="wf-step"><span class="wf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><div><b>Designing in Claude Code</b><span>Building the UI and interactions in the project repository.</span></div></div><div class="wf-step"><span class="wf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><div><b>Prototype demonstration</b><span>Presenting the complete interactive prototype to Life Leisure on an iPad.</span></div></div><div class="wf-step"><span class="wf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2v7.6M8.2 6H13a4 4 0 0 1 4 4v5.8"/></svg></span><div><b>Pull request and merge</b><span>My changes on a separate branch, merged by the developer.</span></div></div><div class="wf-loop"><div class="wf-loop-h"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.6L20 16M20 20v-4h-4"/></svg><b>Ongoing, alongside development</b></div><div class="wf-loop-g"><div><span class="wf-ic sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.3 3.2-5 6-5s5.2 1.7 6 5M16 5.2a3 3 0 0 1 0 5.6M18 15c1.6.6 2.6 2.2 3 5"/></svg></span><b>Customer testing</b><span>Life Leisure tries the functionality hands-on.</span></div><div><span class="wf-ic sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>Design in code</b><span>I keep refining the UI directly in the developer’s code.</span></div></div></div></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px" hidden data-todo="add Figma wireframe next to the coded screen">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div class="ph" style="height: 380px"><span class="ph-label">Wireframe and interface</span><span class="ph-hint">A Figma wireframe next to the same screen built in code</span></div><figcaption style="font-size: 14px; color: #9A9A9A">[Caption]</figcaption></figure>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 72px" hidden data-todo="add old system screenshot">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+      <div class="ph" style="height: 380px"><span class="ph-label">The old system (before)</span><span class="ph-hint">Screenshot of the previous course management system, or the client's brief</span></div>
+      <figcaption style="font-size: 14px; color: #9A9A9A">[Caption]</figcaption>
+    </figure>
+  </section>
+
+  <!-- HIDDEN for now: Interaction patterns placeholder
+  <!-- IMAGE PLACEHOLDER: Interaction patterns — replace the inner div with <img src="your-file.jpg" alt="..."> --&gt;
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 72px">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+      <div class="ph" style="height: 360px"><span class="ph-label">Interaction patterns</span><span class="ph-hint">Sketches or flows for check-in, assessing and passing a whole group</span></div>
+      <figcaption style="font-size: 14px; color: #9A9A9A">[Caption]</figcaption>
+    </figure>
+  </section>
+  -->
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Designing for the poolside</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Swimming instructors need to manage attendance and assess skills without taking too much attention away from the swimmers. I wanted to make these tasks as straightforward as possible, with important information visible at a glance and fewer steps between actions.</p></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px" hidden data-todo="add CoursePro screenshots">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div class="ph" style="height: 380px"><span class="ph-label">CoursePro</span><span class="ph-hint">Screens from CoursePro’s instructor training video</span></div><figcaption style="font-size: 14px; color: #9A9A9A">[Caption]</figcaption></figure>
+  </section>
+
+  <section class="s-t s-cont" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-edit"><div class="dec-grid"><div class="dec"><h3>Simplifying navigation</h3><p>Attendance, assessments, badges and alerts were previously accessed through separate screens, requiring instructors to repeatedly return to the session menu. I brought the register, swimmers and skills together within the session, making it easier to switch between tasks.</p></div><div class="dec"><h3>Clearer session overview</h3><p>I redesigned the session overview to give instructors a clearer picture of their schedule, with sessions grouped by date, flexible date ranges and visible session statuses. Course details, timings and participant numbers are presented together for easy scanning.</p></div><div class="dec"><h3>More compact assessments</h3><p>The previous assessment controls and skill descriptions occupied considerable vertical space. I redesigned the interface to provide a clearer overview of swimmers, skills and their progress.</p></div><div class="dec"><h3>Alerts in context</h3><p>Previously, instructors had to open a separate section to view alert details. I brought this information into the session, alongside the swimmers it relates to.</p></div></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <figure style="margin: 0 auto; max-width: 900px; display: flex; flex-direction: column; gap: 12px"><img src="ll-register.webp" alt="The register: attendance, notes and membership alerts on the left, and the check-in list with a Check in all button on the right" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption style="font-size: 14px; color: #9A9A9A">The register, with notes and membership alerts next to the check-in list.</figcaption></figure>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Colour coding and course information</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Each assessment state has its own colour, and the dots under each name show a swimmer’s progress through the level at a glance. The level, time and lane stay at the top of every session.</p></div></div>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">Assessing by swimmer or by skill</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Instructors can assess all skills for an individual swimmer or focus on a specific skill across the group, depending on how they organise their lessons.</p></div></div>
+  </section>
+
+<section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px; display: flex; flex-direction: column; align-items: center; gap: 20px">
+    <!-- iPad frame with the live prototype -->
+    <div class="ipad" style="width: 100%; max-width: 860px; border-radius: 30px; padding: 8px; box-sizing: border-box; background: #0E0E0E; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 60px 10px rgba(0,0,0,.35)">
+      <div class="ipad-screen" style="position: relative; width: 100%; aspect-ratio: 1000 / 695; border-radius: 22px; overflow: hidden; background: #000">
+        <iframe src="progression-demo.html" title="Progression: interactive prototype of the swim instructor iPad app" loading="lazy" style="position: absolute; top: 0; left: 0; width: 1000px; height: 695px; max-width: none; max-height: none; min-width: 1000px; border: 0; transform-origin: 0 0"></iframe>
+          <button type="button" class="demo-cover" aria-label="Start the interactive prototype"><span>Click to try it</span></button>
+
       </div>
     </div>
-  </section>
-
-  <section style="max-width: 1000px; margin: 0 auto; padding: 0 40px 96px; display: flex; flex-direction: column; gap: 20px">
-    <h2 style="margin: 0; font-size: 14px; font-weight: 500; color: #9A9A9A">The problem</h2>
-    <p style="margin: 0; font-size: 34px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">[The core tension in one bold sentence.]</p>
-    <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">[Who the users were, what was broken, and why it mattered.]</p>
-  </section>
-
-  <section style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px; display: flex; flex-direction: column; gap: 32px">
-    <div style="max-width: 920px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 20px">
-      <h2 style="margin: 0; font-size: 14px; font-weight: 500; color: #9A9A9A">Process</h2>
-      <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">[Research, key insights, options you explored, and why you chose this direction.]</p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-      <div style="height: 400px; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: repeating-linear-gradient(135deg, #161616 0 14px, #1B1B1B 14px 28px); display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A">[Sketches / research]</div>
-      <div style="height: 400px; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: repeating-linear-gradient(135deg, #161616 0 14px, #1B1B1B 14px 28px); display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A">[Iterations]</div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; font-size: 14px; color: #9A9A9A">
+      <span><b style="color:#E6E6E6;font-weight:500">Interactive prototype.</b> Tap a swimmer or a skill to try it.</span>
+      <a href="progression-demo.html" target="_blank" rel="noopener" class="toplink" style="color: #F2F2F2; font-weight: 500">Open full screen ↗</a>
     </div>
   </section>
 
-  <section style="max-width: 1000px; margin: 0 auto; padding: 0 40px 120px; display: flex; flex-direction: column; gap: 28px">
-    <h2 style="margin: 0; font-size: 14px; font-weight: 500; color: #9A9A9A">Outcome</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
-      <div style="padding: 28px; border-radius: 18px; background: linear-gradient(180deg, #1C1C1C, #121212); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 8px"><span class="glow" style="font-size: 56px; font-weight: 500; letter-spacing: -0.04em">[X%]</span><span style="font-size: 15px; color: #9A9A9A">[What it measures]</span></div>
-      <div style="padding: 28px; border-radius: 18px; background: linear-gradient(180deg, #1C1C1C, #121212); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 8px"><span class="glow" style="font-size: 56px; font-weight: 500; letter-spacing: -0.04em">[X]</span><span style="font-size: 15px; color: #9A9A9A">[What it measures]</span></div>
-      <div style="padding: 28px; border-radius: 18px; background: linear-gradient(180deg, #1C1C1C, #121212); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 8px"><span class="glow" style="font-size: 56px; font-weight: 500; letter-spacing: -0.04em">[X]</span><span style="font-size: 15px; color: #9A9A9A">[What it measures]</span></div>
-    </div>
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">The parents’ progress view</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Every assessment feeds the progress view on the member website, in the same colours as the iPad app. Parents follow each child’s level, skills and badges, and can move them up when a level is done.</p></div></div>
   </section>
 
-  <section style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
-    <a href="index.html" class="next" style="display: block; text-decoration: none; border-radius: 22px; padding: 6px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 60%)">
+<section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <figure class="web-fig"><div style="width: 100%; max-width: 860px; margin: 0; border-radius: 22px; padding: 6px; box-sizing: border-box; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 50%); box-shadow: 0 30px 90px rgba(0,0,0,.55)">
+<div style="border-radius: 17px; overflow: hidden; background: #1A1A1A">
+<div style="height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #262626">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57"></span>
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E"></span>
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840"></span>
+</div>
+<div class="web-screen" style="position: relative; width: 100%; background: #F4F6F9"><img alt="My Progression on the member website: Kate’s level 3 progress, skill statuses, badges earned and completed levels" loading="lazy" src="my-progression-page.webp" style="display: block; width: 100%; height: auto"/></div>
+</div>
+</div><figcaption style="font-size: 14px; color: #9A9A9A">My Progression on the member website. Stride is a demo brand used for this portfolio.</figcaption></figure>
+  </section>
+
+  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
+    <div class="l-narr"><h2 class="sec-h">From design to launch</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The instructor app and parents’ progress view went live in October 2026.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Working directly in code was considerably quicker than my usual design process. Once I had established the structure in Figma, I could develop and refine the interface as development progressed.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">What I particularly enjoyed was being able to make design adjustments myself and submit them through a pull request. It made design and development feel much more connected.</p><p style="margin: 1.1em 0 0; font-size: 18px; line-height: 1.65; color: #A6A6A6"><b style="color: #F2F2F2; font-weight: 600">Quick group actions</b><br>Instructors can mark an entire group as present or pass all swimmers on a specific skill with a single tap, reducing repetitive interactions during lessons.</p></div></div>
+  </section>
+
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <a href="brp-app.html" class="next" style="display: block; text-decoration: none; border-radius: 22px; padding: 6px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 60%)">
       <div style="border-radius: 17px; background: linear-gradient(180deg, #1C1C1C, #111111); padding: 40px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px">
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 14px; color: #9A9A9A">Next project</span>
-          <span style="font-size: 32px; font-weight: 500; letter-spacing: -0.02em">[Next project name]</span>
+          <span style="font-size: 32px; font-weight: 500; letter-spacing: -0.02em">BRP Systems × Twiik</span>
+          <span style="font-size: 18px; color: #A6A6A6">Bringing two products together.</span>
         </div>
         <svg class="arrow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </div>
@@ -103,5 +436,100 @@ a{color:inherit}a:hover{color:inherit}
 </div>
 
 
+<script>
+(function(){
+  document.querySelectorAll('.demo-cover').forEach(function(btn){
+    var box=btn.parentElement, frame=box.querySelector('iframe');
+    btn.addEventListener('click',function(){ btn.hidden=true; try{frame.focus();}catch(e){} });
+    box.addEventListener('mouseleave',function(){ btn.hidden=false; });
+  });
+})();
+</script>
+<script>/* smooth-nav-body v2 */
+(function(){
+  if(window.__smoothNav)return; window.__smoothNav=true;
+  var d=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ind=null;
+  function pill(){return document.querySelector('header .pill');}
+  function links(){var p=pill();return p?[].slice.call(p.querySelectorAll('a')):[];}
+  function current(){return links().filter(function(a){return a.getAttribute('aria-current')==='page';})[0];}
+  var glow=document.querySelector('header .nav-glow');
+  function place(a,animate){
+    if(!a)return;
+    var on=!!animate&&!reduce;
+    if(ind){ind.classList.toggle('anim',on);ind.style.transform='translateX('+(a.offsetLeft-6)+'px)';}
+    if(glow){glow.classList.toggle('anim',on);glow.style.transform='translateX('+(1+a.offsetLeft+a.offsetWidth/2-12)+'px)';}
+  }
+  var p=pill();
+  if(p){ind=document.createElement('span');ind.className='pill-ind';ind.setAttribute('aria-hidden','true');p.insertBefore(ind,p.firstChild);place(current(),false);
+    window.addEventListener('resize',function(){place(current(),false);});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(current(),false);});}
+  function enter(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('pg-enter');});});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enter);else enter();
+  window.addEventListener('pageshow',function(e){if(e.persisted)d.classList.remove('pg-leave','pg-enter');});
+
+  function file(u){return (u||'').split('#')[0].split('?')[0].split('/').pop();}
+  function runScript(old){var s=document.createElement('script');[].forEach.call(old.attributes,function(at){s.setAttribute(at.name,at.value);});s.text=old.text;old.parentNode.replaceChild(s,old);}
+  var busy=false;
+  function go(href,push){
+    if(busy)return; busy=true;
+    var target=file(href)||'index.html';
+    links().forEach(function(a){var on=file(a.getAttribute('href'))===target;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    place(current(),true);
+    d.classList.add('pg-leave');
+    var waited=new Promise(function(r){setTimeout(r,reduce?0:190);});
+    fetch(href,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
+      return waited.then(function(){
+        var doc=new DOMParser().parseFromString(html,'text/html');
+        var nw=doc.body.querySelector(':scope > div'), ow=document.body.querySelector(':scope > div');
+        if(!nw||!ow)throw 0;
+        // styles
+        var host=function(s){return s.textContent.indexOf(':root{color-scheme:light}')===0;};
+        [].slice.call(document.querySelectorAll('style')).forEach(function(s){ if(!host(s)&&!(ow.contains(s))) s.remove(); });
+        [].slice.call(doc.querySelectorAll('style')).forEach(function(s){ if(!host(s)&&!(nw.contains(s))) document.head.appendChild(document.importNode(s,true)); });
+        document.title=doc.title;
+        // header name link
+        var oh=ow.querySelector(':scope > header'), nh=nw.querySelector(':scope > header');
+        if(oh&&nh){var on=oh.querySelector(':scope > a'), nn=nh.querySelector(':scope > a');if(on&&nn)on.replaceWith(document.importNode(nn,true));}
+        // content
+        [].slice.call(ow.children).forEach(function(c){if(c.tagName!=='HEADER')c.remove();});
+        var added=[];
+        [].slice.call(nw.children).forEach(function(c){if(c.tagName==='HEADER'||c.classList.contains('loader'))return;var n=document.importNode(c,true);ow.appendChild(n);added.push(n);});
+        ow.setAttribute('style',nw.getAttribute('style')||'');
+        if(push)history.pushState({},'',href);
+        var gw=window.__goWork&&document.getElementById('work');window.__goWork=false;try{sessionStorage.removeItem('goWork')}catch(e){}if(gw)window.scrollTo(0,gw.getBoundingClientRect().top+window.pageYOffset-80);else window.scrollTo(0,0);
+        added.forEach(function(n){if(n.tagName==='SCRIPT')runScript(n);else [].slice.call(n.querySelectorAll('script')).forEach(runScript);});
+        [].slice.call(doc.body.querySelectorAll(':scope > script')).forEach(function(s){if(/smooth-nav-body/.test(s.text))return;var n=document.createElement('script');n.text=s.text;document.body.appendChild(n);});
+        d.classList.add('pg-enter'); d.classList.remove('pg-leave');
+        place(current(),false);
+        enter(); busy=false;
+      });
+    }).catch(function(){location.href=href;});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self')return;
+    var href=a.getAttribute('href');
+    if(!href||!/^[A-Za-z0-9_-]+\.html$/.test(href))return;
+    e.preventDefault();
+    if(file(href)===file(location.pathname)&&!a.closest('.card')){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
+    go(href,true);
+  });
+  window.addEventListener('popstate',function(){go(file(location.pathname)||'index.html',false);});
+})();
+</script>
+<script>/* seamless-header */(function(){if(window.__seamHdr)return;window.__seamHdr=true;var d=document.documentElement;function u(){d.classList.toggle('is-scrolled',window.pageYOffset>8);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+<script>/* ipad-fit */
+(function(){
+  document.querySelectorAll('.ipad-screen').forEach(function(screen){
+    var frame=screen.querySelector('iframe'); if(!frame) return;
+    function fit(){ frame.style.transform='scale('+(screen.clientWidth/1000)+')'; }
+    if(window.ResizeObserver){ new ResizeObserver(fit).observe(screen); } else { window.addEventListener('resize',fit); }
+    fit();
+  });
+})();
+</script>
 </body>
 </html>
