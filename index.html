@@ -302,7 +302,13 @@ html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E
 #info>section>div[style*="flex-direction: column"]{gap:22px !important}
 @media (max-width:760px){#info>section p[style*="font-size: 22px"],#info>section p[style*="font-size: 18px"]{font-size:20px !important}#info .ab-label2{margin-top:24px}}
 </style>
-<style>.ll-full{object-position:30% 50% !important}@media (max-width:760px){.ll-full{object-position:2% 50% !important}}</style><style>@media (max-width:760px){.uc-row{flex-direction:column;align-items:flex-start !important;gap:10px}.uc-tags{justify-content:flex-start}.uc-meta{gap:8px}}</style></head>
+<style>.ll-full{object-position:30% 50% !important}@media (max-width:760px){.ll-full{object-position:2% 50% !important}}</style><style>@media (max-width:760px){.uc-row{flex-direction:column;align-items:flex-start !important;gap:10px}.uc-tags{justify-content:flex-start}.uc-meta{gap:8px}}</style><style>/* hero cue + peek of first projects */
+.uh{min-height:0 !important;padding:clamp(72px,11vh,120px) 40px 0 !important}
+.uh-next{align-self:stretch;margin-top:clamp(48px,8vh,88px) !important;text-align:left}
+#work{padding-top:40px !important}
+@media (max-width:760px){.uh{padding:72px 16px 0 !important}.uh-next{margin-top:56px !important}#work{padding-top:28px !important}}
+</style>
+</head>
 <body>
 
 
@@ -336,7 +342,11 @@ html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E
     <p class="uh-hi">Hi, I&#39;m Sanna Ericsson</p>
     <h1 id="hb-title" class="uh-title">Product designer with a <span style="white-space:nowrap">hands-on</span> approach to solving complex problems.</h1>
     <p class="uh-sub">Working with AI agents to bring design, prototyping, testing and development closer together. Based in Malmö, currently open to new opportunities.</p>
-    <a href="#work" class="uh-line toplink" aria-label="Scroll to selected work"><span></span></a>
+    <a href="#work" class="hb-next toplink uh-next" aria-label="Scroll to selected work">
+      <span>Selected work</span>
+      <span class="hb-rule" aria-hidden="true"></span>
+      <svg class="bob" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+    </a>
   </section>
   <script>
   (function(){
