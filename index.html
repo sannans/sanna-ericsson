@@ -333,6 +333,8 @@ html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E
 body>div{background:radial-gradient(1200px 820px at 0% 0%, rgba(214,170,120,.125), rgba(214,170,120,.035) 45%, rgba(214,170,120,0) 75%),radial-gradient(1200px 700px at 50% -10%, #1A1917 0%, #0A0A09 60%) !important;background-repeat:no-repeat !important;background-color:#0A0A09 !important}
 @media (max-width:640px){body>div{background:radial-gradient(560px 520px at -10% 0%, rgba(214,170,120,.125), rgba(214,170,120,0) 74%),radial-gradient(900px 600px at 50% -10%, #1A1917 0%, #0A0A09 60%) !important;background-repeat:no-repeat !important;background-color:#0A0A09 !important}}
 .hb-light{display:none !important}
+/* header is no longer sticky: drop the dark scroll backdrop that darkened the glow */
+header::before,html.is-scrolled header::before{display:none !important}
 </style>
 </head>
 <body>
