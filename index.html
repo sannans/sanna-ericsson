@@ -308,6 +308,25 @@ html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E
 #work{padding-top:40px !important}
 @media (max-width:760px){.uh{padding:72px 16px 0 !important}.uh-next{margin-top:56px !important}#work{padding-top:28px !important}}
 </style>
+<style>/* hero B + shared 4-column grid (cards span 2 cols, about in cols 3-4, hero intro in col 4) */
+.uh.uhb{max-width:1260px;margin:0 auto;align-items:stretch !important;text-align:left !important;padding:clamp(56px,9vh,104px) 40px 0 !important}
+.uhb .uh-hi{margin:0 0 20px;font-size:16px}
+.uhb-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px;align-items:end;position:relative;z-index:1}
+.uhb .uh-title{grid-column:1/4;grid-row:1;max-width:none;font-size:clamp(44px,5.8vw,84px)}
+.uhb-side{grid-column:4;grid-row:1;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;margin-bottom:12px}
+.uhb-lead{margin:0 0 10px;font-size:16px;line-height:1.5;color:#F2F2F2;font-weight:500;text-wrap:pretty}
+.uhb-sub{margin:0;font-size:16px;line-height:1.5;color:#9A9A9A}
+.uhb .uh-next{margin-top:clamp(40px,6vh,64px) !important}
+.uh.uhb{min-height:calc(100svh - var(--uhb-top,80px) - 96px) !important;justify-content:center !important}
+.uhb .uh-next{margin-top:auto !important}
+.uhb .uh-hi{margin-top:auto}
+.uhb-row{margin-bottom:clamp(48px,9vh,112px)}
+#info>section:first-child{grid-template-columns:repeat(4,minmax(0,1fr)) !important;column-gap:32px !important}
+#info>section:first-child>*{grid-column:3/5}
+#info>section:first-child>.hb-next{grid-column:1/-1}
+@media (max-width:1100px){.uhb .uh-title{grid-column:1/-1}.uhb-side{grid-column:3/5;grid-row:2;margin:36px 0 0}}
+@media (max-width:760px){.uh.uhb{padding:56px 16px 0 !important}.uhb-side{grid-column:1/-1}#info>section:first-child{grid-template-columns:1fr !important}#info>section:first-child>*{grid-column:1 !important}}
+</style>
 </head>
 <body>
 
@@ -337,11 +356,16 @@ html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E
   </header>
 
   <!-- Hero: typography-led introduction -->
-  <section class="hero-b uh" aria-labelledby="hb-title">
+  <section class="hero-b uh uhb" aria-labelledby="hb-title">
     <div class="hb-light" aria-hidden="true"></div>
     <p class="uh-hi">Hi, I&#39;m Sanna Ericsson</p>
-    <h1 id="hb-title" class="uh-title">Product designer with a <span style="white-space:nowrap">hands-on</span> approach to solving complex problems.</h1>
-    <p class="uh-sub">Working with AI agents to bring design, prototyping, testing and development closer together. Based in Malmö, currently open to new opportunities.</p>
+    <div class="uhb-row">
+      <h1 id="hb-title" class="uh-title">Product designer with a <span style="white-space:nowrap">hands-on</span> approach to solving complex problems.</h1>
+      <div class="uhb-side">
+        <p class="uhb-lead">Working with AI agents to bring design, prototyping, testing and development closer together.</p>
+        <p class="uhb-sub">Based in Malmö. Currently open to new opportunities.</p>
+      </div>
+    </div>
     <a href="#work" class="hb-next toplink uh-next" aria-label="Scroll to selected work">
       <span>Selected work</span>
       <span class="hb-rule" aria-hidden="true"></span>
