@@ -291,7 +291,11 @@ html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E
 .uc:hover .uc-media::after{border-color:rgba(255,255,255,.4) !important}
 .work-grid .uc-media .thumb *{filter:none !important}
 </style>
-<style>.uc-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .6s cubic-bezier(.22,1,.36,1)}.uc:hover .uc-full{transform:scale(1.03)}</style>
+<style>.uc-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .6s cubic-bezier(.22,1,.36,1)}.uc:hover .uc-full{transform:scale(1.03)}
+.uc-full.uc-zoom{transform:scale(1.48)}
+.uc:hover .uc-full.uc-zoom{transform:scale(1.52)}
+.uc-full.uc-zoom.uc-low{transform:translateY(16%) scale(1.8)}
+.uc:hover .uc-full.uc-zoom.uc-low{transform:translateY(16%) scale(1.85)}</style>
 <style>/* smaller about */#info>section h2.glow{font-size:clamp(32px,3.4vw,44px) !important;letter-spacing:-0.035em !important;line-height:1.08 !important}#info>section p[style*="font-size: 22px"]{font-size:19px !important;line-height:1.55 !important;max-width:46ch}#info>section p[style*="font-size: 18px"]{font-size:16px !important}#info>section>div[style*="flex-direction: column"]{gap:20px !important}@media (max-width:760px){#info>section h2.glow{font-size:32px !important}#info>section p[style*="font-size: 22px"]{font-size:18px !important}}</style><style>#info .hb-next[hidden]{display:none !important}</style><style>/* about: dot label + large text */
 #info .ab-label{margin:0;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:400;letter-spacing:0;line-height:1.3;color:#BDBDBD}
 #info .ab-dot{display:none}
@@ -318,6 +322,7 @@ html body .phone-img.phone-img img{box-sizing:border-box;border:2.3cqw solid #0E
 .uh.uhb{min-height:calc(100svh - var(--uhb-top,80px) - 96px) !important;justify-content:center !important}
 .uhb .uh-next{margin-top:auto !important}
 .uhb .uh-hi{margin-top:auto}
+.uhb .uhb-row{margin-top:auto}
 .uhb-row{margin-bottom:clamp(48px,9vh,112px)}
 #info>section:first-child{grid-template-columns:repeat(4,minmax(0,1fr)) !important;column-gap:32px !important}
 #info>section:first-child>*{grid-column:3/5}
@@ -334,6 +339,17 @@ body>div{background:radial-gradient(1200px 820px at 0% 0%, rgba(214,170,120,.125
 /* header is no longer sticky: drop the dark scroll backdrop that darkened the glow */
 header::before,html.is-scrolled header::before{display:none !important}
 </style>
+<link rel="stylesheet" href="assets/home.css?v=1"><script>document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank")return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;e.preventDefault();e.stopImmediatePropagation();location.href=u.href;},true);</script><style>/* type-tune */
+.uhb .uh-title{font-weight:600 !important;letter-spacing:-0.025em !important;line-height:1 !important}
+.uhb-lead,.uhb-sub{font-size:18px !important;font-weight:300 !important;line-height:1.3 !important}
+.uhb-lead{color:#F2F2F2 !important}
+.uhb-sub{color:#A8A8A8 !important}
+#info>section p[style*="font-size: 22px"],#info>section p[style*="font-size: 18px"]{font-size:28px !important;line-height:1.18 !important;letter-spacing:normal !important}
+@media (max-width:820px){#info>section p[style*="font-size: 22px"],#info>section p[style*="font-size: 18px"]{font-size:clamp(20px,5.4vw,28px) !important}}
+.uc-nm{letter-spacing:normal !important}
+.mx-rows li,.mx-focus li{line-height:1.3 !important}
+</style>
+<style>/* ll-card-v4 */.uc-full.ll-full{object-position:0% 50% !important}</style>
 </head>
 <body>
 
@@ -361,9 +377,8 @@ header::before,html.is-scrolled header::before{display:none !important}
   <!-- Hero: typography-led introduction -->
   <section class="hero-b uh uhb" aria-labelledby="hb-title">
     <div class="hb-light" aria-hidden="true"></div>
-    <p class="uh-hi">Hi, I&#39;m Sanna Ericsson</p>
     <div class="uhb-row">
-      <h1 id="hb-title" class="uh-title">Product designer with a <span style="white-space:nowrap">hands-on</span> approach to solving complex problems.</h1>
+      <h1 id="hb-title" class="uh-title">Product designer with a <span style="white-space:nowrap">hands-on</span> approach to solving complex<br>problems.</h1>
       <div class="uhb-side">
         <p class="uhb-lead">Working with AI agents to bring design, prototyping, testing and development closer together.</p>
         <p class="uhb-sub">Based in Malmö. Currently open to new opportunities.</p>
@@ -394,21 +409,21 @@ header::before,html.is-scrolled header::before{display:none !important}
     <div class="work-grid">
     <a href="swim-instructor-app.html" class="card uc fh1">
       <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
-      <img class="uc-full ll-full" src="ll-card-tilt.webp" alt="Progression iPad app at an angle: the Otter Level 1 class with its participant list and Michael Smith's skill assessment">
+      <img class="uc-full ll-full" src="assets/ll-card-tilt-v5.jpg" alt="Progression iPad app at an angle: the Otter Level 1 class with its participant list and Michael Smith's skill assessment">
       <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       </div>
       <div class="uc-meta"><div class="uc-row"><span class="uc-nm">Life Leisure</span><span class="uc-tags"><span>AI-assisted design</span><span>Rapid prototyping</span></span></div><span class="uc-ds">From design to production with AI.</span></div>
     </a>
     <a href="brp-app.html" class="card uc fh0">
       <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
-      <img class="uc-full" src="brp-card-phones.webp" alt="Two member app screens: the Stride home screen with an upcoming Pilates booking and a 10K training program, and the Aerobic Dance class details with a Book button">
+      <img class="uc-full" src="assets/brp-card-neutral.jpg" alt="Two member app screens: the Stride home screen with an upcoming Pilates booking and a 10K training program, and the Aerobic Dance class details with a Book button">
       <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       </div>
       <div class="uc-meta"><div class="uc-row"><span class="uc-nm">BRP Systems × Twiik</span><span class="uc-tags"><span>Product strategy</span><span>Information architecture</span></span></div><span class="uc-ds">Bringing two products together.</span></div>
     </a>
     <a href="actic-app.html" class="card uc fh2">
       <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
-      <img class="uc-full" src="actic-card-phones.webp" alt="Three Actic app screens on a soft lilac background: the home screen with bookings, class bookings by day and Actic Anywhere workouts">
+      <img class="uc-full" src="assets/actic-card-studio.jpg" alt="Three Actic app screens on phones against a light grey background: the home screen with bookings, Actic Anywhere workouts and class bookings by day">
       <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       </div>
       <div class="uc-meta"><div class="uc-row"><span class="uc-nm">Actic</span><span class="uc-tags"><span>Research-led design</span><span>User testing</span></span></div><span class="uc-ds">A new member experience.</span></div>
@@ -423,7 +438,7 @@ header::before,html.is-scrolled header::before{display:none !important}
     <a href="design-system.html" class="card uc fh4">
       <div class="h3 uc-media" style="--c:255,255,255; background: radial-gradient(circle at 50% 0, rgba(255,255,255,.07), rgba(0,0,0,0) 70%), #141414">
       <span class="wip-tag" style="position:absolute;top:22px;left:30px;z-index:3">Work in progress</span>
-      <div class="thumb ds-thumb"><div class="browser-t"><div class="bt-bar"><span></span><span></span><span></span></div><img src="ds-buttons.webp" alt="Design system workspace for buttons"></div></div>
+      <img class="uc-full" src="assets/ds-card-pages.jpg" alt="Design system documentation pages on a tilted grid: buttons, current and proposed components, typography, colour, spacing and handover">
       <span class="uc-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       </div>
       <div class="uc-meta"><div class="uc-row"><span class="uc-nm">BRP Systems</span><span class="uc-tags"><span>Design systems</span><span>Design engineering</span></span></div><span class="uc-ds">Building a design system from code.</span></div>

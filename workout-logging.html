@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-layout="project">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -265,7 +265,7 @@ div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 16px"
 <style>/* lg-forms */.lg-forms{gap:32px !important}.lg-forms .lg-ph{flex:0 1 210px !important}</style>
 <style>/* goal-grid */.goal-grid .dec{padding-bottom:var(--sp-3)}.goal-grid .dec p{font-size:17px;line-height:1.55;color:#C9C9C9;max-width:40ch}</style>
 <style>/* sec-h */.sec-h{margin:0 0 var(--sp-3);font-size:var(--fs-h2);line-height:1.15;font-weight:500;letter-spacing:-.025em;color:var(--c-text);text-wrap:balance;max-width:var(--w-edit)}</style>
-<style>button,input,select,textarea{font-family:inherit}</style><style>/* frameless screens */html body .phone-img.lg-ph img{border:0 !important;border-radius:14px !important;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 40px rgba(0,0,0,.35) !important}</style></head>
+<style>button,input,select,textarea{font-family:inherit}</style><style>/* frameless screens */html body .phone-img.lg-ph img{border:0 !important;border-radius:14px !important;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 40px rgba(0,0,0,.35) !important}</style><link rel="stylesheet" href="assets/options.css?v=45"><script src="assets/options.js?v=40"></script></head>
 <body>
 
 
@@ -292,46 +292,42 @@ div[style*="padding: 22px; border-radius: 16px"] > span[style*="font-size: 16px"
   </section>
 
   <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
-    <div class="l-narr"><h2 class="sec-h">Making logging simpler and more consistent</h2></div>
-    <div class="l-edit"><div class="dec-grid goal-grid"><div class="dec"><p>Establish consistent layouts and interaction patterns across logging activities.</p></div><div class="dec"><p>Make everyday logging quick and straightforward.</p></div><div class="dec"><p>Simplify the process of recording body measurements.</p></div><div class="dec"><p>Improve the flow of logging exercises, sets, reps and weights.</p></div></div></div>
+    <div class="l-narr"><h2 class="sec-h">Defining the challenge</h2><div class="l-read"><div class="lo-row"><h3 class="lo-row-h">Background</h3><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The existing app supported a wide range of logging activities, from daily steps and body measurements to running and strength training. However, layouts and interaction patterns varied considerably between activity types.</p></div><div class="lo-row"><h3 class="lo-row-h">Design challenge</h3><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Each activity has different input requirements, from recording a single value to logging a complete strength session.</p></div></div></div>
   </section>
 
   <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
-    <div class="l-narr"><h2 class="sec-h">A shared structure for different activities</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Each activity has different input requirements, from recording a single value to logging a complete strength session.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I wanted to establish a common structure that users could recognise across activity types, while adapting the layout and interactions to the specific needs of each activity.</p></div></div>
+    <div class="l-narr"><h2 class="sec-h">Design objectives</h2><div class="l-read"><div class="lo-row"><h3 class="lo-row-h">Goal</h3><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I wanted to establish a common structure that users could recognise across activity types, while adapting the layout and interactions to the specific needs of each activity.</p></div><div class="lo-row"><h3 class="lo-row-h">Objectives</h3><div class="obj obj-lines"><div class="obj-item"><p>Establish consistent layouts and interaction patterns across logging activities.</p></div><div class="obj-item"><p>Make everyday logging quick and straightforward.</p></div><div class="obj-item"><p>Simplify the process of recording body measurements.</p></div><div class="obj-item"><p>Improve the flow of logging exercises, sets, reps and weights.</p></div></div></div></div></div>
   </section>
 
   <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
-    <div class="l-narr"><h2 class="sec-h">The essentials first, the rest when you need it.</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Every form follows the same order: the main value at the top, then date and notes, then less common options. That way the essentials take a few taps, and the extra detail is there for anyone who wants it. Three principles shaped the pattern:</p></div></div>
-    <div class="l-edit"><div class="dec-grid dec-3"><div class="dec"><h3>Progressive disclosure</h3><p>Complexity only appears when it’s needed. Media, intensity and templates sit further down or under Advanced.</p></div><div class="dec"><h3>Consistency</h3><p>Every activity type follows the same structure, so once you’ve logged one, you know how to log the rest.</p></div><div class="dec"><h3>Contextual efficiency</h3><p>Forms are designed around when people log, such as the short rest between strength training sets.</p></div></div></div>
+    <div class="l-narr"><h2 class="sec-h">Design approach</h2><div class="l-read"><div class="lo-row"><h3 class="lo-row-h">Form structure</h3><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The forms follow a shared structure, prioritising the main inputs, followed by date, notes and additional options where relevant.</p></div><div class="lo-row"><h3 class="lo-row-h">Design principles</h3><div class="obj obj-sub"><div class="obj-item"><h4>Consistency</h4><p>Shared layouts, input controls and interaction patterns make the forms recognisable across activity types.</p></div><div class="obj-item"><h4>Progressive disclosure</h4><p>Essential inputs remain visible, while additional options such as media, intensity and templates sit further down or under Advanced.</p></div><div class="obj-item"><h4>Contextual efficiency</h4><p>Forms are designed around when people log, such as the short rest between strength training sets.</p></div></div></div></div></div>
   </section>
 
   <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-      <div class="lg-stage lg-forms" style="--n:3; max-height: none; padding-bottom: 56px"><div class="phone-img lg-ph"><img src="log-weight.webp" alt="Add body weight: weight, date and notes" loading="lazy"></div><div class="phone-img lg-ph" style="margin-top: 48px"><img src="log-running.webp" alt="Add activity for a run: workout name, duration, distance, date, notes, media and advanced options" loading="lazy"></div><div class="phone-img lg-ph"><img src="log-strength-form.webp" alt="Add strength training: workout name, duration, exercise summary, date, notes, media and advanced options" loading="lazy"></div></div>
+      <div class="lg-stage lg-forms lg-flat" style="--n:3; max-height: none; padding-bottom: 56px"><div class="phone-img lg-ph"><img src="assets/log-weight-phone.png" alt="Add body weight: weight, date and notes" loading="lazy"><span class="ph-lab">Body weight</span></div><div class="phone-img lg-ph"><img src="assets/log-running-phone.png" alt="Add activity for a run: workout name, duration, distance, date, notes, media and advanced options" loading="lazy"><span class="ph-lab">Running</span></div><div class="phone-img lg-ph"><img src="assets/log-strength-phone.png" alt="Add strength training: workout name, duration, exercise summary, date, notes, media and advanced options" loading="lazy"><span class="ph-lab">Strength training</span></div></div>
       <figcaption style="font-size: 14px; color: #9A9A9A">Logging body weight, a run and a strength session.</figcaption>
     </figure>
   </section>
 
   <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
-    <div class="l-narr"><h2 class="sec-h">Simplifying body measurements</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The original design presented all available body measurements in a long form, requiring users to scroll through fields they might not need.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I redesigned the flow to allow users to select the measurements they want to record, with commonly used measurements grouped at the top. Only the selected measurements require input, making the form shorter and more relevant to each user.</p></div></div>
+    <div class="l-narr"><h2 class="sec-h">Interaction design</h2><div class="l-read"><div class="lo-row"><h3 class="lo-row-h">Body measurements</h3><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The original design presented all available body measurements in a long form, requiring users to scroll through fields they might not need.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">I redesigned the flow to allow users to select the measurements they want to record, with commonly used measurements grouped at the top. Only the selected measurements require input, making the form shorter and more relevant to each user.</p></div><div class="lo-row"><h3 class="lo-row-h">Strength training</h3><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Exercises are selected from a searchable library organised by muscle group, with a Most used tab for frequently used exercises. Sets are logged with weight and reps, and a rest timer sits at the bottom of the screen, within reach between sets.</p></div></div></div>
   </section>
 
 
   <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
-    <div class="l-narr"><h2 class="sec-h">From logging to tracking progress</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The redesign also extended to how users review their recorded activities. I introduced clearer summaries, improved information hierarchy and visual indicators to help users understand their performance and progress over time.</p></div></div>
+    <div class="l-narr"><h2 class="sec-h">Outcome</h2><div class="l-read"><div class="lo-row"><h3 class="lo-row-h">Final product</h3><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The redesign established a shared structure across logging activities, keeping everyday logging straightforward while supporting the more detailed input required for strength training.</p><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">The redesign also extended to how users review their recorded activities. I introduced clearer summaries, improved information hierarchy and visual indicators to help users understand their performance and progress over time.</p></div></div></div>
   </section>
 
-<section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
-    <div class="l-narr"><h2 class="sec-h">Built for logging between sets.</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">Strength training is where all three principles meet. Exercises are picked from a searchable library grouped by muscle group, with a Most used tab for the usual ones. Sets are logged with weight and reps, and a rest timer sits at the bottom of the screen, within reach between sets.</p></div></div>
-  </section>
-
-
-  <section class="s-t" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 18px">
-    <div class="l-narr"><h2 class="sec-h">One pattern, many levels of detail.</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">A shared pattern let simple logs stay simple while strength training got the depth it needed. Whatever the activity, the form feels familiar, so logging stays quick.</p></div></div>
+  <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+      <div class="lg-stage lg-forms lg-flat" style="--n:3; max-height: none; padding-bottom: 56px"><div class="phone-img lg-ph"><img src="log-overview.webp" alt="Activity overview for a strength session: duration, exercises, sets, weight, comments and the logged exercises" loading="lazy"><span class="ph-lab">Activity overview</span></div><div class="phone-img lg-ph"><img src="log-steps.webp" alt="Steps overview with a weekly bar chart, total and daily average" loading="lazy"><span class="ph-lab">Steps</span></div><div class="phone-img lg-ph"><img src="bm-after-overview.webp" alt="Measurements overview showing chest, waist, hips and arm measurements with changes since last time" loading="lazy"><span class="ph-lab">Body measurements</span></div></div>
+      <figcaption style="font-size: 14px; color: #9A9A9A">Activity summaries and progress tracking.</figcaption>
+    </figure>
   </section>
 
   <section class="s-t" data-todo="write the outcome" hidden="" style="max-width: 1000px; margin: 0 auto; padding: 0 40px 120px; display: flex; flex-direction: column; gap: 18px">
-    <div class="l-narr"><h2 class="sec-h">[Headline]</h2><div class="l-read"><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">[What changed for members once logging was live.]</p></div></div>
+    <div class="l-narr"><h2 class="sec-h">[Headline]</h2><div class="l-read"><div class="lo-row"><h3 class="lo-row-h">Heading</h3><p style="margin: 0; font-size: 18px; line-height: 1.65; color: #A6A6A6">[What changed for members once logging was live.]</p></div></div></div>
   </section>
 
   <section class="s-v" style="max-width: 1180px; margin: 0 auto; padding: 0 40px 96px">
