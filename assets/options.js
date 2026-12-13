@@ -13,7 +13,7 @@
       href: "swim-instructor-app.html",
       name: "Life Leisure",
       ds: "From design to production with AI.",
-      img: "assets/ll-card-tilt-v5.jpg",
+      img: "ll-card-tilt.webp",
       pos: "30% 50%",
       cover: "assets/ll-cover-ipad.jpg",
       coverPos: "50% 50%",
