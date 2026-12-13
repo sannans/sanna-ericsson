@@ -347,7 +347,7 @@
       var isPreview = file === "index.html" || PROJECTS.some(function (p) { return p.href === file; });
       e.preventDefault();
       e.stopImmediatePropagation();
-      location.href = isPreview && url.pathname.indexOf("/assets/") !== 0
+      location.href = false
         ? "/assets/" + file + url.search + url.hash
         : url.href;
     },
