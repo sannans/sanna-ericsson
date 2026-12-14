@@ -32,9 +32,9 @@
       href: "actic-app.html",
       name: "Actic",
       ds: "A new member experience.",
-      img: "assets/actic-card-blue2.jpg",
+      img: "assets/actic-card-blue3.jpg",
       pos: "50% 50%",
-      cover: "assets/actic-cover-blue.jpg",
+      cover: "assets/actic-cover-blue3.jpg",
       coverPos: "50% 50%",
     },
     {
