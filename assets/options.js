@@ -34,7 +34,7 @@
       ds: "A new member experience.",
       img: "assets/actic-card-blue2.jpg",
       pos: "50% 50%",
-      cover: "assets/actic-cover-studio.jpg",
+      cover: "assets/actic-cover-blue.jpg",
       coverPos: "50% 50%",
     },
     {
