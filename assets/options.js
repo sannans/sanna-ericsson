@@ -23,7 +23,7 @@
       href: "brp-app.html",
       name: "BRP Systems × Twiik",
       ds: "Bringing two products together.",
-      img: "assets/brp-card-neutral.jpg",
+      img: "assets/brp-card-duo.jpg",
       pos: "50% 50%",
       cover: "assets/brp-cover-phones.jpg",
       coverPos: "50% 50%",
