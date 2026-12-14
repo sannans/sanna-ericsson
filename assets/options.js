@@ -43,6 +43,9 @@
       ds: "Bringing consistency to logging.",
       img: "ga-card-screens.webp",
       pos: "50% 0%",
+      cover: "assets/ga-cover-wide.jpg",
+      coverSmall: "ga-card-screens.webp",
+      coverPos: "50% 0%",
     },
     {
       href: "design-system.html",
