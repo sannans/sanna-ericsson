@@ -15,7 +15,8 @@
       ds: "From design to production with AI.",
       img: "assets/ll-card-overview.webp",
       pos: "30% 50%",
-      cover: "assets/ll-cover-ipad.jpg",
+      cover: "assets/ll-cover-ipad-v2.jpg",
+      coverSmall: "assets/ll-cover-ipad.jpg",
       coverPos: "50% 50%",
     },
     {
@@ -134,7 +135,7 @@
     var fig = document.createElement("figure");
     fig.className = "lo-cover";
     var img = document.createElement("img");
-    img.src = p.cover || p.img;
+    img.src = (p.coverSmall && window.matchMedia("(max-width: 900px)").matches) ? p.coverSmall : (p.cover || p.img);
     img.alt = "";
     img.style.objectPosition = p.coverPos || p.pos;
     fig.appendChild(img);
