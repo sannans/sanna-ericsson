@@ -357,6 +357,7 @@ header::before,html.is-scrolled header::before{display:none !important}
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>/* core skills: flat list */.mx-skills{padding-top:20px !important}.mx-skills li{font-size:19px !important;line-height:1.3 !important;color:#E6E6E6 !important;padding:8px 0}</style>
 </head>
 <body>
 
@@ -486,10 +487,8 @@ header::before,html.is-scrolled header::before{display:none !important}
     </section>
     <section class="mx-sec" aria-labelledby="mx-focus">
       <h2 id="mx-focus" class="mx-label">Core skills</h2>
-      <div class="mx-body mx-focus">
-        <div><h3 class="mx-arrow">Product design</h3><ul><li>Interaction design</li><li>Visual design</li><li>Design systems</li></ul></div>
-        <div><h3 class="mx-arrow">Prototyping</h3><ul><li>Figma prototypes</li><li>Live, coded prototypes with Claude Code</li></ul></div>
-        <div><h3 class="mx-arrow">Working together</h3><ul><li>Close collaboration with developers</li><li>From early concepts to launch</li></ul></div>
+      <div class="mx-body mx-focus mx-skills">
+        <ul><li>Product design</li><li>Interaction design</li><li>Visual design</li><li>Problem-solving &amp; iteration</li><li>Prototyping &amp; AI-assisted development</li><li>Collaboration &amp; communication</li></ul>
       </div>
     </section>
     <section id="experience" class="mx-sec" aria-labelledby="mx-exp" style="scroll-margin-top:110px">
@@ -596,7 +595,7 @@ header::before,html.is-scrolled header::before{display:none !important}
 <script>/* seamless-header */(function(){if(window.__seamHdr)return;window.__seamHdr=true;var d=document.documentElement;function u(){d.classList.toggle('is-scrolled',window.pageYOffset>8);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
 <script>/* go-work-on-load */(function(){var f;try{f=sessionStorage.getItem('goWork');sessionStorage.removeItem('goWork')}catch(e){}if(!f)return;function go(){var w=document.getElementById('work');if(w)window.scrollTo(0,w.getBoundingClientRect().top+window.pageYOffset-80);}if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 <script>/* hi-sig write-on */(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var SK=[["M232,90 L171,325", 30, 1], ["M285,60 L214,367", 30, 1], ["M18,264 C60,232 110,212 160,203 C210,195 250,182 287,175 L260,272", 30, 1], ["M282,127 L291,133", 24, 1], ["M456,80 L420,230", 30, 1], ["M511,44 L493,90", 28, 1], ["M480,207 L490,160 Q500,143 515,147 L521,198 L532,172 Q545,150 556,160 L556,198 Q570,205 594,189", 28, 1.15], ["M478,236 C440,265 400,310 408,370 C415,420 460,455 505,452 C560,448 600,400 620,330 C640,260 650,180 668,120 C680,75 700,35 735,20 C760,12 785,25 782,48 C780,60 772,65 767,66", 30, 0.8], ["M688,150 L1097,100", 124, 2.5]],VW=1098,VH=474,T=2000,GAP=36;
+var SK=[["M232,90 L171,325", 30, 1], ["M285,60 L214,367", 30, 1], ["M18,264 C60,232 110,212 160,203 C210,195 250,182 287,175 L260,272", 30, 1], ["M282,127 L291,133", 24, 1], ["M456,80 L420,230", 30, 1], ["M511,44 L493,90", 28, 1], ["M480,207 L490,160 Q500,143 515,147 L521,198 L532,172 Q545,150 556,160 L556,198 Q570,205 594,189", 28, 1.15], ["M767,66 C772,65 780,60 782,48 C785,25 760,12 735,20 C700,35 680,75 668,120 C650,180 640,260 620,330 C600,400 560,448 505,452 C460,455 415,420 408,370 C400,310 440,265 478,236", 30, 0.8], ["M688,150 L1097,100", 124, 2.5]],VW=1098,VH=474,T=2000,GAP=36;
 function go(){var img=document.querySelector('.uh-hi5 .hi-sig');if(!img||!window.Path2D)return;var host=img.parentNode,cv=document.createElement('canvas'),ctx=cv.getContext('2d');if(!ctx)return;
 var ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'svg');sv.setAttribute('width','0');sv.setAttribute('height','0');sv.style.position='absolute';document.body.appendChild(sv);
 var st=SK.map(function(s){var e=document.createElementNS(ns,'path');e.setAttribute('d',s[0]);sv.appendChild(e);return{p:new Path2D(s[0]),w:s[1],f:s[2],L:e.getTotalLength()};});sv.parentNode.removeChild(sv);
