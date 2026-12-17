@@ -353,7 +353,7 @@ header::before,html.is-scrolled header::before{display:none !important}
 <style>.uc-full.ll-full{object-position:0% 50% !important;transform-origin:100% 50%}</style>
 <style>/* caps-labels */.ab-label,.uh-next>span:first-child{font-size:14px !important;font-weight:500 !important;letter-spacing:.08em !important;text-transform:uppercase !important;color:#F2F2F2 !important;line-height:normal !important}</style>
 <style></style>
-<style>/* hero-name */.uh-hi5{grid-column:1/-1;margin:0 0 clamp(16px,2.4vh,24px);font-size:clamp(23px,1.85vw,28px);font-style:italic;font-weight:400;line-height:1.3;color:#F2F2F2;grid-row:1}.uh-hi5 img{display:block;width:clamp(208px,18.9vw,273px);height:auto;margin-left:-14px}.uhb .uhb-row .uh-title,.uhb .uhb-row .uhb-side{grid-row:2}@media (max-width:1100px){.uhb .uhb-row .uhb-side{grid-row:3}}</style>
+<style>/* hero-name */.uh-hi5{grid-column:1/-1;margin:0 0 clamp(16px,2.4vh,24px);font-size:clamp(23px,1.85vw,28px);font-style:italic;font-weight:400;line-height:1.3;color:#F2F2F2;grid-row:1}.uh-hi5 .hi-sig{display:block;width:clamp(208px,18.9vw,273px);height:auto;margin-left:-14px}.uhb .uhb-row .uh-title,.uhb .uhb-row .uhb-side{grid-row:2}@media (max-width:1100px){.uhb .uhb-row .uhb-side{grid-row:3}}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -385,7 +385,7 @@ header::before,html.is-scrolled header::before{display:none !important}
   <section class="hero-b uh uhb" aria-labelledby="hb-title">
     <div class="hb-light" aria-hidden="true"></div>
     <div class="uhb-row">
-      <p class="uh-hi5"><img src="assets/hi-sanna.png" alt="Hi, I’m Sanna." width="1098" height="474"></p>
+      <p class="uh-hi5"><svg class="hi-sig" viewBox="0 0 1098 474" width="1098" height="474" role="img" aria-label="Hi, I’m Sanna."><defs><mask id="hi-sig-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1098" height="474"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M232,90 L171,325" stroke-width="30"/><path d="M285,60 L214,367" stroke-width="30"/><path d="M18,264 C60,232 110,212 160,203 C210,195 250,182 287,175 L260,272" stroke-width="30"/><path d="M282,127 L291,133" stroke-width="24"/><path d="M456,80 L420,230" stroke-width="30"/><path d="M511,44 L493,90" stroke-width="28"/><path d="M480,207 L490,160 Q500,143 515,147 L521,198 L532,172 Q545,150 556,160 L556,198 Q570,205 594,189" stroke-width="28"/><path d="M478,236 C440,265 400,310 408,370 C415,420 460,455 505,452 C560,448 600,400 620,330 C640,260 650,180 668,120 C680,75 700,35 735,20 C760,12 785,25 782,48 C780,60 772,65 767,66" stroke-width="30"/><path d="M688,150 L1097,100" stroke-width="124"/></g></mask></defs><image href="assets/hi-sanna.png" width="1098" height="474" mask="url(#hi-sig-m)"/></svg></p>
       <h1 id="hb-title" class="uh-title">Product designer with a <span style="white-space:nowrap">hands-on</span> approach to solving complex<br>problems.</h1>
       <div class="uhb-side">
         <p class="uhb-lead">Working with AI agents to bring design, prototyping, testing and development closer together.</p>
@@ -595,5 +595,11 @@ header::before,html.is-scrolled header::before{display:none !important}
 </script>
 <script>/* seamless-header */(function(){if(window.__seamHdr)return;window.__seamHdr=true;var d=document.documentElement;function u(){d.classList.toggle('is-scrolled',window.pageYOffset>8);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
 <script>/* go-work-on-load */(function(){var f;try{f=sessionStorage.getItem('goWork');sessionStorage.removeItem('goWork')}catch(e){}if(!f)return;function go(){var w=document.getElementById('work');if(w)window.scrollTo(0,w.getBoundingClientRect().top+window.pageYOffset-80);}if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
+<script>/* hi-sig write-on */(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function go(){var ps=[].slice.call(document.querySelectorAll('#hi-sig-m path'));if(!ps.length||!ps[0].animate)return;
+var L=ps.map(function(p){return p.getTotalLength();}),tot=L.reduce(function(a,b){return a+b;},0),T=1250,gap=70,t=d.classList.contains('pg-skip-loader')?350:2000;
+var O=ps.map(function(p,i){return L[i]+(+p.getAttribute('stroke-width'))+4;});ps.forEach(function(p,i){p.style.strokeDasharray=L[i]+'px '+(O[i]+L[i])+'px';p.style.strokeDashoffset=O[i]+'px';});
+ps.forEach(function(p,i){var dur=Math.max(90,T*L[i]/tot);p.animate([{strokeDashoffset:O[i]+'px'},{strokeDashoffset:'0px'}],{duration:dur,delay:t,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});t+=dur+(i===2||i===4||i===6||i===7?gap:25);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
 </body>
 </html>
